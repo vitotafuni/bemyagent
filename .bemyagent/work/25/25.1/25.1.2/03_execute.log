@@ -10,3 +10,8 @@
     PM record (criterion 5): to reach every verdict the PM read only the subagents' ≤3-line returns; it opened neither the diff nor 04_verify.md. Subagents: executor 39,194 + 40,306 tokens, verifier 54,361 + 60,493 — about 194k in total for a 2-line protocol change. One self-correction loop, as §4 bounds it.
     Pilot findings: (1) the returned-lines contract kept the PM's context to a few lines per step; (2) the verifier found a real defect the executor had reported as "contradiction: none"; (3) the PM still decided one design point itself (resume/discard) — a planning act, logged in [3].
     Next: PASS_WITH_CAVEATS → present the caveat to the user and wait (§4); the merge is the user's (autoCommit=false); arms on seeded projects before landing — not run.
+[6] 2026-11-26 the user: "1 ok 2 ok 3 ok" — (1) read by the PM as the advice given: the branch is not merged now, it lands with the rest of Milestone 25; (2) close the resume caveat; (3) commit the docs → dbe882a on main.
+    Executor (41,243 tokens, 6 s): commit 3151f43 on bma/25.1.2, `BEMYAGENT.md | 3 ++-` against main — resume names the release on the right of the plan's first line.
+    Next: narrow re-verify by the same verifier on that clause only.
+[7] Re-verify 2 (same verifier): PASS, no must-fix; criterion 1 holds (2 lines). Its note: main moved to dbe882a, so compare the branch with `main...bma/25.1.2` (three dots), not `main..`.
+    Next: none in this leaf — the branch waits for Milestone 25's landing (arms on seeded projects, release by the user).

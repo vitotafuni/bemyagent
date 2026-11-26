@@ -90,3 +90,34 @@ Only `BEMYAGENT.md` changed: 2 lines added (the new L13 and the rewritten L14), 
 ### Overall verdict (supersedes the one above): **PASS_WITH_CAVEATS**
 Must-fix: **none**.
 Open caveats (user's decision): C1′, the source for resume is unnamed; the L14 nit "anything else"; the redundant L16 condition; C2 and C3 from the first pass.
+
+## Re-verify 2 — 2026-11-26 (commit 3151f43)
+Same verifier (Opus), still not the author. Commands were run in the worktree `../bemyagent-task-25.1.2`.
+
+`git diff 46f0d14 3151f43` changes one line, L13. Its resume clause now reads:
+- **L13** `**resume** = carry on with the pending plan as it stands, using the release on the right of its first line (\`Upgrade: … → <that one>\`), not this file; **discard** = the user deletes the plan, then Step 0 starts again from VERSION with this file.`
+
+### (a) Caveat C1′ (which file resume uses) — **CLOSED**
+Resume now names its source: the release on the right of the plan's first line. It also keeps "not this file", so the downgrade bypass stays closed. I found no reading under which an agent would take Protocol Files content from the file in hand. If it does not have that release, it has to ask for it.
+Two leftover nits, neither a must-fix:
+- When the right-hand release equals this file's version, "not this file" reads oddly, even though the content is the same.
+- A plan written before 3.5.0 has no `Upgrade: … → …` line, so it has no right-hand release. This is the earlier caveat C2, and it now reaches resume as well.
+
+### (b) New contradictions with VERSION, PLAN, §2 step 0 — **none**
+- PLAN (L20) writes the first line as `Upgrade: <project's version> → <this file's version>`. The right-hand side is therefore the version of the file that wrote the plan, which is exactly the release resume points to. The two agree.
+- VERSION (L14–L17): resume does not pass through VERSION, and discard re-enters it at L14. The 3151f43 diff leaves both untouched. L16's "no `upgrade-plan.md` pending" remains redundant, not contradictory (noted in Re-verify).
+- §2 step 0 (L53): "present it for user approval before any other work". Resume carries on with that same plan, so the user still approves it. They are compatible.
+
+### (c) Criterion 1 — **PASS**
+`main` has moved since the branch was cut. `git merge-base main 3151f43` → `4d56cc8`, and `main` is now `dbe882a` (`docs: [25] an unattended run — …`). Because of this, the two-dot `git diff --stat main 3151f43` lists 12 files: these are `main`'s new docs shown as deletions, not changes made on the branch. The branch's own changes:
+```
+$ git diff --stat main...3151f43
+ BEMYAGENT.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+$ git diff --name-only 4d56cc8 3151f43
+BEMYAGENT.md
+```
+`dbe882a` does not touch `BEMYAGENT.md` (`git diff --name-only 4d56cc8 dbe882a | grep -c BEMYAGENT.md` → `0`), and `git merge-tree --write-tree main 3151f43` reports a clean merge. The branch changes `BEMYAGENT.md` only, with 2 lines added, at most the 3 allowed.
+
+### Overall verdict (supersedes both above): **PASS**
+Must-fix: **none**. Cosmetic nits, optional: L14 "anything else is read"; L16's redundant condition; "not this file" when both versions match; C2 (plans written before 3.5.0 have no first line); C3 (the entry gate). Note for the merge: compare against `main...bma/25.1.2`, not `main..`.
