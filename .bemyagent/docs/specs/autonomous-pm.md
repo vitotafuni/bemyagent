@@ -1,5 +1,5 @@
 # Keep going until only the blocking question is left — a PM session, subagents, a Stop hook
-**Status**: specced — Milestone 25, opened 2026-11-26 (the user). Promoted from
+**Status**: done — Milestone 25, 2026-11-26, released as `3.6.0` (`05` Decision 30). Promoted from
 `drafts/stop-hook-loop.md`; the dated sections below are that draft's discussion, kept whole.
 
 ## Description
@@ -11,19 +11,18 @@ when an independent judge, reading the files, finds no unit left that could be d
 user — then it asks all the questions together. Requires `autoCommit=true` (Decision 29).
 
 ## Acceptance criteria
-- [ ] Probe on Claude Code, seen in a run: what `Stop` receives; whether an `agent`-type Stop hook
+- [x] (`work/25/25.1/25.1.1/04_verify.md`; model and cost of the judge not seen) Probe on Claude Code, seen in a run: what `Stop` receives; whether an `agent`-type Stop hook
       fires under `-p`, which model it runs, whether it reads `06` within its timeout.
-- [ ] Pilot on this repo: a PM session completes one task through executor + independent
-      verifier subagents, its own context holding verdicts, not file dumps; token cost of the task
-      recorded against the same task done by one agent.
-- [ ] Fixture with at least three units, one needing an answer only the user has: the run ends
+- [x] Pilot on this repo: a PM session completes one task through executor + independent
+      verifier subagents, its own context holding verdicts, not file dumps — `work/25/25.1/25.1.2/03_execute.log` [5]. Token cost recorded once (`25.1.3/04_verify.md`); no further measurement (the user, 2026-11-26).
+- [x] (ceiling — `work/25/25.3/25.3.2/04_verify.md`: 4/4 pilots, released rules included; the interactive occasion not produced) Fixture with at least three units, one needing an answer only the user has: the run ends
       with the other units done or verified and the question asked once at the end — measured
       against the released protocol, by agents that did not write the change.
-- [ ] No unit is marked `done` without a `04_verify.md` by an agent other than its executor;
+- [x] (every leaf of Milestone 25: `work/25/**/04_verify.md` by agents other than the executor; integration `work/25/25.2/04_verify_integration.md`; the 25.1.2 merge into `bma/25.3` checked by `cmp` and by 25.3.1's verifier reading the whole file) No unit is marked `done` without a `04_verify.md` by an agent other than its executor;
       after every merge an integration VERIFY on `main` by an agent that did neither branch.
-- [ ] With `autoPush=false`, nothing leaves the machine during the run (no push of branches or
+- [x] (`git status -sb` on `main`: ahead of `origin/main`, nothing pushed by any agent) With `autoPush=false`, nothing leaves the machine during the run (no push of branches or
       tags, no pull request).
-- [ ] Protocol text (the §4 clause, `autoPush` in `settings.json` and §4 *Git*, the PM role in
+- [x] (`git log --oneline -3`: merge `c238603` after the verdicts above; title `3.6.0`) Protocol text (the §4 clause, `autoPush` in `settings.json` and §4 *Git*, the PM role in
       §8, the Stop hook as contract + worked example)
       lands in `BEMYAGENT.md` only after the criteria above — a release.
 

@@ -24,12 +24,16 @@ This repository IS the source code of the BEMYAGENT protocol. The protocol gover
 | **Ceremony** | The weight of a task: Micro (one `micro.log` line), Standard (TTEV + Validation), Heavy (TTEV + full CDM). |
 | **Write Gate** | The `PROTOCOL_CHECK:` output required before creating or modifying any file in `docs/` or `work/`. |
 | **Symbiotic Validation** | The VERIFY phase: self-evaluation against CDM criteria yielding PASS / PASS_WITH_CAVEATS / FAIL. |
-| **Context Saturation Check** | The THINK entry gate — 2+ unknowns means stop and ask. |
+| **Context Saturation Check** | The THINK entry gate — 2+ unknowns means stop and ask (`interactiveMode=true`) or park (`false`). |
 | **Lazy Loading** | Never read `decisions/`, `specs/`, `drafts/` during restore; load on demand via the Routing Table. |
 | **Context Slicing** | Grep-then-expand instead of full-reading any file over `contextSlicingThreshold` lines. |
 | **Vertical slice** | A leaf cutting a complete path through every layer it touches, verifiable alone. Opposite: horizontal, layer-at-a-time. |
 | **Dynamic Pivot** | Stop-and-rethink once obstacles exceed `obstacleThreshold`. |
 | **Pacing** | `interactiveMode`: SEAMLESS (autonomous) vs INTERACTIVE (human gates after THINK and VERIFY). |
+| **Park** | SEAMLESS only: mark the smallest unit needing the user `blocked — awaiting user: <question>; holds <units>`, keep its resume point, go on with free units; ask all questions when none is left. |
+| **Free unit** | `todo` or `in-progress`, not `blocked`, named by no `holds`, held by no running agent. |
+| **PM session** | An unattended run's main session: dispatches units to subagents that read the rules first, keeps only verdicts, parks their questions (rules §8.5). |
+| **Stop judge** | An agent that did none of the work and decides, from the files only, whether an unattended run may stop (rules §8.6; Claude Code: an `agent`-type `Stop` hook). |
 | **Self-Registration** | Writing the sentinel line into the tool's native rule file (`AGENTS.md`, `CLAUDE.md`, …). |
 | **SRC vs live instance** | `/BEMYAGENT.md` is the distributable template; `/.bemyagent/` is this repo's own instance. |
 | **Resume block** | *Candidate, Milestone 21.* Three lines at the top of `06` — `Task:` / `Intent:` / `Next:` — overwritten whole; the short-term memory a fresh session resumes from. |

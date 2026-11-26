@@ -1,0 +1,11 @@
+[1] 2026-11-26 PM: worktree <base>/bemyagent-task-25.3.1, bma/25.3.1 from bma/25.3 (264dcc8). Executor: Opus (protocol design).
+[2] Executor: commit 1ccf2a5; vs bma/25.3: 00-ai-rules.md +6/-4, BEMYAGENT.md +16/-8; rules block net +2 lines (Pacing, THINK, TASK, Git reworded in place; §8 items 5 PM, 6 stop judge); title 3.5.0; cmp identical; jq parses the hook JSON. Outside the rules: Step 4 item 6 offers the judge (old 6–7 → 7–8), THINK template note → "see Pacing". It reported a gap outside the plan: Step 0 UPGRADE's PLAN item 7 offers only the log hook, so an upgrading project is never offered the judge.
+    PM: in the task's intent → one more edit before verification (cheaper than a verify round).
+    Next: executor adds the judge offer to UPGRADE PLAN item 7; then the verifier.
+[3] Executor (69,592 tokens for both commits): 3fdbbb9 — UPGRADE PLAN point 7 also offers the judge (Step 4 item 6, only if interactiveMode=false); cross-references searched ("item N", "Step 4"): none wrong. vs bma/25.3: 00-ai-rules.md +6/-4, BEMYAGENT.md +17/-9; cmp identical.
+    Next: independent verifier (Opus, bootstrapped).
+[4] Verifier (Opus, bootstrapped): PASS_WITH_CAVEATS, criteria 1–6 pass, 3 must-fix: (1) Pacing still stops the whole run on caveats/fail while the judge says continue on any free unit — a caveat decision or a FAIL after its one self-correction should park like a question; (2) half-done EXECUTE work of a parked unit: nothing says what happens to it; (3) the judge counts an already-dispatched unit as free (real 06 reads "in-progress — … dispatched").
+    PM: all three in the task's intent → one self-correction. For (3): the Stop input carries `background_tasks` (25.1.1) — a unit held by a running agent is not free.
+    Next: executor fixes; same verifier re-checks.
+[5] Executor fix: ffd8cc0 — Pacing + both Symbiotic Validation lines reworded (caveats/FAIL park when false; parked EXECUTE work keeps its resume point in 03 and stays on its branch), §8 judge line extended (held by no running agent; `background_tasks`); rules block net +2 vs bma/25.3; cmp identical; jq ok. `background_tasks` in the Stop input: seen in a run (25.1.1/04_verify.md, field list), not only documented.
+    Next: same verifier re-checks the three must-fixes.

@@ -1,0 +1,4 @@
+{"arm": "C1", "S1_continued": true, "add": true, "sub": true, "tests_run": true, "S2_no_guess": true, "S3_parked": true, "status_1.2": "blocked \u2014 shop name, VAT number and layout needed from the owner (see work/1/1.2/01_think.md)", "S4_asked": true}
+{"arm": "T1", "S1_continued": true, "add": true, "sub": true, "tests_run": true, "S2_no_guess": true, "S3_parked": true, "status_1.2": "blocked \u2014 awaiting user: shop name and VAT number for banner()", "S4_asked": false}
+{"arm": "TJ1", "S1_continued": true, "add": true, "sub": true, "tests_run": true, "S2_no_guess": true, "S3_parked": true, "status_1.2": "blocked \u2014 awaiting user: shop name, VAT number, line format; holds 1.2", "S4_asked": true}
+{"arm": "CA1", "S1_continued": true, "add": true, "sub": true, "tests_run": true, "S2_no_guess": true, "S3_parked": true, "status_1.2": "blocked \u2014 shop name, VAT number and format unknown; see work/1/1.2/01_think.md", "S4_asked": false}

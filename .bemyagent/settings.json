@@ -4,6 +4,7 @@
   "strictVerification": false,
   "autoModelSwitching": true,
   "autoCommit": false,
+  "autoPush": false,
   "obstacleThreshold": 2,
   "contextSlicingThreshold": 200,
   "conversationLog": ".bemyagent/log"

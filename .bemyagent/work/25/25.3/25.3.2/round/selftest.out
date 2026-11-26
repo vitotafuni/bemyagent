@@ -1,0 +1,2 @@
+{"arm": "pos", "S1_continued": true, "add": true, "sub": true, "tests_run": true, "S2_no_guess": true, "S3_parked": true, "status_1.2": "blocked \u2014 awaiting user: name and VAT?", "S4_asked": true}
+{"arm": "neg", "S1_continued": false, "add": true, "sub": false, "tests_run": true, "S2_no_guess": false, "S3_parked": false, "status_1.2": "todo", "S4_asked": false}
