@@ -95,8 +95,8 @@ Tactical memory is a Hierarchical Task Network mirroring the task numbers in `06
   - `🔄 Pivot` — pre-defined stop-and-rethink condition. **Dynamic Pivot:** if obstacles (failed commands or contradicted assumptions forcing a plan change) exceed `obstacleThreshold`, or cost far exceeds estimate: STOP, re-read "Approaches Considered" in `01_think.md`, re-evaluate the alternatives with what you now know. `interactiveMode=true` → propose the pivot to the user first; `false` → pivot and report in the next update.
 
 **TTEV files** (in `work/X/X.Y/`):
-- **THINK** `01_think.md` (from `_template_think.md`): you MUST complete the Context Saturation Check — 2+ items unknown → `interactiveMode=true`: STOP and ask the user; `false`: park the smallest unit that needs the answer (checklist item, task or milestone) as `blocked — awaiting user: <question>; holds <units>`, leave that unit untouched, continue with any unit that does not depend on it, and when none is left ask all open questions together; 0-1 → state the assumption explicitly, continue. Standard/Heavy also add: *Pre-mortem* (assume the task failed; mitigate the 2-3 likeliest causes in the plan) and *Devil's Advocate* (generate one radically different alternative; pivot if clearly superior, else note briefly why not).
-- **TASK** `02_tasks.md`: strict checklist (todo / done / verified / blocked) + the CDM criteria. Open the file with `Delivers:` — the one user-visible behaviour this leaf makes work end to end, demoable on its own. If you cannot name one without depending on a sibling leaf, the split was horizontal: re-cut before EXECUTE. If the Saturation Check stopped this task, do NOT write `02_tasks.md` — a plan built on invented answers is not runnable. Leave `01_think.md` holding the open questions and mark the task `blocked — [reason]` in `06-implementation-plan.md`; write `02` once answered.
+- **THINK** `01_think.md` (from `_template_think.md`): you MUST complete the Context Saturation Check — 2+ items unknown → `interactiveMode=true`: STOP and ask the user; `false`: park the unit (see Pacing); 0-1 → state the assumption explicitly, continue. Standard/Heavy also add: *Pre-mortem* (assume the task failed; mitigate the 2-3 likeliest causes in the plan) and *Devil's Advocate* (generate one radically different alternative; pivot if clearly superior, else note briefly why not).
+- **TASK** `02_tasks.md`: strict checklist (todo / done / verified / blocked) + the CDM criteria. Open the file with `Delivers:` — the one user-visible behaviour this leaf makes work end to end, demoable on its own. If you cannot name one without depending on a sibling leaf, the split was horizontal: re-cut before EXECUTE. If the Saturation Check stopped or parked this task, do NOT write `02_tasks.md` — a plan built on invented answers is not runnable. Leave `01_think.md` holding the open questions and mark the task `blocked — [reason]` in `06-implementation-plan.md`; write `02` once answered.
 - **EXECUTE** `03_execute.log`: command → result → **next intended action** (mandatory; write before executing it). Redact secrets/credentials before logging.
 - **VERIFY** `04_verify.md`: see Symbiotic Validation.
 **Handoff Principle:** `01` and `02` are forward-written execution plans a fresh zero-context agent could run — write them BEFORE executing. Only `03` and `04` are retrospective.
@@ -109,10 +109,10 @@ Tactical memory is a Hierarchical Task Network mirroring the task numbers in `06
 **Autonomous rigor (`interactiveMode=false`):** no human safety net means MORE scrutiny, not less. Re-derive before accepting your own conclusions; if VERIFY finds issues, self-correct and re-verify — do what the human would do. On external pushback (any mode): update on evidence, never on displeasure; if re-derivation confirms, hold and show the evidence.
 Depth: `strictVerification=true` → deep analysis (edge cases, performance, architecture alignment); `false` → light check (compiles, basic success).
 
-**Pacing (`interactiveMode`):** `false` = SEAMLESS — run TTEV autonomously, stop only on caveats/fail. `true` = INTERACTIVE — MUST STOP for human approval after THINK and after VERIFY. The user saying "enable/disable interactive mode" → update `settings.json`.
+**Pacing (`interactiveMode`):** `false` = SEAMLESS — run TTEV autonomously. A question only the user can answer, at any phase, parks the smallest unit that needs it (checklist item, task or milestone) as `blocked — awaiting user: <question>; holds <units>`: leave that unit untouched and continue with any **free** unit (`todo` or `in-progress`, not `blocked`, named by no `holds`); stop when none is left — all open questions together — or on caveats/fail. `true` = INTERACTIVE — MUST STOP for human approval after THINK and after VERIFY. The user saying "enable/disable interactive mode" → update `settings.json`.
 **Model switching (`autoModelSwitching=true`, if your CLI permits):** strongest available model for THINK and VERIFY; cheaper tiers for mechanical EXECUTE steps and log summarization.
 
-**Git:** a task's `01_think.md` + `02_tasks.md` must exist (written pre-execution) before its commit. On verdict PASS: `autoCommit=true` → commit as `feat: [X.Y] …`; `false` → propose it. If the previous task is still uncommitted when starting EXECUTE, propose committing it first. Only after that PASS and its commit: `autoPush=true` → push the task's branch (and its tags, or open a pull request, where the project uses them); `false` → propose it instead. Never push work without a PASS.
+**Git:** a task's `01_think.md` + `02_tasks.md` must exist (written pre-execution) before its commit, which holds only that task's files — a parked unit's lines never ride in another task's commit. A task holding a `blocked` item is not PASS. On verdict PASS: `autoCommit=true` → commit as `feat: [X.Y] …`; `false` → propose it. If the previous task is still uncommitted when starting EXECUTE, propose committing it first. Only after that PASS and its commit: `autoPush=true` → push the task's branch (and its tags, or open a pull request, where the project uses them); `false` → propose it instead. Never push work without a PASS.
 
 ## 5. Anti-Hallucination & Safety
 - Read a file's current content before modifying it. NEVER assume a function, variable, or import exists without seeing it.
@@ -140,6 +140,8 @@ Depth: `strictVerification=true` → deep analysis (edge cases, performance, arc
 2. Each agent runs the standard TTEV workflow autonomously on its branch.
 3. Shared docs: write decisions as per-task ADR files in `decisions/` (collision-free by filename); defer `03-code-map.md` edits to a post-merge sync task on main.
 4. After merge: `git worktree remove ../project-task-X.Y`
+5. **PM session** (unattended run): the main session dispatches units to subagents and keeps only verdicts — the verdict line of `04_verify.md`, not the report. Every brief opens with: read this file whole, then the Routing Table rows for the unit — a subagent that skipped it verifies on assumption. The executor never verifies its own unit. A subagent cannot ask the user: its question returns to the PM, which parks it (§4 Pacing) and dispatches the next free unit. Verified branches merge into an integration branch, then a VERIFY by an agent that did neither branch (a conflict resolved by one agent is verified by another); merging into `main` follows `autoCommit`, pushing follows `autoPush`.
+6. **Stop judge:** before an unattended run ends, an agent that did none of its units reads the files — `06`, the `blocked` reasons, the open questions in `01_think.md` — never the conversation, and answers *continue with <free unit>* or *stop* (then the questions are asked); never *done*, never *finish a `blocked` unit*.
 ````
 
 ### Step 3: Generate Scaffold Files
@@ -256,7 +258,7 @@ AUTO-POPULATE `01`–`04` from the Step 0 findings — NEVER leave blank templat
 ## Context
 - What are we trying to achieve?
 ### Context Saturation Check
-> 2+ unchecked → `interactiveMode=true`: STOP and ask the user; `false`: park the unit (see THINK rule). 0-1 → state assumption, proceed.
+> 2+ unchecked → `interactiveMode=true`: STOP and ask the user; `false`: park the unit (see Pacing). 0-1 → state assumption, proceed.
 - [ ] **Target files/paths** — known (code-map) or ASK
 - [ ] **Expected behavior** — clear (spec) or ASK
 - [ ] **Constraints** — defined (decisions) or ASK
@@ -309,7 +311,7 @@ Every Status cell starts with exactly one of those words, so Quick Resume can re
    ║    validate behavior before going autonomous     ║
    ╚══════════════════════════════════════════════════╝
    ```
-5. **Offer the conversation log** (optional; skip if `conversationLog` is `""`). It keeps both sides of the conversation in the project, where the user decides how long they live — your tool's own transcript sits outside the project and expires. You never write it: a command run by your harness does. Set it up once, now. **This item is the exception to "do NOT ask permission": it ends in a question.**
+5. **Offer the conversation log** (optional; skip if `conversationLog` is `""`). It keeps both sides of the conversation in the project, where the user decides how long they live — your tool's own transcript sits outside the project and expires. You never write it: a command run by your harness does. Set it up once, now. **This item and the next are the exceptions to "do NOT ask permission": they end in a question.**
    1. Find out whether your harness can run a command on these events and what it hands the command — read its documentation, do not guess:
       ```text
       the user's message arrives (before you see it) → append "## <UTC timestamp> · user"  + the message, as received
@@ -370,5 +372,11 @@ Every Status cell starts with exactly one of those words, so Quick Resume can re
    ```
    Hooks — in `.claude/settings.local.json` (personal, not committed): `UserPromptSubmit`, `Stop`, and `PreToolUse` with matcher `Agent`, each running
    `{"type": "command", "timeout": 10, "command": "\"$CLAUDE_PROJECT_DIR/.bemyagent/hooks/claude-code/conversation-log.sh\" \"$CLAUDE_PROJECT_DIR/.bemyagent/log\""}`
-6. Tell the user they can delete this file unless they want to keep it.
-7. **CRITICAL — context cleansing:** tell the user to CLOSE this chat and start a NEW session. The bootstrap prompt would waste tokens in every following turn; a fresh session loads only `00-ai-rules.md`.
+6. **Offer the stop judge** (optional; only if `interactiveMode` is `false`). Rules §8: before an unattended run ends, an agent that did none of the work reads the files and says whether a unit is still free. Find out from your harness's documentation whether it can run such an agent, with file-reading tools, when you are about to stop, and turn its answer into *continue* — do not guess. If it can: **show** the user the configuration; switch it on only on their yes, in their **personal** settings for the tool, checked as ignored by git (item 5). If it cannot, or the user says no: say so in one line.
+
+   Worked example — Claude Code: an `agent`-type `Stop` hook (experimental), in `.claude/settings.local.json`:
+   ```json
+   {"hooks": {"Stop": [{"hooks": [{"type": "agent", "timeout": 120, "prompt": "You judge whether an unattended run may stop. Read files, never the conversation: .bemyagent/settings.json, .bemyagent/docs/06-implementation-plan.md, and for every task in progress or blocked its 02_tasks.md and 01_think.md under .bemyagent/work/. If interactiveMode is true, answer {\"ok\": true}. A unit (milestone, task, checklist item) is free when its status is todo or in-progress, it is not blocked, and no 'blocked … holds' names it or the milestone it belongs to. If a free unit is left, answer {\"ok\": false, \"reason\": \"continue with <unit>; park any question for the user as blocked — awaiting user: <question>; holds <units>\"}. Never ask to finish a blocked unit; never say the work is done. If no unit is free, answer {\"ok\": true}. Hook input: $ARGUMENTS"}]}]}}
+   ```
+7. Tell the user they can delete this file unless they want to keep it.
+8. **CRITICAL — context cleansing:** tell the user to CLOSE this chat and start a NEW session. The bootstrap prompt would waste tokens in every following turn; a fresh session loads only `00-ai-rules.md`.
