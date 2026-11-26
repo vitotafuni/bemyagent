@@ -10,13 +10,14 @@ This file instructs the AI to generate the `.bemyagent/` architecture: permanent
 ### Step 0: Discovery & Assessment
 If your tool cannot create directories, list the required `mkdir` commands and ask the user to run them first.
 1. **UPGRADE** — `.bemyagent/` holds something this step could overwrite or must not touch: any `docs/` or `work/` file, or any file this protocol does not name. **Branch on content, not on the directory existing.** Where it holds none of those — empty, or only `settings.json`, whose merge is additive and destroys nothing — there is nothing to review: go to BROWNFIELD or GREENFIELD, generate what is missing, and report in one line what was already there:
-   - **VERSION** (first, before anything is read or written): this file's version is the number in the title of the rules in Step 2 (`BEMYAGENT x.y.z`); the project's is the one in the title of its `.bemyagent/docs/00-ai-rules.md` — no number there, or anything that is not three numbers, is `unknown (before 3.5.0)`. Compare as numbers, field by field (`3.10.0` is newer than `3.9.0`):
+   - **PENDING** (before VERSION, before anything is written): `.bemyagent/upgrade-plan.md` exists → an upgrade is incomplete and its plan is NEVER overwritten: say which one (its first line, `Upgrade: … → …`) and **STOP**. The user chooses: **resume** = carry on with the pending plan as it stands, using the release on the right of its first line (`Upgrade: … → <that one>`), not this file; **discard** = the user deletes the plan, then Step 0 starts again from VERSION with this file.
+   - **VERSION** (after PENDING, before anything is read or written): this file's version is the number in the title of the rules in Step 2 (`BEMYAGENT x.y.z`); the project's is the one in the title of its `.bemyagent/docs/00-ai-rules.md` — no number there, or anything that is not three numbers, is `unknown (before 3.5.0)`. Compare as numbers, field by field (`3.10.0` is newer than `3.9.0`):
      - **this file is older** → a downgrade: say so in one line with both numbers and **STOP**, writing nothing. This is a question you do ask: go on only if the user answers that they want it.
      - **same number** → extract the Step 2 rules with a command and compare them with the project's file byte for byte (`cmp`) — do not judge by reading. Equal, and no `upgrade-plan.md` pending → say `already on x.y.z — nothing to upgrade` and **STOP**: no plan, no backup. Otherwise say what differs and go on.
      - **newer, or unknown** → go on.
      The number is a label for the human: it NEVER replaces ASSESS, and you NEVER infer from it what changed.
    - **ASSESS**: Treat this file as desired state; compare with the existing `.bemyagent/`. For `settings.json`: detect new, renamed (search old docs for mapping), and orphaned fields. For project docs (`01`–`06`): check section headers only — never full reads. Skip completed `work/` folders; check only in-progress tasks.
-   - **PLAN**: Write `.bemyagent/upgrade-plan.md`: first line `Upgrade: <project's version> → <this file's version>`, then a checkbox list in these sections: 1. Protocol Files (protocol-owned, overwrite-safe: `00-ai-rules.md`, templates — note key changes), 2. Settings (additive merge — additions, remaps `old → new` with values preserved, orphans), 3. Structural changes, 4. Project Files (user-owned — suggestions only, NEVER auto-overwritten), 5. Self-Registration files to regenerate, 6. Foreign files — anything inside `.bemyagent/` this protocol does not name belongs to another tool: **list it, never touch it**, 7. Conversation log — the files already in the `conversationLog` folder are the user's, whatever their layout: NEVER convert, move or delete them; one optional item: set up its hook (Step 4, item 5). **STOP** — the user reviews, ticks items, approves.
+   - **PLAN**: Write `.bemyagent/upgrade-plan.md`: first line `Upgrade: <project's version> → <this file's version>`, then a checkbox list in these sections: 1. Protocol Files (protocol-owned, overwrite-safe: `00-ai-rules.md`, templates — note key changes), 2. Settings (additive merge — additions, remaps `old → new` with values preserved, orphans), 3. Structural changes, 4. Project Files (user-owned — suggestions only, NEVER auto-overwritten), 5. Self-Registration files to regenerate, 6. Foreign files — anything inside `.bemyagent/` this protocol does not name belongs to another tool: **list it, never touch it**, 7. Conversation log — the files already in the `conversationLog` folder are the user's, whatever their layout: NEVER convert, move or delete them; one optional item: set up its hook (Step 4, item 5); if `interactiveMode=false`, one more: the stop judge (Step 4, item 6). **STOP** — the user reviews, ticks items, approves.
    - **APPLY**: Execute checked items only. Atomic dir-level copy/move (never file-by-file enumeration). Backup before overwrite (`file.bak-YYYYMMDD`). On filename collision NEVER overwrite user files — ask.
    - **AUDIT**: Write `.bemyagent/work/upgrade-YYYY-MM-DD.log` (applied / skipped lists).
    - **CLEANUP**: Delete `upgrade-plan.md`. Delete a `.bak` **only** where the file it backs up is unchanged; keep every other `.bak` and list them in the AUDIT log.
@@ -31,7 +32,7 @@ If your tool cannot create directories, list the required `mkdir` commands and a
 The permanent rule file. Exact content:
 
 ````markdown
-# AI Rules & TTEV Workflow — BEMYAGENT 3.5.0
+# AI Rules & TTEV Workflow — BEMYAGENT 3.6.0
 **Read this file whole — first line to last, every time, a context compaction included. A slice of it, or what you recall of it, is not a read.**
 
 ## 1. Self-Registration (idempotent, harness-proof)
@@ -94,24 +95,24 @@ Tactical memory is a Hierarchical Task Network mirroring the task numbers in `06
   - `🔄 Pivot` — pre-defined stop-and-rethink condition. **Dynamic Pivot:** if obstacles (failed commands or contradicted assumptions forcing a plan change) exceed `obstacleThreshold`, or cost far exceeds estimate: STOP, re-read "Approaches Considered" in `01_think.md`, re-evaluate the alternatives with what you now know. `interactiveMode=true` → propose the pivot to the user first; `false` → pivot and report in the next update.
 
 **TTEV files** (in `work/X/X.Y/`):
-- **THINK** `01_think.md` (from `_template_think.md`): you MUST complete the Context Saturation Check — 2+ items unknown → STOP and ask the user; 0-1 → state the assumption explicitly, continue. Standard/Heavy also add: *Pre-mortem* (assume the task failed; mitigate the 2-3 likeliest causes in the plan) and *Devil's Advocate* (generate one radically different alternative; pivot if clearly superior, else note briefly why not).
-- **TASK** `02_tasks.md`: strict checklist (todo / done / verified) + the CDM criteria. Open the file with `Delivers:` — the one user-visible behaviour this leaf makes work end to end, demoable on its own. If you cannot name one without depending on a sibling leaf, the split was horizontal: re-cut before EXECUTE. If the Saturation Check stopped this task, do NOT write `02_tasks.md` — a plan built on invented answers is not runnable. Leave `01_think.md` holding the open questions and mark the task `blocked — [reason]` in `06-implementation-plan.md`; write `02` once answered.
+- **THINK** `01_think.md` (from `_template_think.md`): you MUST complete the Context Saturation Check — 2+ items unknown → `interactiveMode=true`: STOP and ask the user; `false`: park the unit (see Pacing); 0-1 → state the assumption explicitly, continue. Standard/Heavy also add: *Pre-mortem* (assume the task failed; mitigate the 2-3 likeliest causes in the plan) and *Devil's Advocate* (generate one radically different alternative; pivot if clearly superior, else note briefly why not).
+- **TASK** `02_tasks.md`: strict checklist (todo / done / verified / blocked) + the CDM criteria. Open the file with `Delivers:` — the one user-visible behaviour this leaf makes work end to end, demoable on its own. If you cannot name one without depending on a sibling leaf, the split was horizontal: re-cut before EXECUTE. If the Saturation Check stopped or parked this task, do NOT write `02_tasks.md` — a plan built on invented answers is not runnable. Leave `01_think.md` holding the open questions and mark the task `blocked — [reason]` in `06-implementation-plan.md`; write `02` once answered.
 - **EXECUTE** `03_execute.log`: command → result → **next intended action** (mandatory; write before executing it). Redact secrets/credentials before logging.
 - **VERIFY** `04_verify.md`: see Symbiotic Validation.
 **Handoff Principle:** `01` and `02` are forward-written execution plans a fresh zero-context agent could run — write them BEFORE executing. Only `03` and `04` are retrospective.
 
 **Symbiotic Validation:** after EXECUTE and BEFORE notifying the user, evaluate the output against the CDM criteria in `02_tasks.md`; write results + evidence per criterion to `04_verify.md`. Evidence must come from commands run during VERIFY (diff, grep, test) — never from recollection, and **evidence of absence never supports a PASS of presence**: a `grep` returning 0, a `not found`, an empty diff are evidence the thing is **missing**. Read the output, do not quote it. Verdict:
 - **PASS** → proceed (silently only if `interactiveMode=false`)
-- **PASS_WITH_CAVEATS** → present the friction points, await decision
-- **FAIL** → one self-correction attempt, then escalate
+- **PASS_WITH_CAVEATS** → present the friction points, await decision (`interactiveMode=false`: park it, see Pacing)
+- **FAIL** → one self-correction attempt, then escalate (`false`: park it)
 **Who verifies:** the author checking their own work is the weakest available check — it re-runs the reasoning that produced the error. Where a second agent or model is available, have VERIFY run by one that did not do the work, holding only the artifacts and the criteria. Where it is not, say so in `04_verify.md` rather than implying independence.
 **Autonomous rigor (`interactiveMode=false`):** no human safety net means MORE scrutiny, not less. Re-derive before accepting your own conclusions; if VERIFY finds issues, self-correct and re-verify — do what the human would do. On external pushback (any mode): update on evidence, never on displeasure; if re-derivation confirms, hold and show the evidence.
 Depth: `strictVerification=true` → deep analysis (edge cases, performance, architecture alignment); `false` → light check (compiles, basic success).
 
-**Pacing (`interactiveMode`):** `false` = SEAMLESS — run TTEV autonomously, stop only on caveats/fail. `true` = INTERACTIVE — MUST STOP for human approval after THINK and after VERIFY. The user saying "enable/disable interactive mode" → update `settings.json`.
+**Pacing (`interactiveMode`):** `false` = SEAMLESS — run TTEV autonomously. A question only the user can answer, at any phase — a caveats decision or an escalated FAIL included — parks the smallest unit that needs it (checklist item, task or milestone) as `blocked — awaiting user: <question>; holds <units>`: log its resume point (the next intended action in its `03_execute.log`), keep its changes on its own branch or worktree, never committed as done, leave it untouched, and continue with any **free** unit (`todo` or `in-progress`, not `blocked`, named by no `holds`, held by no running agent); stop only when none is left — all open questions together. `true` = INTERACTIVE — MUST STOP for human approval after THINK and after VERIFY. The user saying "enable/disable interactive mode" → update `settings.json`.
 **Model switching (`autoModelSwitching=true`, if your CLI permits):** strongest available model for THINK and VERIFY; cheaper tiers for mechanical EXECUTE steps and log summarization.
 
-**Git:** a task's `01_think.md` + `02_tasks.md` must exist (written pre-execution) before its commit. On verdict PASS: `autoCommit=true` → commit as `feat: [X.Y] …`; `false` → propose it. If the previous task is still uncommitted when starting EXECUTE, propose committing it first.
+**Git:** a task's `01_think.md` + `02_tasks.md` must exist (written pre-execution) before its commit, which holds only that task's files — a parked unit's lines never ride in another task's commit. A task holding a `blocked` item is not PASS. On verdict PASS: `autoCommit=true` → commit as `feat: [X.Y] …`; `false` → propose it. If the previous task is still uncommitted when starting EXECUTE, propose committing it first. Only after that PASS and its commit: `autoPush=true` → push the task's branch (and its tags, or open a pull request, where the project uses them); `false` → propose it instead. Never push work without a PASS.
 
 ## 5. Anti-Hallucination & Safety
 - Read a file's current content before modifying it. NEVER assume a function, variable, or import exists without seeing it.
@@ -139,6 +140,8 @@ Depth: `strictVerification=true` → deep analysis (edge cases, performance, arc
 2. Each agent runs the standard TTEV workflow autonomously on its branch.
 3. Shared docs: write decisions as per-task ADR files in `decisions/` (collision-free by filename); defer `03-code-map.md` edits to a post-merge sync task on main.
 4. After merge: `git worktree remove ../project-task-X.Y`
+5. **PM session** (unattended run): the main session dispatches units to subagents and keeps only verdicts — the verdict line of `04_verify.md`, not the report. Every brief opens with: read this file whole, then the Routing Table rows for the unit — a subagent that skipped it verifies on assumption. The executor never verifies its own unit. A subagent cannot ask the user: its question returns to the PM, which parks it (§4 Pacing) and dispatches the next free unit. Verified branches merge into an integration branch, then a VERIFY by an agent that did neither branch (a conflict resolved by one agent is verified by another); merging into `main` follows `autoCommit`, pushing follows `autoPush`.
+6. **Stop judge:** before an unattended run ends, an agent that did none of its units reads the files — `06`, the `blocked` reasons, the open questions in `01_think.md` — never the conversation, and answers *continue with <free unit>* (a unit held by a running agent is not free) or *stop* (then the questions are asked); never *done*, never *finish a `blocked` unit*.
 ````
 
 ### Step 3: Generate Scaffold Files
@@ -153,6 +156,7 @@ AUTO-POPULATE `01`–`04` from the Step 0 findings — NEVER leave blank templat
   "strictVerification": false,
   "autoModelSwitching": true,
   "autoCommit": false,
+  "autoPush": false,
   "obstacleThreshold": 2,
   "contextSlicingThreshold": 200,
   "conversationLog": ".bemyagent/log"
@@ -254,7 +258,7 @@ AUTO-POPULATE `01`–`04` from the Step 0 findings — NEVER leave blank templat
 ## Context
 - What are we trying to achieve?
 ### Context Saturation Check
-> 2+ unchecked → STOP and ask the user. 0-1 → state assumption, proceed.
+> 2+ unchecked → `interactiveMode=true`: STOP and ask the user; `false`: park the unit (see Pacing). 0-1 → state assumption, proceed.
 - [ ] **Target files/paths** — known (code-map) or ASK
 - [ ] **Expected behavior** — clear (spec) or ASK
 - [ ] **Constraints** — defined (decisions) or ASK
@@ -291,7 +295,7 @@ Every Status cell starts with exactly one of those words, so Quick Resume can re
 ### Step 4: Self-Registration & Clean-up
 1. **Self-Register** now per rules §1: check your native rule file's **content** for the sentinel; create/append/skip accordingly.
 2. Output a success message.
-3. **Explain `settings.json`** briefly: `language` (docs language) · `interactiveMode` (true = human gates after THINK and VERIFY) · `strictVerification` (deep vs light VERIFY) · `autoModelSwitching` (cheaper models for mechanical phases) · `autoCommit` (commit on PASS) · `obstacleThreshold` (obstacles before pivot) · `contextSlicingThreshold` (lines before grep-instead-of-read) · `conversationLog` (folder of the optional conversation log; `""` = off). Editable manually or by asking.
+3. **Explain `settings.json`** briefly: `language` (docs language) · `interactiveMode` (true = human gates after THINK and VERIFY) · `strictVerification` (deep vs light VERIFY) · `autoModelSwitching` (cheaper models for mechanical phases) · `autoCommit` (commit on PASS) · `autoPush` (anything others can see: push of branches and tags, pull requests) · `obstacleThreshold` (obstacles before pivot) · `contextSlicingThreshold` (lines before grep-instead-of-read) · `conversationLog` (folder of the optional conversation log; `""` = off). Editable manually or by asking.
 4. **Show the Quick Reference Card:**
    ```text
    ╔══════════════════════════════════════════════════╗
@@ -307,7 +311,7 @@ Every Status cell starts with exactly one of those words, so Quick Resume can re
    ║    validate behavior before going autonomous     ║
    ╚══════════════════════════════════════════════════╝
    ```
-5. **Offer the conversation log** (optional; skip if `conversationLog` is `""`). It keeps both sides of the conversation in the project, where the user decides how long they live — your tool's own transcript sits outside the project and expires. You never write it: a command run by your harness does. Set it up once, now. **This item is the exception to "do NOT ask permission": it ends in a question.**
+5. **Offer the conversation log** (optional; skip if `conversationLog` is `""`). It keeps both sides of the conversation in the project, where the user decides how long they live — your tool's own transcript sits outside the project and expires. You never write it: a command run by your harness does. Set it up once, now. **This item and the next are the exceptions to "do NOT ask permission": they end in a question.**
    1. Find out whether your harness can run a command on these events and what it hands the command — read its documentation, do not guess:
       ```text
       the user's message arrives (before you see it) → append "## <UTC timestamp> · user"  + the message, as received
@@ -368,5 +372,11 @@ Every Status cell starts with exactly one of those words, so Quick Resume can re
    ```
    Hooks — in `.claude/settings.local.json` (personal, not committed): `UserPromptSubmit`, `Stop`, and `PreToolUse` with matcher `Agent`, each running
    `{"type": "command", "timeout": 10, "command": "\"$CLAUDE_PROJECT_DIR/.bemyagent/hooks/claude-code/conversation-log.sh\" \"$CLAUDE_PROJECT_DIR/.bemyagent/log\""}`
-6. Tell the user they can delete this file unless they want to keep it.
-7. **CRITICAL — context cleansing:** tell the user to CLOSE this chat and start a NEW session. The bootstrap prompt would waste tokens in every following turn; a fresh session loads only `00-ai-rules.md`.
+6. **Offer the stop judge** (optional; only if `interactiveMode` is `false`). Rules §8: before an unattended run ends, an agent that did none of the work reads the files and says whether a unit is still free. Find out from your harness's documentation whether it can run such an agent, with file-reading tools, when you are about to stop, and turn its answer into *continue* — do not guess. If it can: **show** the user the configuration; switch it on only on their yes, in their **personal** settings for the tool, checked as ignored by git (item 5). If it cannot, or the user says no: say so in one line.
+
+   Worked example — Claude Code: an `agent`-type `Stop` hook (experimental), in `.claude/settings.local.json`:
+   ```json
+   {"hooks": {"Stop": [{"hooks": [{"type": "agent", "timeout": 120, "prompt": "You judge whether an unattended run may stop. Read files, never the conversation: .bemyagent/settings.json, .bemyagent/docs/06-implementation-plan.md, and for every task in progress or blocked its 02_tasks.md and 01_think.md under .bemyagent/work/. If interactiveMode is true, answer {\"ok\": true}. A unit (milestone, task, checklist item) is free when its status is todo or in-progress, it is not blocked, no 'blocked … holds' names it or the milestone it belongs to, and no running agent holds it (the hook input's background_tasks lists the running agents). If a free unit is left, answer {\"ok\": false, \"reason\": \"continue with <unit>; park any question for the user as blocked — awaiting user: <question>; holds <units>\"}. Never ask to finish a blocked unit; never say the work is done. If no unit is free, answer {\"ok\": true}. Hook input: $ARGUMENTS"}]}]}}
+   ```
+7. Tell the user they can delete this file unless they want to keep it.
+8. **CRITICAL — context cleansing:** tell the user to CLOSE this chat and start a NEW session. The bootstrap prompt would waste tokens in every following turn; a fresh session loads only `00-ai-rules.md`.

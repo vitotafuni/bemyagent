@@ -2,7 +2,7 @@
 - What are we trying to achieve?
 
 ### Context Saturation Check
-> Before proceeding, fill this checklist. If 2+ items are unchecked, STOP and ask the user.
+> Before proceeding, fill this checklist. If 2+ items are unchecked: `interactiveMode=true` → STOP and ask the user; `false` → park the unit (see THINK rule).
 > If 0-1 are unchecked, state your assumption explicitly and proceed.
 
 - [ ] **Target files/paths** — Known (from code-map) or ASK USER
