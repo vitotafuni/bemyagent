@@ -31,6 +31,8 @@ user — then it asks all the questions together. Requires `autoCommit=true` (De
 - The judge's own errors: what does it do when it finds a `blocked` that the repo could answer —
   reopen the unit, or only report it?
 - Whether a long run needs a fresh context per task (outer loop) or the PM's compaction is enough.
+- `autoPush` (25.2.1): *never push work without a PASS* also forbids pushing `docs:` commits made outside a task; and pushing `main` after the PM merges verified branches is covered by nothing yet — to settle in §8's PM text (25.3).
+- From 25.2's verifiers, to close in 25.3's text: (i) a task holding a `blocked` item cannot be PASS — else with `autoCommit`+`autoPush` an incomplete task is pushed as `feat:` (found only by the integration pass); (ii) commit scope: a parked unit's status and question lines must not ride in another task's commit; (iii) Pacing still says `false` stops "only on caveats/fail", and the TASK line says "stopped" where `false` now parks; (iv) questions that arise during EXECUTE, not only at THINK, are not covered — likely the commoner case.
 - Does the PM write `01`/`02` itself, or a planner subagent? (The Handoff Principle measured null
   on the small fixture — `work/20/20.9/04_verify.md`.)
 

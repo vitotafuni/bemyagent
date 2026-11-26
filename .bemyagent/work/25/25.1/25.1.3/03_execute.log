@@ -1,0 +1,5 @@
+[1] 2026-11-26 PM: worktree ../bemyagent-task-25.1.3, bma/25.1.3 at 4d56cc8.
+[2] Solo Sonnet (39,026 tokens, 4 tool uses, 18 s): commit edcb8b3, `BEMYAGENT.md | 2 +-`; self-verdict pass on 1–4. It placed the clause at the head of PLAN (not before VERSION): the downgrade STOP comes first, then the pending-plan STOP; its own caveat: ASSESS (read-only) runs before the pending-plan STOP.
+    Next: a fresh Opus verifier, blind to both runs, scores the solo diff on 25.1.2's criteria and the three defects found there.
+[3] Blind verifier (Opus): PASS_WITH_CAVEATS, criteria 1–4 pass; D1 absent, D2 PRESENT, D3 n/a (no resume offered). Must-fix: after "the user decides", the choices are undefined; a pending 3.4.0→3.6.0 plan resumed with a 3.5.0 file is applied without the downgrade STOP. The solo agent's self-verdict was PASS on all four criteria.
+    Next: PM comparison table appended to 04_verify.md.

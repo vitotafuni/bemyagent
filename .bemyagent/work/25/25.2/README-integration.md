@@ -1,0 +1,1 @@
+25.2 integration (PM): after both leaves PASS, merge `bma/25.2.1` and `bma/25.2.2` into the integration branch `bma/25.2`, made from `main`, smaller diff first. Not into `main`: the protocol lands with Milestone 25. Then an integration VERIFY on `bma/25.2` by an agent that did neither leaf: both leaves' criteria, plus the substring identity, plus a read of §4 as a whole.
