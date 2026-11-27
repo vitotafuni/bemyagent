@@ -60,3 +60,14 @@ Result: **PASS**.
 - Length: 1003 characters, the longest line in the file; the nice-to-have above should replace words, not add them.
 
 Verdict: PASS_WITH_CAVEATS
+
+## Re-verify after 39ec890
+Evidence (commands run now): `git diff 820bafa..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+9); `04_verify.md` untouched by the executor. The `-`/`+` *Miss review* lines are identical in both files. Block extract (awk, 03 row) → 111 lines = rules 111; python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`; vs `main` still 1 line added to each rules file (cap 8). Clause 1040 bytes (`wc -c`, multibyte arrows/dashes and newline included), about 1023 characters: +34 over the first version.
+
+- **Must-fix (UPGRADE caveat)**: "fixes the docs where the cause lives (in these rules → `05` or your tool's rule file: an upgrade overwrites this file)" → **resolved**.
+- **Subjects**: "An examiner, an agent that did not do the work, reads the files only, never talking to the user … It returns the miss report …. The main agent shows the user the evidence, confirms the goal, fixes the docs …, redoes." → **resolved**. The examiner no longer gets a subject-less "show the user".
+- **Report contents**: the one miss report now lists "open questions, whether it was independent (*Who verifies*; the user talked to it → not)" with the other fields → **resolved**. There is now one report, so it is clear which report is meant.
+- Criterion 1 elements re-read: all still present. One weaker spot: the old explicit "no such agent → not independent" is now carried only by the *Who verifies* pointer, which says it ("Where it is not, say so"). Acceptable. Criterion 2: still no every-task trigger, no commit/ignore wording, no repository address (read whole).
+- Still open (nice-to-have, not blocking): the clause is the file's longest line; `feat:` was committed before VERIFY; the `02_tasks.md` checklist is unticked.
+
+Verdict: PASS
