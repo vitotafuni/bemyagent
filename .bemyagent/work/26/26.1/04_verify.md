@@ -77,3 +77,16 @@ Evidence (commands run now): `git diff 44681a9..bma/26.1 --stat` → only `00-ai
 Wording: clear. It points to a place (the title, line 1) and a pattern that matches that line (`… — BEMYAGENT 3.6.0`). "This file" already means the rules file in the same clause ("an upgrade overwrites this file"), so it is used the same way in both places. Inside `BEMYAGENT.md` the outer title (`# BEMYAGENT Bootstrap Template`) has no version, but the clause is meant to be read in the installed `00-ai-rules.md`, where it resolves. Whether agents now copy the number is for the 26.2 pilot to measure, not this check.
 
 Verdict: PASS
+
+## Re-verify after 114b194
+Evidence (commands run now): `git diff 63da0eb..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). The `+` line is the same in both files (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`. Clause now 1145 bytes (`wc -c`), up from 1040.
+`--word-diff`: added "briefed only with the complaint verbatim and the files' paths (no guessed cause, no field filled)". Trimmed: "(unsure whether it is a miss…" → "(unsure: a miss or a change of goal? → ask)"; "(quoted from the conversation log, else the harness transcript…" → "(quoted: conversation log, else harness transcript…"; "(in these rules → `05` or your tool's rule file: an upgrade overwrites this file)" → "(… your tool's rule file; upgrades overwrite this one)".
+
+- **The brief**: clear. An exhaustive list ("only … the complaint verbatim and the files' paths") with the two things it excludes named outright. It matches spec *The examiner does not talk to the user* (input = files + complaint).
+- **Criterion 1 after the trim**: the trigger question, the source order (log → harness transcript → memory marked *reconstructed*) and every other element are still present. Nothing was lost.
+- **Earlier must-fix (UPGRADE caveat)**: **weakened**. "upgrades overwrite this one": "these rules" is plural, so "this one" can only attach, by grammar, to the nearest singular noun, "your tool's rule file". Read that way it says the reverse of the caveat: that the place it recommends is the one overwritten. The old "this file" (the rules file, as in "this file's title" earlier in the same clause) was clear.
+
+## Must-fix
+1. Restore the reference: "upgrades overwrite this one" → "upgrades overwrite this file" (both copies, re-`cmp`). Zero net length.
+
+Verdict: PASS_WITH_CAVEATS
