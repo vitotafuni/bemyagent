@@ -1,0 +1,18 @@
+# 26.1 EXECUTE — the Miss review clause
+Worktree `<base>/bemyagent-task-26.1`, branch `bma/26.1`. Executor: Opus subagent; VERIFY is another agent's.
+
+2026-11-27 | read `00-ai-rules.md` whole (lines 1-111, §1-§8); `06` Milestone 26; `03-code-map.md`; `specs/miss-review.md` whole; `05` Decision 31; `01_think.md`, `02_tasks.md`
+→ result: insertion point = after §4 *Autonomous rigor* (rules line 75; `BEMYAGENT.md` line 109). Baseline: rules block extracted with awk, python `in` check → `substring: True`; worktree clean.
+→ next: PROTOCOL_CHECK: target=.bemyagent/docs/00-ai-rules.md, reason=26.1 Miss review clause in §4 (Critical Review: one paragraph line; reuses *Who verifies*, *hold and show the evidence*, the conversation log of §3). Insert the same line in both files after *Autonomous rigor*.
+
+2026-11-27 | Edit `00-ai-rules.md`: one line `**Miss review:** …` inserted after *Autonomous rigor* (now rules line 76); python inserts the same line (taken from the rules file) after `BEMYAGENT.md` line 109
+→ result: `git diff --numstat` → `1 0 .bemyagent/docs/00-ai-rules.md`, `1 0 BEMYAGENT.md` — 1 line added to the rules block (cap 8); nothing else in `BEMYAGENT.md` changed.
+→ next: extract the block and compare.
+
+2026-11-27 | `awk '/^````markdown$/{f=1;next} /^````$/{f=0} f' BEMYAGENT.md > $TMPDIR/blk.md`; python `open(rules).read() in open(blk).read()`; `head -n 112 blk.md | cmp - 00-ai-rules.md`; `sed -n 1p blk.md`
+→ result: `substring: True`; `cmp: identical (block lines 1-112)`; title `# AI Rules & TTEV Workflow — BEMYAGENT 3.6.0` (unchanged).
+→ next: grep changed files for machine traces.
+
+2026-11-27 | grep for the user name, the base folder name and the home-folder root (the three patterns of the brief) on `BEMYAGENT.md`, `00-ai-rules.md`, this log | wc -l
+→ result: 0.
+→ next: commit `feat: [26.1] miss review …` on `bma/26.1` (the two rules files + this log); `04_verify.md` is the verifier's.
