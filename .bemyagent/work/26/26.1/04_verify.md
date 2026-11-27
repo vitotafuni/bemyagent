@@ -90,3 +90,9 @@ Evidence (commands run now): `git diff 63da0eb..bma/26.1 --stat` → only `00-ai
 1. Restore the reference: "upgrades overwrite this one" → "upgrades overwrite this file" (both copies, re-`cmp`). Zero net length.
 
 Verdict: PASS_WITH_CAVEATS
+
+## Re-verify after f0efd81
+Evidence (commands run now): `git diff f3cf563..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). `--word-diff`, identical in both files: "file; upgrades overwrite this one)" → "file: an upgrade overwrites this file)". The `+` line is the same in both (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`.
+Must-fix resolved: "this file" means the rules file again, as "this file's title" does earlier in the same clause. Nothing else in the clause changed.
+
+Verdict: PASS
