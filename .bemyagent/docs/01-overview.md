@@ -34,6 +34,9 @@ This repository IS the source code of the BEMYAGENT protocol. The protocol gover
 | **Free unit** | `todo` or `in-progress`, not `blocked`, named by no `holds`, held by no running agent. |
 | **PM session** | An unattended run's main session: dispatches units to subagents that read the rules first, keeps only verdicts, parks their questions (rules §8.5). |
 | **Stop judge** | An agent that did none of the work and decides, from the files only, whether an unattended run may stop (rules §8.6; Claude Code: an `agent`-type `Stop` hook). |
+| **Miss review** | After the user says a delivered result is not what they wanted: an examiner locates, from the files, the first layer where request, understanding, plan and result diverge (Milestone 26). |
+| **Examiner** | The agent that runs a miss review: it did not do the work, reads only the files and the complaint, never talks to the user. |
+| **Miss report** | `docs/drafts/miss-YYYY-MM-DD-HHMM.md`, written by a miss review; the user sends it to BMA by hand or deletes it. |
 | **Self-Registration** | Writing the sentinel line into the tool's native rule file (`AGENTS.md`, `CLAUDE.md`, …). |
 | **SRC vs live instance** | `/BEMYAGENT.md` is the distributable template; `/.bemyagent/` is this repo's own instance. |
 | **Resume block** | *Candidate, Milestone 21.* Three lines at the top of `06` — `Task:` / `Intent:` / `Next:` — overwritten whole; the short-term memory a fresh session resumes from. |
