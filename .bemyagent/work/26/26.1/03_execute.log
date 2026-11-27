@@ -30,3 +30,8 @@ Worktree `<base>/bemyagent-task-26.1`, branch `bma/26.1`. Executor: Opus subagen
 2026-11-27 | python replace (count 1, both files): "the rules' release" → "the release in this file's title (`BEMYAGENT X.Y.Z`)" — a placeholder, not `3.6.0`, so the text does not go stale when the title changes at landing
 → result: `git diff --numstat` → `1 1` on each rules file; clause 1023 → 1057 characters; awk block + python `in` → `substring: True`; `head -n 112 blk | cmp - 00-ai-rules.md` → identical; title `BEMYAGENT 3.6.0`; trace grep (the brief's three patterns) → 0.
 → next: commit `fix: [26.1] the report names the release in the rules' title`.
+
+## Correction from the pilot (26.2 run 2: the main agent hinted a cause and pre-filled report fields in the examiner's brief)
+2026-11-28 | python replace (count 1 each, both files): the examiner is now "briefed only with the complaint verbatim and the files' paths (no guessed cause, no field filled)"; words cut elsewhere to compensate: "(unsure: a miss or a change of goal? → ask)", "(quoted: conversation log, else harness transcript, …)", "(… rule file; upgrades overwrite this one)". The release stays "in this file's title", so the examiner reads it there itself.
+→ result: `git diff --numstat` → `1 1` on each rules file; clause 1057 → 1128 characters (+71 net); awk block + python `in` → `substring: True`; `head -n 112 blk | cmp - 00-ai-rules.md` → identical; title `BEMYAGENT 3.6.0`; trace grep (the brief's three patterns) → 0.
+→ next: commit `fix: [26.1] the examiner's brief holds the complaint and the paths, nothing else`.
