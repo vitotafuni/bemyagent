@@ -96,3 +96,17 @@ Evidence (commands run now): `git diff f3cf563..bma/26.1 --stat` → only `00-ai
 Must-fix resolved: "this file" means the rules file again, as "this file's title" does earlier in the same clause. Nothing else in the clause changed.
 
 Verdict: PASS
+
+## Re-verify after b4bdc63
+Evidence (commands run now): `git diff 96a646c..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). The `+` line is the same in both (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`. Clause 1207 bytes (`wc -c`), up from about 1145.
+`--word-diff`: the brief now holds "the complaint and the request verbatim (from the conversation log, else harness transcript, else memory marked *reconstructed*) and the files' paths (no guessed cause, nothing of the report pre-written)". The source order moved from the layer into the brief. Independence moved out of the examiner's list: "The main agent adds whether it was independent (*Who verifies*; no such agent, or the user talked to it → not)".
+
+- **Criterion 1, element by element**: trigger, the question when unsure, no apology, an agent that did not do the work, files only, never talking to the user, open questions in the report, the report stating non-independence (now written by the main agent, and "no such agent" is explicit again), the layers, first divergence = cause, the request as a possible cause with the evidence shown, the source order, no TTEV files → cause, fix/confirm/redo, the report's path and contents, the user sends or deletes it, plus the UPGRADE caveat ("this file") → **all present**.
+- **Self-consistency**:
+  - "Briefed … with the request verbatim" sits next to "reads the files only". Literally, the request in the brief is not a file. In context the brief is the examiner's stated input and "files only" excludes the user, so behaviour is unaffected. A strict reader could still look for the request in the files and set aside the brief's copy: wording tension, not a contradiction.
+  - "verbatim … else memory marked *reconstructed*": memory cannot be verbatim. The marker resolves it.
+  - The memory is now the main agent's, the one that missed. That is unavoidable, and it is labelled.
+  - "Nothing of the report pre-written" and "the main agent adds whether it was independent" do not conflict: the addition comes after the examiner returns the report.
+- **Nice-to-have**: "reads only the brief and the files" in place of "reads the files only" removes the tension at the same length. The clause keeps growing (about 1207 bytes); prefer trims to additions in any later round.
+
+Verdict: PASS
