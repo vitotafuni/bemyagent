@@ -16,3 +16,12 @@ Worktree `<base>/bemyagent-task-26.1`, branch `bma/26.1`. Executor: Opus subagen
 2026-11-27 | grep for the user name, the base folder name and the home-folder root (the three patterns of the brief) on `BEMYAGENT.md`, `00-ai-rules.md`, this log | wc -l
 → result: 0.
 → next: commit `feat: [26.1] miss review …` on `bma/26.1` (the two rules files + this log); `04_verify.md` is the verifier's.
+
+## Self-correction after VERIFY (PASS_WITH_CAVEATS, `04_verify.md`)
+2026-11-27 | read `04_verify.md`; brief: must-fix the UPGRADE caveat (Decision 31), name the subjects, one "miss report" holding open questions and independence; replace words, ≈ same length
+→ result: clause rewritten as one line: the examiner returns the miss report (contents now include open questions and whether it was independent, *Who verifies*); the main agent shows the evidence, confirms the goal, fixes the docs — a cause in these rules → `05` or the tool's rule file, an upgrade overwrites this file — and redoes. Python replaced the old line (count 1) in both files.
+→ next: re-run the checks.
+
+2026-11-27 | `git diff --numstat`; awk block extract + python `in`; `head -n 112 blk | cmp - 00-ai-rules.md`; title line; trace grep (the brief's three patterns) | wc -l
+→ result: `1 1` on each rules file; clause 989 → 1023 characters (+34); `substring: True`; `cmp: identical`; title `BEMYAGENT 3.6.0`; traces 0.
+→ next: commit `fix: [26.1] upgrade caveat; who shows, confirms and redoes`; `04_verify.md` untouched.
