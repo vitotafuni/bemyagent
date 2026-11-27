@@ -71,3 +71,9 @@ Evidence (commands run now): `git diff 820bafa..bma/26.1 --stat` → only `00-ai
 - Still open (nice-to-have, not blocking): the clause is the file's longest line; `feat:` was committed before VERIFY; the `02_tasks.md` checklist is unticked.
 
 Verdict: PASS
+
+## Re-verify after 2c8261b
+Evidence (commands run now): `git diff 44681a9..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). `--word-diff` on the two rules files shows one change, the same in both: `rules'` → `in this file's title (`BEMYAGENT X.Y.Z`)`, so the field now reads "the release in this file's title (`BEMYAGENT X.Y.Z`)". Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`.
+Wording: clear. It points to a place (the title, line 1) and a pattern that matches that line (`… — BEMYAGENT 3.6.0`). "This file" already means the rules file in the same clause ("an upgrade overwrites this file"), so it is used the same way in both places. Inside `BEMYAGENT.md` the outer title (`# BEMYAGENT Bootstrap Template`) has no version, but the clause is meant to be read in the installed `00-ai-rules.md`, where it resolves. Whether agents now copy the number is for the 26.2 pilot to measure, not this check.
+
+Verdict: PASS
