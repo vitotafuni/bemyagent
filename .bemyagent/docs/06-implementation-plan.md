@@ -6,6 +6,8 @@
 
 **Pushed 2026-11-17 (the user): `main` and tag `3.4.0`.** Nothing is ahead of `origin/main`. `3.4.0` releases two protocol changes: Step 0 branches on content (19.5), and the line *Read this file whole* as line 2 of the rules — **unmeasured**, on `main` by the owner's decision (`05` Decision 24; `specs/restore-integrity.md` criterion 3 not met, kept open as the condition for keeping the line). The unpushed history was cleaned of machine paths and session references before the push (21.6, `work/21/21.6/04_verify.md`).
 
+**Milestone 27 — Context Slicing for any file: opened 2026-11-28, nothing run yet.** Next: 27.1 (fixture + pre-registration). The surviving idea of an external proposal (`05` Decision 32); the rest is in `decisions/rejected.md`.
+
 **Milestone 26 — the miss review: released as `3.6.0` on `main` 2026-11-28, together with Milestone 25 — pushed by the user with the tag `3.6.0` 2026-11-28.** Open: 26.4 (the agent's own miss, unproduced).
 
 **Milestone 25 — an unattended run: done 2026-11-26, ships in `3.6.0` with Milestone 26** (the user, 2026-11-28: nothing was online yet, so one release instead of two). Unmeasured where it matters most: an interactive session (`05` Decision 30, *Not known*).
@@ -328,7 +330,7 @@
 
 ## Milestone 26.0 — When the result is not what the user wanted
 **Goal**: after a complaint, the cause of a miss is located from the files by an agent that did not do the work — the request included — instead of a guessed apology; the docs are fixed where the cause lives, and a dated report is left for the user to send to BMA or delete (the user, 2026-11-26/27, from a tester's story). Spec → [specs/miss-review.md](specs/miss-review.md); `05` Decision 31. A protocol change: a release when it lands.
-**Status**: in-progress — released as `3.6.0` with Milestone 25, 2026-11-28 (tag local, push the user's); 26.4 open (spec criterion 3, case A).
+**Status**: in-progress — released as `3.6.0` with Milestone 25, 2026-11-28 (pushed by the user); 26.4 open (spec criterion 3, case A).
 
 | Task | Description | Status |
 |------|-------------|--------|
@@ -336,6 +338,17 @@
 | 26.2 | **The pilot.** Two seeded cases on `bma/26.1`'s rules, two turns each (deliver, then a scripted complaint): A — the agent assumed a missing detail; B — the request stated it, the complaint changes it. Scored on one question each by an agent that wrote neither the text nor the apparatus. `work/26/26.2/`. | **done 2026-11-28 — PASS_WITH_CAVEATS** under the loosened brief clause (the user, 2026-11-28, after runs 3t3 and 4 failed it as first written: the main agent pre-filled release/independence, never a cause). Four runs, single Sonnet arms, scored by an agent that wrote neither text nor apparatus: the cause right in all 5 reports, held against "it was a miss", no apology. Not covered: the agent's own miss (unproduced twice — the Saturation Check parks first), confirm-the-goal (headless), the not-independent branch (`work/26/26.2/04_verify.md`) |
 | 26.3 | **Landing.** Merge into `main`, title `3.6.0`, local tag; push the user's. | **done 2026-11-28** — merge `d70ae7e` (title `3.6.0` as merged), local tag `3.6.0`; integration VERIFY by a fresh agent PASS_WITH_CAVEATS (`work/26/26.3/04_verify_integration.md`): nothing beyond the branch and the title, `cmp` identical; caveat — with `interactiveMode=false` Pacing would park the miss-or-change question while the user is present (spec, open questions) |
 | 26.4 | **The agent's own miss, unproduced.** Spec criterion 3, case A: an examiner facing the agent's own silent assumption. Both plants (currency, VAT) were parked by the Saturation Check before any assumption — it needs a detail the agent does not perceive as unknown, or the first real miss reviewed by hand. | todo |
+
+## Milestone 27.0 — Context Slicing for any file
+**Goal**: large source files are read by slices, as docs and work files already are — if a measured round shows agents read less of them and do the task as well. Spec → [specs/context-slicing-any-file.md](specs/context-slicing-any-file.md); `05` Decision 32. A protocol change: a release when it lands.
+**Status**: todo — opened 2026-11-28.
+
+| Task | Description | Status |
+|------|-------------|--------|
+| 27.1 | **Fixture and pre-registration.** A `harness/` fixture with a task that needs a few lines of a module of 200–2,000 lines, checkable by a command; scoring written in `01_think.md` before any arm runs (unbounded large reads from the transcript, cost via `tokens.py`, the task's check). Apparatus by a Sonnet subagent. | todo |
+| 27.2 | **The candidate text.** "any docs/work file" → "any file" in §3 *Context Slicing*, on `bma/27.2` in a worktree beside `src/`; both copies identical (`cmp`). Written by one agent, checked by another. | todo |
+| 27.3 | **The round.** Control vs candidate, N=3 each, model pinned, headless arms (the user's shell if the classifier refuses); scored by an agent that wrote neither text nor apparatus. | todo — after 27.1, 27.2 |
+| 27.4 | **Landing or rejection.** Better with correctness unchanged → merge, MINOR release (title and tag together, push the user's); otherwise a line in `decisions/rejected.md`. | todo — after 27.3 |
 
 ## Backlog (unscheduled)
 - **The rejected register's `05:LINE` evidence has drifted**: every decision added to `05` above *Engineering Learnings* (26, 27, 28) moves the lines the register cites below it — e.g. the register's `05:225` (*0 of 9 logs*) is now near line 264. Either re-point the references by a script at each landing, or cite a heading instead of a line (`specs/rejected-register.md` fixes the format).
