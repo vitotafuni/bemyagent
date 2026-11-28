@@ -13,7 +13,7 @@ Two things the protocol does not say today: which ideas deserve an evaluation, a
 Origin: the user, chat 2026-11-12.
 
 ## What is known
-- Rejections exist, scattered: Engineering Learnings bullets, dropped plan rows with a reopening condition (`05`:505), verdicts inside gitignored drafts (`drafts/prompt-logs.md`). No index keyed to the idea.
+- Rejections exist, scattered: Engineering Learnings bullets, dropped plan rows with a reopening condition (`05`:505), verdicts inside gitignored drafts (then `drafts/prompt-logs.md`). No index keyed to the idea.
 - `drafts/` is gitignored here and the rule says *promote, then delete*: a draft that is not promoted has no prescribed end. The gitignored-draft trap fired twice (`05`:251).
 - A rejection can outlive its premise unnoticed: `activeContext.md` (Decision 18) rested on `03_execute.log` covering the need, later measured 0/10; nobody reopened it until the idea came back on 2026-11-12. Others: 20.4/20.5, 14.12 → 14.14, EARS (`05`:241).
 - *Rejections on harm are robust; rejections on redundancy are fragile* (`05`:410) — the kind belongs on the line.

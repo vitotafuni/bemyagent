@@ -6,13 +6,13 @@
 
 **Pushed 2026-11-17 (the user): `main` and tag `3.4.0`.** Nothing is ahead of `origin/main`. `3.4.0` releases two protocol changes: Step 0 branches on content (19.5), and the line *Read this file whole* as line 2 of the rules — **unmeasured**, on `main` by the owner's decision (`05` Decision 24; `specs/restore-integrity.md` criterion 3 not met, kept open as the condition for keeping the line). The unpushed history was cleaned of machine paths and session references before the push (21.6, `work/21/21.6/04_verify.md`).
 
-**Milestone 26 — the miss review: released as `3.6.0` on `main` 2026-11-28, together with Milestone 25 — the tag `3.6.0` is local, NOT pushed: the push of `main` and of the tag is the user's.** Title printed beside the tag before the push (Decision 28). Open: 26.4 (the agent's own miss, unproduced).
+**Milestone 26 — the miss review: released as `3.6.0` on `main` 2026-11-28, together with Milestone 25 — pushed by the user with the tag `3.6.0` 2026-11-28.** Open: 26.4 (the agent's own miss, unproduced).
 
 **Milestone 25 — an unattended run: done 2026-11-26, ships in `3.6.0` with Milestone 26** (the user, 2026-11-28: nothing was online yet, so one release instead of two). Unmeasured where it matters most: an interactive session (`05` Decision 30, *Not known*).
 
-**Milestone 24 — a version label: 24.1 landed on `main` 2026-11-24 and rides in `3.5.0` with Milestone 23** (the user, 2026-11-25: nothing was online yet). The rules' title reads `BEMYAGENT 3.5.0`; the tag `3.5.0` was made again on the commit that holds both, locally — **NOT pushed: the push of `main` and of the tag is the user's**. Before any tag: print the number in the title (command in `03`, `BEMYAGENT.md` row) and show it beside the tag in the summary before the push (`05` Decision 28). The branch `bma/24.1` is kept (its text says `3.6.0`, the number the arms ran with), its worktree removed.
+**Milestone 24 — a version label: 24.1 landed on `main` 2026-11-24 and rides in `3.5.0` with Milestone 23** (the user, 2026-11-25: nothing was online yet). The rules' title reads `BEMYAGENT 3.5.0`; the tag `3.5.0` was made again on the commit that holds both, locally — **NOT pushed: the push of `main` and of the tag is the user's**. Before any tag: print the number in the title (command in `03`, `BEMYAGENT.md` row) and show it beside the tag in the summary before the push (`05` Decision 28). The candidate branch `bma/24.1` was deleted 2026-11-28.
 
-**Milestone 23 — the conversation log with both voices: 23.2 landed on `main` 2026-11-21; its release `3.5.0` now also carries Milestone 24 (above).** This machine's hooks now call the repo's own `.bemyagent/hooks/claude-code/conversation-log.sh`. Still open: several days of use not yet looked at (read a few files under `log/2026-11/`); the contract-only control and every other harness (`drafts/log-other-harnesses.md`); the branch `bma/23.2` is kept, its worktree removed.
+**Milestone 23 — the conversation log with both voices: 23.2 landed on `main` 2026-11-21; its release `3.5.0` now also carries Milestone 24 (above).** This machine's hooks now call the repo's own `.bemyagent/hooks/claude-code/conversation-log.sh`. Still open: several days of use not yet looked at (read a few files under `log/2026-11/`); the contract-only control and every other harness (`drafts/log-other-harnesses.md`); the candidate branch `bma/23.2` was deleted 2026-11-28.
 
 **Milestone 22 — the site (opened 2026-11-18), pushed by the user 2026-11-20** (`main`, no tag: `BEMYAGENT.md` is unchanged). To check on bemyagent.md, not yet confirmed in the session: `v3.4.0 · 2026-11-17` above the title, the rewritten README as the page. Not yet seen by anyone: a run on GitHub; whether the `github-pages` environment accepts a deployment started by a tag (first seen at the next release — `specs/site-version.md` criterion 4).
 - **22.3** (the README follows each release by itself): the user's choice pending — recommended a release command that makes the annotated tag with its explanation, plus a *Releases* section the page builds from the tags (`drafts/readme-follows-release.md`).
@@ -186,7 +186,7 @@
 | 14.15 | **Run 2026-11-08, 6 Sonnet arms, the treatment round the generated code map has been owed since 20.5 reversed 14.13.** Treatment at **ceiling: 3/3 fresh, 25/25 file-observations, 0 fabricated, `derived block` line 3/3**. Control **1/3 fully fresh** — a split, which the pre-launch reading calls a **null**. **Does not land.** The pre-registration was defective (metric per occasion, reading per arm) and was honoured as written rather than repaired after the data. Two findings worth more than the verdict: **the shipped protocol lets a derived block be hand-written and one control arm did it unprompted**, 14.12's failure without the clause; and **a control rate is a sample, not a tier property** — 20.5 read 3/3 stale on this seed, here one control is fresh 8/8 → `work/14/14.15/04_verify.md` | done |
 
 ## Milestone 15.0 — FEDERATION issue (first external report)
-**Goal**: Triage and act on 11 observations from agents run at zero context, on virgin sandboxes, with a model different from the author. 9/11 verified verbatim against our files; the 4 mechanically-checkable defects are present in **every tag ever published**. Full triage: `drafts/federation-issue.md`.
+**Goal**: Triage and act on 11 observations from agents run at zero context, on virgin sandboxes, with a model different from the author. 9/11 verified verbatim against our files; the 4 mechanically-checkable defects are present in **every tag ever published**. Outcomes: `05` Engineering Learnings and `work/15/` (the triage draft was local, deleted 2026-11-28).
 **Status**: done — 15.3 done (null, #7a not landed); 15.1 done (Tier 1 text fixes applied 2026-10-23). **15.7 and 15.9 dropped 2026-11-10**: no trigger candidate exists for the first, which folds into 16.3, and the second needs a convention whose violation is the cheap path, which this fixture does not offer.
 
 | Task | Description | Status |
@@ -207,7 +207,7 @@
 | 15.12 | Kiro artifact comparison, run 2026-10-23 on controlled input (1.85 credits). **Its CLI has no spec flow — the `requirements/design/tasks` triple is IDE-only**, so that capability is not scriptable and was not measured. What was measured: the clarifying-questions behaviour is **harness, not model** (Plan 3 questions 2/2, default 0, same pinned model); **neither mode wrote a single artifact to disk**, the plan living only in `~/.kiro/sessions/*.jsonl` outside the repo — Decision 21 confirmed from outside; and **their permission gates block where ours only self-report** → `work/15/15.12/04_verify.md` | done |
 
 ## Milestone 16.0 — Conversation log (issue #3)
-**Goal**: Decide issue #3 — an optional, harness-agnostic raw conversation log in the repo. Full triage: `drafts/prompt-logs.md`.
+**Goal**: Decide issue #3 — an optional, harness-agnostic raw conversation log in the repo. Verdict: `work/16/16.1/04_verify.md` (the triage draft was local, deleted 2026-11-28).
 **Status**: done — remedy rejected at 0/9, mechanism proved by hook, contract landed as opt-out.
 
 | Task | Description | Status |
@@ -218,7 +218,7 @@
 | 16.3 | The problem remains open and is **not** closed by rejecting the remedy: 7/9 is too large to file away. Any future candidate must hang on an event the agent recognises while producing it — Decision 21's shape — not on a per-turn cadence, which is now measured at zero twice **Dropped 2026-11-10 as a task, not as a problem:** no candidate exists, the shape one must take is recorded above, and the 7/9 stays in `05`. 15.7 is folded into it. | dropped |
 
 ## Milestone 17.0 — RUNTIME_CHECK tag (DRT proposal, external)
-**Goal**: Measure the one surviving part of the DRT patch — does naming a command per criterion in `02_tasks.md` change which command the agent names? Full triage and the three rejections: `05` Engineering Learnings; working notes in `drafts/deterministic-runtime-triggers.md`.
+**Goal**: Measure the one surviving part of the DRT patch — does naming a command per criterion in `02_tasks.md` change which command the agent names? Full triage and the three rejections: `05` Engineering Learnings; verdict `work/17/17.2/04_verify.md` (the working notes were a local draft, deleted 2026-11-28).
 **Status**: **closed — rejected.** The tag buys no detection and inflates non-falsifiable evidence 3/3. Verdict: `work/17/17.2/04_verify.md`. **The whole DRT line is closed**: every proposed remedy is now either rejected on mechanism or measured.
 
 | Task | Description | Status |
@@ -299,7 +299,7 @@
 | 22.3 | **The README follows each release by itself** (the user, 2026-11-18: *I thought we updated it at every step of the protocol*). Options and a recommendation in `drafts/readme-follows-release.md`. | todo — the user's choice among the options |
 
 ## Milestone 23.0 — A conversation log with both voices, set up at bootstrap
-**Goal**: the log holds the agent's replies beside the user's messages, kept in the project until the user deletes them; and the protocol tells the agent how to set it up for its harness — a contract in pseudo-code and one worked example — instead of a sentence addressed to nobody (the user, 2026-11-20). Design and limits → `drafts/log-both-sides.md`. A protocol change: a release when it lands.
+**Goal**: the log holds the agent's replies beside the user's messages, kept in the project until the user deletes them; and the protocol tells the agent how to set it up for its harness — a contract in pseudo-code and one worked example — instead of a sentence addressed to nobody (the user, 2026-11-20). Design and limits → `work/23/23.1/01_think.md`, `work/23/23.2/` and `05` Decision 27. A protocol change: a release when it lands.
 **Status**: in-progress — opened 2026-11-20.
 
 | Task | Description | Status |
@@ -308,7 +308,7 @@
 | 23.2 | **The instruction.** Bootstrap step + contract + worked example in `BEMYAGENT.md`; line 70 widened to two voices; in UPGRADE, one clause (existing log files are never converted or moved) and one optional checkbox (set the hook up). Tested on clean two-turn arms by someone who did not write it, with and without the example; Claude Code only. | **done 2026-11-21 — PASS_WITH_CAVEATS**, landed on `main`, release `3.5.0` (`05` Decision 27). Checked by agents that did not write it: three mechanical passes, two pilots, a round of 12 arms (haiku, sonnet × consent / none × 3): with consent a working log in 4 of 6, the 2 misses being the tool's denial of the settings write in headless; without, 0 of 6 switched on. Not run: the contract-only control; any other harness. `work/23/23.2/04_verify.md` |
 
 ## Milestone 24.0 — A version label: which release a project is on, and which one a file is
-**Goal**: a person who hands an agent a `BEMYAGENT.md` is told when it is older than what the project runs (a downgrade) and when it is the same (nothing to upgrade), instead of going through an upgrade for nothing or backwards (the user, 2026-11-22: *many ask how to tell from which version to which*). The number is a label for the human; the upgrade stays a comparison of states (Decision 12 reopened on that one point). → `drafts/version-in-the-file.md`.
+**Goal**: a person who hands an agent a `BEMYAGENT.md` is told when it is older than what the project runs (a downgrade) and when it is the same (nothing to upgrade), instead of going through an upgrade for nothing or backwards (the user, 2026-11-22: *many ask how to tell from which version to which*). The number is a label for the human; the upgrade stays a comparison of states (Decision 12 reopened on that one point). → `05` Decision 28, `work/24/24.1/01_think.md`.
 **Status**: in-progress — opened 2026-11-22.
 
 | Task | Description | Status |

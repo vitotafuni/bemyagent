@@ -74,7 +74,7 @@ answers "altre volte".
 (a rule ambiguous, missing, or contradicted), the agent drafts a proposal for the BEMYAGENT
 repository: the rule quoted, the case **without the project's content**, the smallest change. It
 offers it to the user as an issue or pull request; **it never sends it itself** — outward-facing,
-public. Precedent: `drafts/federation-issue.md`, an external report that found real defects.
+public. Precedent: the FEDERATION issue (Milestone 15), an external report that found real defects.
 
 ## Critical review
 
