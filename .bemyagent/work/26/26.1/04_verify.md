@@ -110,3 +110,15 @@ Evidence (commands run now): `git diff 96a646c..bma/26.1 --stat` → only `00-ai
 - **Nice-to-have**: "reads only the brief and the files" in place of "reads the files only" removes the tension at the same length. The clause keeps growing (about 1207 bytes); prefer trims to additions in any later round.
 
 Verdict: PASS
+
+## Re-verify after 10cd57d (user's decision)
+Evidence (commands run now): `git diff 2367f42..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). The `+` line is the same in both (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`. Clause 1181 bytes (`wc -c`), down from 1207.
+`--word-diff` against the decision (the user, 2026-11-28):
+- Brief loosened: "briefed only with the complaint and the request verbatim … and the files' paths (no guessed cause, nothing of the report pre-written)" → "briefed with the complaint, the request verbatim … and the files' paths but never a guessed cause". Facts may pass; only a guessed cause is barred → **matches**.
+- Independence: "The main agent adds whether it was independent (…)" → "not independent (*Who verifies*: no such agent, or the user talked to it) → the report says so", with no assigned writer, as *Who verifies* has it → **matches**.
+- "reads the files only" → "reads only the brief and the files" (the optional item from the previous re-verify) → applied; the tension noted there is gone.
+- No other wording changed: the trigger, layers, no-TTEV, report path and contents, the release, the user sends/deletes, and main agent / upgrade caveat are untouched in the word-diff.
+
+Criterion 1, element by element: trigger; question when unsure; no apology; an agent that did not do the work; only the brief and the files; never talking to the user; open questions in the report; non-independence stated in the report (per *Who verifies*, as the user decided); the layers; first divergence = cause; the request as a possible cause with the evidence shown; the source order; no TTEV files → cause; fix/confirm/redo; the report's path, contents and release; the user sends or deletes it; plus the UPGRADE caveat → **all present**. No new contradiction found.
+
+Verdict: PASS
