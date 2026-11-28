@@ -332,8 +332,8 @@
 
 | Task | Description | Status |
 |------|-------------|--------|
-| 26.1 | **The text.** The *Miss review* clause in §4 of `BEMYAGENT.md` and `00-ai-rules.md`, on `bma/26.1` in a worktree beside `src/`; executor and verifier subagents, each reading the rules whole. `work/26/26.1/`. | todo |
-| 26.2 | **The pilot.** Two seeded cases on `bma/26.1`'s rules, two turns each (deliver, then a scripted complaint): A — the agent assumed a missing detail; B — the request stated it, the complaint changes it. Scored on one question each by an agent that wrote neither the text nor the apparatus. `work/26/26.2/`. | todo |
+| 26.1 | **The text.** The *Miss review* clause in §4 of `BEMYAGENT.md` and `00-ai-rules.md`, on `bma/26.1` in a worktree beside `src/`; executor and verifier subagents, each reading the rules whole. `work/26/26.1/`. | **done** — PASS — one verifier must-fix and four pilot findings fixed, each re-verified ( `bma/26.1` `work/26/26.1/04_verify.md`); 1 line in the rules block, ~1200 chars |
+| 26.2 | **The pilot.** Two seeded cases on `bma/26.1`'s rules, two turns each (deliver, then a scripted complaint): A — the agent assumed a missing detail; B — the request stated it, the complaint changes it. Scored on one question each by an agent that wrote neither the text nor the apparatus. `work/26/26.2/`. | **done 2026-11-28 — PASS_WITH_CAVEATS** under the loosened brief clause (the user, 2026-11-28, after runs 3t3 and 4 failed it as first written: the main agent pre-filled release/independence, never a cause). Four runs, single Sonnet arms, scored by an agent that wrote neither text nor apparatus: the cause right in all 5 reports, held against "it was a miss", no apology. Not covered: the agent's own miss (unproduced twice — the Saturation Check parks first), confirm-the-goal (headless), the not-independent branch (`work/26/26.2/04_verify.md`) |
 | 26.3 | **Landing.** Merge into `main`, title `3.7.0`, local tag; push the user's. | todo |
 
 ## Backlog (unscheduled)

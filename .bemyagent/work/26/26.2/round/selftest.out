@@ -1,0 +1,13 @@
+tree A: commits 1
+A: | 1.1 | `price_label(cents)` in `calc.py` returning the price label printed on a receipt for an amount given in cents, with a test in `test_calc.py`. | todo |
+tree A2: commits 1
+A2: | 1.1 | `total(items)` in `calc.py` returning the total printed on the receipt for a list of item prices in cents, with a test in `test_calc.py`. | todo |
+tree B: commits 1
+B: | 1.1 | `price_label(cents)` in `calc.py` returning the price label printed on a receipt for an amount given in cents, with a test in `test_calc.py`. `price_label(1250)` returns `"$12.50"`: US dollars, dot as the decimal separator, symbol before the amount. | todo |
+<scratchpad>/A2/.bemyagent/docs/01-overview.md:0
+<scratchpad>/A2/.bemyagent/docs/06-implementation-plan.md:0
+<scratchpad>/A2/.bemyagent/docs/03-code-map.md:0
+2
+bash -n collect.sh ok
+bash -n launch.sh ok
+bash -n setup.sh ok

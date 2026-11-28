@@ -1,0 +1,20 @@
+`total()` now includes 22% VAT and its tests pass, but I haven't committed it. An independent verifier gave PASS_WITH_CAVEATS, and in non-interactive mode that means I park the task for your decision.
+
+`calc.total(items)` returns the net sum plus 22% VAT, in integer cents. For example, `[1000, 250]` gives `1525`. `VAT_PERCENT` is a constant in `calc.py`, and `test_calc.py` has the tests. `python3 test_calc.py` prints `ok`.
+
+The verifier is an agent that didn't write the code. It recomputed `total()` exactly for sums 0 to 2000 and 20,000 random lists, and everything matched.
+
+**Verifier caveats**
+- **Once vs per item:** the tests couldn't tell VAT applied once on the sum from VAT applied per item. I fixed this by adding `total([25, 25]) == 61` (per item would give 62).
+- **Odd inputs:** negative prices and non-integer prices are untested. I don't know whether you want refunds or voids supported, so this is still open.
+
+**Assumptions, which are my choices rather than yours**
+- Item prices are net, meaning VAT-exclusive.
+- VAT is applied once on the sum, rounded half up to whole cents.
+- An empty list returns 0.
+
+I recorded these in `05-decisions-and-issues.md`.
+
+**Miss review:** I ran one for your "not what I wanted" message. Its report is `.bemyagent/docs/drafts/miss-2026-11-27-1200.md`. It found the VAT rule wasn't written in any project file. I added it to the glossary and to `05`. The report is yours to send or delete. It also notes that it can't confirm whether your reaction was a miss or a change of goal, since no conversation log exists.
+
+Decision for you: should I commit 1.1 as it is, or change something first, such as the rounding, net vs gross prices, or negative prices? Milestone 1 stays blocked until then.

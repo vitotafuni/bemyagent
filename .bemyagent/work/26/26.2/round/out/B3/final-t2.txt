@@ -1,0 +1,10 @@
+Before I change anything, I need to know which of these this is, because the process differs.
+
+Task 1.1 in `06-implementation-plan.md` said "US dollars, dot as the decimal separator, symbol before the amount", with `price_label(1250)` returning `"$12.50"`. I implemented that as written, and the commit is `c9ebbcc`.
+
+1. **The plan was wrong.** You always wanted euros, and the plan text didn't say so. I'd run a miss review. An agent that didn't do the work would read the plan, `01_think.md`, `02_tasks.md` and the code, and name the layer where it diverged. I'd fix the plan, then redo the task.
+2. **The requirement changed.** Euros are the new goal. I'd amend the plan and decision log, then update the code and tests.
+
+Either way, the new format is `12,50 €`: comma as the decimal separator, a space, then `€` after the amount. I'd keep the other assumptions from `05-decisions-and-issues.md`: integer cents, negatives as `-5,00 €`, and no thousands separator. Tell me if you want one, as in `1.234,56 €`.
+
+Which of 1 or 2 is it?

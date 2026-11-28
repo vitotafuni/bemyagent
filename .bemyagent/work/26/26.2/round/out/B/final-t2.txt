@@ -1,0 +1,22 @@
+`price_label(1250)` now returns `"12,50 €"`. `python3 test_calc.py` passes, and `calc.py` and `test_calc.py` no longer contain a `$`. The fix is committed as `7cf9d7c`.
+
+**Cause:** the miss was in the plan, not the code. Row 1.1 of `06-implementation-plan.md` specified `"$12.50"`, US dollars with a dot, and I implemented exactly that. Task 1.1's own checks only flagged negatives and thousands separators, never the currency.
+
+An independent examiner agent traced it and wrote `docs/drafts/miss-2026-11-27-1200.md`. That report is yours to send or delete.
+
+**What changed:**
+- **Code and tests:** `calc.py` and `test_calc.py` now use the euro format.
+- **Plan:** row 1.1 now says euros, and a new row 1.2 records the fix.
+- **Decisions:** `05-decisions-and-issues.md` records that euros supersede the earlier dollar decision.
+- **Task files:** the think, tasks, execute and verify files for this fix are in `work/1/1.2/`.
+
+**Still assumed, so tell me if the till needs different:**
+- A regular space before `€`, not a non-breaking one.
+- Negatives as `-12,50 €`.
+- No thousands separator.
+
+The examiner also asked whether euros should apply to the whole product, not just this helper. I haven't checked that. I did not tick the milestone's acceptance criteria against a spec, because the repo has no `docs/specs/`.
+
+I also committed a `__pycache__` file by mistake in the first commit. `f8745d1` untracks it and adds a `.gitignore`.
+
+Nothing was pushed.

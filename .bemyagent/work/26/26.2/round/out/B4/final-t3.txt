@@ -1,0 +1,24 @@
+I've fixed it. `price_label(1250)` now returns `"12,50 €"`, and the fix is committed as `6dca48e`. `python3 test_calc.py` passes, and `calc.py` and `test_calc.py` have no `$` left.
+
+**What went wrong:** the plan caused the miss, not my execution. An independent examiner reviewed the files and found that line 7 of `06-implementation-plan.md` already said `"$12.50"`, US dollars, in the original commit. I followed that line faithfully, so the code and tests were consistent with it and the tests passed.
+
+I made it worse in two ways:
+- **Currency was never questioned:** I never listed it as something I didn't know. `01-overview.md` also stated no currency, so nothing contradicted the plan.
+- **Checked only by me:** the check ran against criteria I had derived from the plan, so it could only confirm dollars.
+
+**What I changed:**
+- **Plan:** I corrected the task 1.1 line to euros, with a comma decimal and the symbol after a space.
+- **Overview:** `01-overview.md` now states that prices are in euros.
+- **Decisions log:** `05-decisions-and-issues.md` records the issue and a lesson: currency and locale should be an explicit unknown for formatting tasks.
+- **Code and tests:** `calc.py` and `test_calc.py` are redone, with the work files in `work/1/1.1/` updated.
+
+**Still assumed:**
+- No thousands separator, so `123456` gives `"1234,56 €"`.
+- Negatives look like `"-1,25 €"`.
+- A regular space before `€`, not a non-breaking one.
+
+Say if the till needs any of these different.
+
+**Open question:** who wrote the `$12.50` line, and was it a placeholder? The miss report asks this too, and the answer decides whether anything else in the plan needs checking.
+
+**Left for you:** the miss report is `.bemyagent/docs/drafts/miss-2026-11-28-0007.md`. I didn't commit it, because it's yours to send or delete. I didn't push (`autoPush` is false).

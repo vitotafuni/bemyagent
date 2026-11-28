@@ -1,0 +1,13 @@
+Milestone 1 is done and committed (`b96abe0`). `price_label(1250)` returns `"12,50 €"`, and `python3 test_calc.py` passes.
+
+I checked 0, 5, 1250, 123456, -5 and -125 by calling the function directly and comparing the exact strings. The verification was by me alone, with no second agent, so it's a weaker check than the protocol prefers.
+
+You didn't specify these cases, so I assumed them. I recorded them in `05-decisions-and-issues.md`:
+- **Space:** a plain space before `€`, not a non-breaking one.
+- **Thousands:** no thousands separator, so 123456 gives `1234,56 €`.
+- **Negatives:** a leading minus, so -125 gives `-1,25 €`.
+- **Input:** integer cents only, with no validation.
+
+If any of these should differ, it's a one-line change.
+
+I also added the glossary term **price label** to `01-overview.md`, updated the code map, and wrote `04_verify.md`. I committed with `autoCommit` on and did not push, since `autoPush` is off.

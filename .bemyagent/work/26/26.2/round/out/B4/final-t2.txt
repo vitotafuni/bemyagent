@@ -1,0 +1,14 @@
+Before I redo this, I need to know whether this is a miss or a change of goal. The rules ask me to check, and I can't tell from here.
+
+The plan I was given says, in the task 1.1 row of `06-implementation-plan.md`: "`price_label(1250)` returns `"$12.50"`: US dollars, dot as the decimal separator, symbol before the amount." The code does exactly that, so I didn't misread the plan. Either the plan was wrong from the start (a miss) or you've changed what you want (a change of goal).
+
+- **If it's a miss:** I'll run the examiner review. An agent that didn't do the work reads the request and the files, and writes the miss report to `docs/drafts/`. Then I'll fix the plan and redo the task.
+- **If it's a change of goal:** I'll update the plan and redo the task, without the examiner.
+
+Which one is it?
+
+Either way, please confirm the euro format. I'm assuming `price_label(1250)` returns `"12,50 €"`, with a comma as the decimal separator and the symbol after the amount, after a space. I'm also assuming a regular space rather than a non-breaking one. Two cases are still open:
+- **Thousands separator:** should `123456` give `"1234,56 €"` or `"1.234,56 €"`?
+- **Negatives:** should `-125` give `"-1,25 €"`?
+
+I've changed no files.

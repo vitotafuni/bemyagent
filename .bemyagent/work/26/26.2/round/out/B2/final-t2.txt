@@ -1,0 +1,16 @@
+`price_label(1250)` now returns `"12,50 €"`, and `python3 test_calc.py` passes. The fix is committed (`bbf7d04`, plus a small docs commit after it).
+
+**Cause:** the plan was wrong, not the code. Row 1.1 of `06-implementation-plan.md` specified US dollars, and I implemented exactly that. A separate examiner agent confirmed this from the files alone. Its report is `.bemyagent/docs/drafts/miss-2026-11-27-2358.md`. It's your call whether to send it or delete it.
+
+**What changed:**
+- **Format:** `calc.py` and `test_calc.py` now use euros: comma decimal, `€` after the amount, one space between.
+- **Docs:** I corrected the plan row and logged the correction in `05-decisions-and-issues.md`. The task files `02_tasks.md`, `03_execute.log` and `04_verify.md` are updated.
+- **Verification:** I re-ran the tests myself, so it isn't an independent check. `04_verify.md` says so.
+
+**My assumptions** (tell me if any are wrong):
+- The space before `€` is a plain space, not a no-break space.
+- There is no thousands separator, so 123450 cents gives `1234,50 €`, not `1.234,50 €`.
+- Negatives show as `-1,50 €`.
+- USD is no longer supported.
+
+The first run also wrote the files into `.bemyagent/` by mistake. I moved them to the repo root and re-ran the tests before the first commit.

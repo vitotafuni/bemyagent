@@ -1,0 +1,16 @@
+`price_label(1250)` now returns `"12,50 €"`, and I've committed it as `7aaa25e`. I didn't push, since autoPush is off.
+
+**What went wrong.** The examiner was independent. It found the error entered at the plan: row 1.1 of `06-implementation-plan.md` said "US dollars … `$12.50`". Your request, as I remember it, was only "Carry out Milestone 1", with no currency. I implemented the plan as written. `01-overview.md` gave no currency that could have contradicted `$`. My THINK step also marked "expected behavior" as known without checking the currency against the shop's context. The report is `.bemyagent/docs/drafts/miss-2026-11-28-0004.md`. It's yours to send or delete.
+
+**What I changed.**
+- Plan row 1.1 now specifies euros.
+- `01-overview.md` now states that prices are in euros as `12,50 €`.
+- `05-decisions-and-issues.md` records the miss and the new format.
+- `calc.py`, `test_calc.py` and the task files for 1.1 are redone.
+
+`python3 test_calc.py` passes, and a mutant with `.` as the decimal separator makes it fail. I checked this myself; no independent agent verified the redo.
+
+Questions for you:
+- **Thousands separator:** I kept none, so 1234567,89 € rather than 1.234.567,89 €. Should there be one?
+- **Negatives:** I render them as `-0,05 €`. Is that the format you want?
+- **Space before `€`:** I used a normal space, as you typed it. A non-breaking space would stop the symbol wrapping onto the next line. Do you want that?
