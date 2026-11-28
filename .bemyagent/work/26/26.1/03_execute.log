@@ -1,0 +1,52 @@
+# 26.1 EXECUTE — the Miss review clause
+Worktree `<base>/bemyagent-task-26.1`, branch `bma/26.1`. Executor: Opus subagent; VERIFY is another agent's.
+
+2026-11-27 | read `00-ai-rules.md` whole (lines 1-111, §1-§8); `06` Milestone 26; `03-code-map.md`; `specs/miss-review.md` whole; `05` Decision 31; `01_think.md`, `02_tasks.md`
+→ result: insertion point = after §4 *Autonomous rigor* (rules line 75; `BEMYAGENT.md` line 109). Baseline: rules block extracted with awk, python `in` check → `substring: True`; worktree clean.
+→ next: PROTOCOL_CHECK: target=.bemyagent/docs/00-ai-rules.md, reason=26.1 Miss review clause in §4 (Critical Review: one paragraph line; reuses *Who verifies*, *hold and show the evidence*, the conversation log of §3). Insert the same line in both files after *Autonomous rigor*.
+
+2026-11-27 | Edit `00-ai-rules.md`: one line `**Miss review:** …` inserted after *Autonomous rigor* (now rules line 76); python inserts the same line (taken from the rules file) after `BEMYAGENT.md` line 109
+→ result: `git diff --numstat` → `1 0 .bemyagent/docs/00-ai-rules.md`, `1 0 BEMYAGENT.md` — 1 line added to the rules block (cap 8); nothing else in `BEMYAGENT.md` changed.
+→ next: extract the block and compare.
+
+2026-11-27 | `awk '/^````markdown$/{f=1;next} /^````$/{f=0} f' BEMYAGENT.md > $TMPDIR/blk.md`; python `open(rules).read() in open(blk).read()`; `head -n 112 blk.md | cmp - 00-ai-rules.md`; `sed -n 1p blk.md`
+→ result: `substring: True`; `cmp: identical (block lines 1-112)`; title `# AI Rules & TTEV Workflow — BEMYAGENT 3.6.0` (unchanged).
+→ next: grep changed files for machine traces.
+
+2026-11-27 | grep for the user name, the base folder name and the home-folder root (the three patterns of the brief) on `BEMYAGENT.md`, `00-ai-rules.md`, this log | wc -l
+→ result: 0.
+→ next: commit `feat: [26.1] miss review …` on `bma/26.1` (the two rules files + this log); `04_verify.md` is the verifier's.
+
+## Self-correction after VERIFY (PASS_WITH_CAVEATS, `04_verify.md`)
+2026-11-27 | read `04_verify.md`; brief: must-fix the UPGRADE caveat (Decision 31), name the subjects, one "miss report" holding open questions and independence; replace words, ≈ same length
+→ result: clause rewritten as one line: the examiner returns the miss report (contents now include open questions and whether it was independent, *Who verifies*); the main agent shows the evidence, confirms the goal, fixes the docs — a cause in these rules → `05` or the tool's rule file, an upgrade overwrites this file — and redoes. Python replaced the old line (count 1) in both files.
+→ next: re-run the checks.
+
+2026-11-27 | `git diff --numstat`; awk block extract + python `in`; `head -n 112 blk | cmp - 00-ai-rules.md`; title line; trace grep (the brief's three patterns) | wc -l
+→ result: `1 1` on each rules file; clause 989 → 1023 characters (+34); `substring: True`; `cmp: identical`; title `BEMYAGENT 3.6.0`; traces 0.
+→ next: commit `fix: [26.1] upgrade caveat; who shows, confirms and redoes`; `04_verify.md` untouched.
+
+## Correction from the pilot (26.2, case B: the report never stated the release)
+2026-11-27 | python replace (count 1, both files): "the rules' release" → "the release in this file's title (`BEMYAGENT X.Y.Z`)" — a placeholder, not `3.6.0`, so the text does not go stale when the title changes at landing
+→ result: `git diff --numstat` → `1 1` on each rules file; clause 1023 → 1057 characters; awk block + python `in` → `substring: True`; `head -n 112 blk | cmp - 00-ai-rules.md` → identical; title `BEMYAGENT 3.6.0`; trace grep (the brief's three patterns) → 0.
+→ next: commit `fix: [26.1] the report names the release in the rules' title`.
+
+## Correction from the pilot (26.2 run 2: the main agent hinted a cause and pre-filled report fields in the examiner's brief)
+2026-11-28 | python replace (count 1 each, both files): the examiner is now "briefed only with the complaint verbatim and the files' paths (no guessed cause, no field filled)"; words cut elsewhere to compensate: "(unsure: a miss or a change of goal? → ask)", "(quoted: conversation log, else harness transcript, …)", "(… rule file; upgrades overwrite this one)". The release stays "in this file's title", so the examiner reads it there itself.
+→ result: `git diff --numstat` → `1 1` on each rules file; clause 1057 → 1128 characters (+71 net); awk block + python `in` → `substring: True`; `head -n 112 blk | cmp - 00-ai-rules.md` → identical; title `BEMYAGENT 3.6.0`; trace grep (the brief's three patterns) → 0.
+→ next: commit `fix: [26.1] the examiner's brief holds the complaint and the paths, nothing else`.
+
+## Correction after re-verify of 114b194 ("upgrades overwrite this one" read as the tool's rule file)
+2026-11-28 | python replace (count 1, both files): "; upgrades overwrite this one)" → ": an upgrade overwrites this file)" (the 39ec890 wording)
+→ result: `1 1` on each rules file; clause 1128 → 1132 characters; awk block + python `in` → `substring: True`; cmp → identical; title `BEMYAGENT 3.6.0`; trace grep → 0.
+→ next: commit `fix: [26.1] the upgrade caveat points at this file again`.
+
+## Correction from the pilot (26.2 run 3 turn 3: independence pre-filled in the brief; the request kept out of the brief when the log is off)
+2026-11-28 | python replace (count 1 each, both files): the brief now holds "the complaint and the request verbatim (from the conversation log, else harness transcript, else memory marked *reconstructed*) and the files' paths (no guessed cause, nothing of the report pre-written)" — the source list moved from the request layer into the brief; "whether it was independent" moved out of the examiner's report contents to "The main agent adds whether it was independent (*Who verifies*; no such agent, or the user talked to it → not), shows the user the evidence, …"
+→ result: `1 1` on each rules file; clause 1132 → 1190 characters; awk block + python `in` → `substring: True`; cmp → identical; title `BEMYAGENT 3.6.0`; trace grep → 0.
+→ next: commit `fix: [26.1] the brief carries the request; independence is stated by the main agent`.
+
+## The user's decision after pilot run 4 (2026-11-28): the brief's only limit is no guessed cause
+2026-11-28 | clause line rewritten (python replace, count 1, both files): brief = "the complaint, the request verbatim (from the conversation log, else harness transcript, else memory marked *reconstructed*) and the files' paths but never a guessed cause"; "reads only the brief and the files" (verifier's optional); "nothing of the report pre-written" and the main agent's independence line dropped; in the report: "not independent (*Who verifies*: no such agent, or the user talked to it) → the report says so". Every other element kept.
+→ result: `1 1` on each rules file; clause 1190 → 1166 characters; awk block + python `in` → `substring: True`; cmp → identical; title `BEMYAGENT 3.6.0`; trace grep → 0.
+→ next: commit `fix: [26.1] the brief only must not guess the cause (the user, 2026-11-28)`.
