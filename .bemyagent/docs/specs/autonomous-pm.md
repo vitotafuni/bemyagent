@@ -1,5 +1,5 @@
 # Keep going until only the blocking question is left — a PM session, subagents, a Stop hook
-**Status**: done — Milestone 25, 2026-11-26, released as `3.6.0` (`05` Decision 30). Promoted from
+**Status**: done — Milestone 25, 2026-11-26, released as `3.6.0` with Milestone 26, 2026-11-28 (`05` Decision 30). Promoted from
 `drafts/stop-hook-loop.md`; the dated sections below are that draft's discussion, kept whole.
 
 ## Description

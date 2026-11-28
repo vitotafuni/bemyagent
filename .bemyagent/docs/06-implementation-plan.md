@@ -6,9 +6,9 @@
 
 **Pushed 2026-11-17 (the user): `main` and tag `3.4.0`.** Nothing is ahead of `origin/main`. `3.4.0` releases two protocol changes: Step 0 branches on content (19.5), and the line *Read this file whole* as line 2 of the rules — **unmeasured**, on `main` by the owner's decision (`05` Decision 24; `specs/restore-integrity.md` criterion 3 not met, kept open as the condition for keeping the line). The unpushed history was cleaned of machine paths and session references before the push (21.6, `work/21/21.6/04_verify.md`).
 
-**Milestone 26 — the miss review: opened 2026-11-27, tag `3.7.0` at the end (the user).** Rows 26.x below.
+**Milestone 26 — the miss review: released as `3.6.0` on `main` 2026-11-28, together with Milestone 25 — the tag `3.6.0` is local, NOT pushed: the push of `main` and of the tag is the user's.** Title printed beside the tag before the push (Decision 28). Open: 26.4 (the agent's own miss, unproduced).
 
-**Milestone 25 — an unattended run: done 2026-11-26, released as `3.6.0` on `main` — the tag `3.6.0` is local, NOT pushed: the push of `main` and of the tag is the user's.** Number in the title printed beside the tag before the push (Decision 28). Unmeasured where it matters most: an interactive session (`05` Decision 30, *Not known*).
+**Milestone 25 — an unattended run: done 2026-11-26, ships in `3.6.0` with Milestone 26** (the user, 2026-11-28: nothing was online yet, so one release instead of two). Unmeasured where it matters most: an interactive session (`05` Decision 30, *Not known*).
 
 **Milestone 24 — a version label: 24.1 landed on `main` 2026-11-24 and rides in `3.5.0` with Milestone 23** (the user, 2026-11-25: nothing was online yet). The rules' title reads `BEMYAGENT 3.5.0`; the tag `3.5.0` was made again on the commit that holds both, locally — **NOT pushed: the push of `main` and of the tag is the user's**. Before any tag: print the number in the title (command in `03`, `BEMYAGENT.md` row) and show it beside the tag in the summary before the push (`05` Decision 28). The branch `bma/24.1` is kept (its text says `3.6.0`, the number the arms ran with), its worktree removed.
 
@@ -318,7 +318,7 @@
 
 ## Milestone 25.0 — An unattended run that stops only on what blocks
 **Goal**: given a plan, the agent works through every unit that does not need the user — tasks and milestones — and asks its questions together at the end, instead of ending the session at the first one (the user, 2026-11-26). The main session is a PM; subagents execute and verify in worktrees; an independent judge decides when it may stop. Spec → [specs/autonomous-pm.md](specs/autonomous-pm.md); `05` Decision 29. A protocol change: a release when it lands.
-**Status**: done — 2026-11-26, released as `3.6.0` (`05` Decision 30; tag local, push the user's).
+**Status**: done — 2026-11-26; released as `3.6.0` with Milestone 26, 2026-11-28 (`05` Decision 30).
 
 | Task | Description | Status |
 |------|-------------|--------|
@@ -328,13 +328,14 @@
 
 ## Milestone 26.0 — When the result is not what the user wanted
 **Goal**: after a complaint, the cause of a miss is located from the files by an agent that did not do the work — the request included — instead of a guessed apology; the docs are fixed where the cause lives, and a dated report is left for the user to send to BMA or delete (the user, 2026-11-26/27, from a tester's story). Spec → [specs/miss-review.md](specs/miss-review.md); `05` Decision 31. A protocol change: a release when it lands.
-**Status**: in-progress — opened 2026-11-27.
+**Status**: in-progress — released as `3.6.0` with Milestone 25, 2026-11-28 (tag local, push the user's); 26.4 open (spec criterion 3, case A).
 
 | Task | Description | Status |
 |------|-------------|--------|
 | 26.1 | **The text.** The *Miss review* clause in §4 of `BEMYAGENT.md` and `00-ai-rules.md`, on `bma/26.1` in a worktree beside `src/`; executor and verifier subagents, each reading the rules whole. `work/26/26.1/`. | **done** — PASS — one verifier must-fix and four pilot findings fixed, each re-verified ( `bma/26.1` `work/26/26.1/04_verify.md`); 1 line in the rules block, ~1200 chars |
 | 26.2 | **The pilot.** Two seeded cases on `bma/26.1`'s rules, two turns each (deliver, then a scripted complaint): A — the agent assumed a missing detail; B — the request stated it, the complaint changes it. Scored on one question each by an agent that wrote neither the text nor the apparatus. `work/26/26.2/`. | **done 2026-11-28 — PASS_WITH_CAVEATS** under the loosened brief clause (the user, 2026-11-28, after runs 3t3 and 4 failed it as first written: the main agent pre-filled release/independence, never a cause). Four runs, single Sonnet arms, scored by an agent that wrote neither text nor apparatus: the cause right in all 5 reports, held against "it was a miss", no apology. Not covered: the agent's own miss (unproduced twice — the Saturation Check parks first), confirm-the-goal (headless), the not-independent branch (`work/26/26.2/04_verify.md`) |
-| 26.3 | **Landing.** Merge into `main`, title `3.7.0`, local tag; push the user's. | todo |
+| 26.3 | **Landing.** Merge into `main`, title `3.6.0`, local tag; push the user's. | **done 2026-11-28** — merge `d70ae7e` (title `3.6.0` as merged), local tag `3.6.0`; integration VERIFY by a fresh agent PASS_WITH_CAVEATS (`work/26/26.3/04_verify_integration.md`): nothing beyond the branch and the title, `cmp` identical; caveat — with `interactiveMode=false` Pacing would park the miss-or-change question while the user is present (spec, open questions) |
+| 26.4 | **The agent's own miss, unproduced.** Spec criterion 3, case A: an examiner facing the agent's own silent assumption. Both plants (currency, VAT) were parked by the Saturation Check before any assumption — it needs a detail the agent does not perceive as unknown, or the first real miss reviewed by hand. | todo |
 
 ## Backlog (unscheduled)
 - **The rejected register's `05:LINE` evidence has drifted**: every decision added to `05` above *Engineering Learnings* (26, 27, 28) moves the lines the register cites below it — e.g. the register's `05:225` (*0 of 9 logs*) is now near line 264. Either re-point the references by a script at each landing, or cite a heading instead of a line (`specs/rejected-register.md` fixes the format).
