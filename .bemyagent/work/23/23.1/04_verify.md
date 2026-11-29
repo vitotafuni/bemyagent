@@ -77,3 +77,10 @@ status=$?
 rmdir "$lock" 2>/dev/null
 [ "$status" -eq 0 ] || exit 1
 ```
+
+## Several days of use — looked at 2026-11-29 (author of the PM session, not of the hook; not independent)
+Read: `log/2026-11/`, 5 files, 2026-11-20 → 2026-11-28 (`grep -c '^## 20[0-9][0-9]-'` per file: 2, 71, 2, 170, 5 entries).
+- **Works:** all four kinds are present — `user`, `agent`, `brief → <type> — <title>`, `harness` (one file: 32 / 70 / 18 / 50). A prompt sent after `/clear` opens a new file. No interleaved entry seen.
+- **A file is a session, not a day:** one file runs 2026-11-20 → 11-25, another 11-26 → 11-28 (resumed sessions). The name's date is the session's start; finding a day means `grep '^## <date>'` across files. Fine for citing (`<file> <time>`), worth knowing.
+- **Header collisions:** 52 content lines in one file start with `## ` (section titles inside replies and briefs). Only `^## 20[0-9][0-9]-..-..T` finds entries reliably; a reader that splits on `^## ` miscounts.
+- Not checked: the contract-only control, other harnesses (unchanged, `drafts/log-other-harnesses.md`).
