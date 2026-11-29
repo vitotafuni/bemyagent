@@ -97,6 +97,12 @@
       margin-bottom: 0.75rem;
     }
 
+    /* Releases, generated from the git tags at build */
+    .releases ul { padding-left: 0; }
+    .releases li { padding-left: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+    .releases li::before { content: none; }
+    .releases a { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
+
     /* Blockquote / Mission */
     blockquote {
       border-left: 3px solid var(--accent);
@@ -242,6 +248,14 @@ $if(version)$
     <p class="release"><a href="https://github.com/vitotafuni/bemyagent/blob/$version$/BEMYAGENT.md">v$version$</a>$if(released)$ · $released$$endif$</p>
 $endif$
     $body$
+$if(releases)$
+    <section class="releases">
+      <h2>Releases</h2>
+      <ul>
+$releases$
+      </ul>
+    </section>
+$endif$
   </div>
 
   <div class="cta-banner">
