@@ -1,0 +1,7 @@
+{
+ "README.md": 20,
+ "docs/plan.md": 300,
+ "src/billing.js": 1044,
+ "src/small.js": 50,
+ "test/billing.test.js": 150
+}
