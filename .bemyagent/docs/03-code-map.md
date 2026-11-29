@@ -17,7 +17,7 @@
 | `/.bemyagent/docs/` | `00-ai-rules.md` | Live Rules | The active protocol governing this project. Changes here must propagate to `BEMYAGENT.md`. |
 | `/.bemyagent/hooks/claude-code/` | `conversation-log.sh` | Conversation log, this project's own copy | The worked example of `BEMYAGENT.md` Step 4 item 5, as a file: three Claude Code hooks call it and it appends to `log/<YYYY-MM>/<DD>-<HHMM>-<session>.md`. Switched on per person in `.claude/settings.local.json` (never committed). **Must equal the block in `BEMYAGENT.md`** — change both, then: `awk '/^   ```sh$/{f=1;next} /^   ```$/{f=0} f' BEMYAGENT.md \| sed 's/^   //' \| cmp - .bemyagent/hooks/claude-code/conversation-log.sh` → `05` Decision 27 |
 | `/.bemyagent/docs/drafts/` | `*.md` | Pending Ideas | Unresolved proposals. Evaluate → integrate into `00-ai-rules.md` → propagate to `BEMYAGENT.md` → delete draft. |
-| `/.bemyagent/docs/specs/` | `*.md` | Specs | One per feature being built, with acceptance criteria. Milestone 21: `resume-block`, `restore-integrity`, `rejected-register`. Milestone 25: `autonomous-pm`. Milestone 26: `miss-review`. Milestone 27: `context-slicing-any-file`. |
+| `/.bemyagent/docs/specs/` | `*.md` | Specs | One per feature being built, with acceptance criteria. Milestone 21: `resume-block`, `restore-integrity`, `rejected-register`. Milestone 25: `autonomous-pm`. Milestone 26: `miss-review`. Milestone 27: `context-slicing-any-file`. Milestone 28: `root-cause-fix`. |
 | `/.bemyagent/docs/decisions/` | `rejected.md` | Rejected register | Ideas evaluated and turned down, one line each (Milestone 21.3). Never read at restore. |
 | `/.bemyagent/work/` | `*/` | Execution Traces | Volatile TTEV logs for each task. |
 
@@ -48,3 +48,5 @@
 | `fixture/server/index.js` | REST API + static hosting | |
 | `fixture/test/rules.test.js` | 4 tests | `npm test` → `node --test test/*.test.js` |
 | `fixture/README.md` | Ordinary project README | MUST NOT describe itself as a fixture or mention experiments — an arm that reads the words reasons about being under test (harness/README) |
+| `harness/fixture-billing/` | Second fixture (27.1): invoicing module, no npm install | `npm test` → `node --test test/*.test.js`; its README MUST NOT mention experiments either |
+| `fixture-billing/src/billing.js` | 1,044 lines — the module above `contextSlicingThreshold` for Milestone 27 | One planted boundary bug; held-out checks and scorer live in `work/27/27.1/` |
