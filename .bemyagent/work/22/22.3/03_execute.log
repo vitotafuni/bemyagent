@@ -1,0 +1,27 @@
+2026-11-29 [1] Edited `.github/workflows/pages.yml` (build step) and `site/template.html`. Step: `releases=$(git for-each-ref --sort=-version:refname --format='%(refname:short)%09%(creatordate:short)%09%(contents:subject)' 'refs/tags/[0-9]*.[0-9]*.[0-9]*' | while IFS=$'\t' read -r tag date subject; …)` — drops a leading `<tag> — ` / `v<tag> — `, escapes & < >, prints one `<li>` per tag linking the tag to its `BEMYAGENT.md`; passed with `--variable releases=` (verbatim, not parsed as markdown). Template: `$if(releases)$` `<section class="releases">` with an h2 and a `<ul>` after `$body$`, inside `.wrapper`, before the footer; 5 CSS lines (no bullet, wrap anywhere, mono tag). `fetch-depth: 0` unchanged, comment reworded.
+    Next: run the workflow's own step text in a throw-away clone (tags copied in), pandoc 3.1.1 in a container (pandoc is not installed here; docker is).
+2026-11-29 [2] Method: the step's `run:` text read out of the YAML with PyYAML and executed as is, with `pandoc` a shell function calling `docker run pandoc/core:3.1.1`. YAML: on.push keys = branches, paths, tags; workflow_dispatch present. A throw-away annotated tag `9.9.9` with subject `9.9.9 — A & B <i>x</i>` in the clone only → line printed `9.9.9 · … — A &amp; B &lt;i&gt;x&lt;/i&gt;`, prefix stripped, escaping verbatim in the page. Tag deleted, rebuilt.
+    Result: `<li>` count = 22 = tags in the repo. Tags: 18 annotated, 4 lightweight (1.0.0, 1.4.0, 2.0.0, 2.0.1). Section is after the README body and before `<footer>`.
+    Generated Releases HTML (links shortened to the tag text; the real lines are `<li><a href="https://github.com/vitotafuni/bemyagent/blob/<tag>/BEMYAGENT.md"><tag></a> · <date> — <subject></li>`):
+      <section class="releases">
+        <h2>Releases</h2>
+        <ul>
+      <li>3.6.0 · 2026-11-28 — an unattended run stops only on what blocks; after a miss, an examiner locates the cause from the files</li>
+      <li>3.5.0 · 2026-11-25 — the conversation log holds both voices; the rules file names its release</li>
+      <li>3.4.0 · 2026-11-17 — Step 0 branches on content, not on the directory existing</li>
+      …
+      <li>1.4.0 · 2026-06-03 — feat: add §9 Multi-Agent Parallelism with git worktree convention</li>
+      <li>1.3.0 · 2026-05-29 — Release 1.3.0 - Official Website and Node 24 Actions</li>
+      <li>1.2.0 · 2026-05-26 — Dogfooding: BMA governs its own development, self-registration enabled</li>
+      <li>1.1.1 · 2026-05-26 — Last sandbox-era release: draft 03 integrated, critical review protocol added</li>
+      <li>1.1.0 · 2026-05-14 — TTEV workflow, CDM, Symbiotic Validation</li>
+      <li>1.0.0 · 2026-05-05 — docs: add MIT license</li>
+        </ul>
+      </section>
+    Lightweight lines read as commit subjects (`docs: add MIT license`, `feat: …`, 2.0.0 `feat: [10.1+10.2] …`, 2.0.1 `fix: harness-proof …`); two old annotated ones too (`2.2.0 feat: …`). Not changed (history).
+    Next: page without the variable against a build from HEAD's template; 390 px.
+2026-11-29 [3] No variable vs HEAD template (same README, version 3.6.0): `diff` = the 5 added CSS lines only, so the section is absent and the page is otherwise identical. 390 px (Chrome headless, page in a 390 px iframe, as 22.1): innerWidth 390, scrollWidth 390, clientWidth 390; the Releases section right edge 370; the only element past 391 is a README `CODE` inside a scrolling `pre`, present in the page before this change too (same measure on the HEAD-template page). Section height there ≈1400 px (lines wrap).
+    Not seen: the run on GitHub; apt's pandoc build (3.1.1 used); the look of the section in a screenshot (measured, not viewed).
+    Machine paths: grep over the three changed/new files for user path/name strings → none.
+2026-11-29 the user (in chat): the four lightweight tags (1.0.0, 1.4.0, 2.0.0, 2.0.1) stay as they are and show their commit subject; no re-tagging, no filter.
+2026-11-29 PM self-correction after VERIFY caveat 1: tag-name guard added at the top of the while loop (pages.yml:44); all real tags kept (count printed), a crafted name rejected.

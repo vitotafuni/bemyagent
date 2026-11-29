@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 0  # the build reads the latest release tag
+          fetch-depth: 0  # the build reads every release tag
 
       - name: Install pandoc
         run: sudo apt-get update && sudo apt-get install -y pandoc
@@ -35,6 +35,17 @@ jobs:
         run: |
           version=$(git describe --tags --abbrev=0 --match '[0-9]*.[0-9]*.[0-9]*')
           released=$(git for-each-ref --format='%(creatordate:short)' "refs/tags/$version")
+          # Releases section: one line per release tag, newest version first.
+          # Subject = the tag message's first line (annotated) or the commit's (lightweight);
+          # a leading "<tag> — " is dropped, the line already starts with the tag.
+          releases=$(git for-each-ref --sort=-version:refname \
+            --format='%(refname:short)%09%(creatordate:short)%09%(contents:subject)' 'refs/tags/[0-9]*.[0-9]*.[0-9]*' |
+            while IFS=$'\t' read -r tag date subject; do
+              [[ $tag =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || continue
+              subject=${subject#"$tag — "}; subject=${subject#"v$tag — "}
+              subject=$(printf '%s' "$subject" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')
+              printf '<li><a href="https://github.com/vitotafuni/bemyagent/blob/%s/BEMYAGENT.md">%s</a> · %s — %s</li>\n' "$tag" "$tag" "$date" "$subject"
+            done)
           mkdir -p site/output
           pandoc README.md \
             --standalone \
@@ -42,6 +53,7 @@ jobs:
             --metadata title="BEMYAGENT.md" \
             --metadata version="$version" \
             --metadata released="$released" \
+            --variable releases="$releases" \
             -o site/output/index.html
           echo "bemyagent.md" > site/output/CNAME
 
