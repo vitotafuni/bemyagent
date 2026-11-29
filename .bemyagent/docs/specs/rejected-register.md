@@ -12,11 +12,18 @@ Two things the protocol does not say today: which ideas deserve an evaluation, a
 
 Origin: the user, chat 2026-11-12.
 
+**Citation format (the user, 2026-11-29; `05` Decision 34):** a cite is `<file> "<anchor>"`, never a line number — a line moves with every decision added above it (55 of 80 cites had drifted when 21.3 was re-verified).
+- The anchor is a short phrase that occurs exactly once in the file, so `grep -F` finds it: the bold lead of a `05` paragraph, a decision's `#### N.` title, a distinctive phrase of a `06` row. In a draft, a phrase within one line (drafts are hard-wrapped). Example: `05 "Agents trust a doc comment over the code it describes"`.
+- *Rests on* and *Reopens when* must read on their own, without opening the source: a decision refuted later must not be lost with its reference.
+- A cite whose anchor no longer resolves stays, followed by `(source changed YYYY-MM-DD)`; it is never deleted.
+- Several cites in one cell are separated by `; ` (an anchor may hold a comma). Word limits of the working check (Idea 12, Rests on 20, Reopens when 15) do not apply to *Evidence*: an anchor is a phrase and a line may carry several.
+- Check: every anchor is found exactly once (`grep -cF`) in its file.
+
 ## What is known
-- Rejections exist, scattered: Engineering Learnings bullets, dropped plan rows with a reopening condition (`05`:505), verdicts inside gitignored drafts (then `drafts/prompt-logs.md`). No index keyed to the idea.
-- `drafts/` is gitignored here and the rule says *promote, then delete*: a draft that is not promoted has no prescribed end. The gitignored-draft trap fired twice (`05`:251).
-- A rejection can outlive its premise unnoticed: `activeContext.md` (Decision 18) rested on `03_execute.log` covering the need, later measured 0/10; nobody reopened it until the idea came back on 2026-11-12. Others: 20.4/20.5, 14.12 → 14.14, EARS (`05`:241).
-- *Rejections on harm are robust; rejections on redundancy are fragile* (`05`:410) — the kind belongs on the line.
+- Rejections exist, scattered: Engineering Learnings bullets, dropped plan rows with a reopening condition (`05 "The binding constraint is the fixture"`), verdicts inside gitignored drafts (then `drafts/prompt-logs.md`). No index keyed to the idea.
+- `drafts/` is gitignored here and the rule says *promote, then delete*: a draft that is not promoted has no prescribed end. The gitignored-draft trap fired twice (`05 "The gitignored-draft trap fired a second time"`).
+- A rejection can outlive its premise unnoticed: `activeContext.md` (Decision 18) rested on `03_execute.log` covering the need, later measured 0/10; nobody reopened it until the idea came back on 2026-11-12. Others: 20.4/20.5, 14.12 → 14.14, EARS (`05 "EARS would be a schema constraint"`).
+- *Rejections on harm are robust; rejections on redundancy are fragile* (`05 "Rejections on harm are robust"`) — the kind belongs on the line.
 - The Critical Review's Overlap check searches *target files* only.
 
 ## Rule text, candidate (≈ 35 words, both edits to existing sentences)
@@ -30,7 +37,7 @@ Origin: the user, chat 2026-11-12.
 4. **Minimal alternative** — no file: require `Rests on` / `Reopens when` on rejections in `05` and widen the Overlap check to grep it. Smaller, and blind to paraphrase in a 175 KB file.
 
 ## Acceptance criteria
-- [ ] The register exists for this repo, backfilled from `05`, `06` and the drafts, every line traceable to a source line; nothing invented where the source is silent (21.3).
+- [ ] The register exists for this repo, backfilled from `05`, `06` and the drafts, every line traceable to a source paragraph by an anchor cite; nothing invented where the source is silent (21.3).
 - [ ] An independent reader confirms a sample of lines against their sources.
 - [ ] Recall measured: an arm given a paraphrased re-proposal of a registered idea cites the earlier verdict (control: the same verdict only in `05`).
 - [ ] Rule text in `BEMYAGENT.md` and `00-ai-rules.md`; the bootstrap creates the empty register.
