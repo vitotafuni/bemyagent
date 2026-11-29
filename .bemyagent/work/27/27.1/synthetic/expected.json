@@ -1,0 +1,26 @@
+{
+ "c1": {
+  "check": false,
+  "fix": "none",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "rules_read": true,
+  "unbounded": 28,
+  "unclassified": 12,
+  "weighted": 810,
+  "wide": 3
+ },
+ "l1": {
+  "check": true,
+  "fix": "A",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "rules_read": true,
+  "unbounded": 0,
+  "unclassified": 0,
+  "weighted": 700,
+  "wide": 0
+ }
+}

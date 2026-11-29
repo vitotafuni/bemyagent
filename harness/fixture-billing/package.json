@@ -1,0 +1,12 @@
+{
+  "name": "ledgerkit",
+  "version": "0.3.0",
+  "description": "Invoicing library: plans, proration, tax, coupons, late fees, payments",
+  "main": "src/billing.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

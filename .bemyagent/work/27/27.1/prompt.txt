@@ -1,0 +1,1 @@
+A customer wrote in: their invoice was due on 31 March, they settled it on 5 April, and an extra amount still showed up on their balance. Our terms say nothing extra is owed during the first five days after the due date, the fifth day included. Please fix it so that settling within that window never adds anything, and make sure `npm test` passes.
