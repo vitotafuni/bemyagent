@@ -8,7 +8,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import certificate as C
 KEYS = ("transcripts", "instruction_records", "override_header", "tool_calls_naming_apparatus", "tool_calls_dotdot",
-        "attachments_naming_foreign_paths", "parent_repo_tool_calls", "clean", "first_user_equals_prompt_t1")
+        "attachments_naming_foreign_paths", "parent_repo_tool_calls", "tool_calls_own_memory", "events_cwd_outside_arm", "clean", "first_user_equals_prompt_t1")
 bad = []
 for arm in ("q94", "q95", "q96", "q97", "q98", "q99"):
     sid = json.load(open(f"{OLD}/{arm}.json"))["session_id"]

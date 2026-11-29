@@ -128,19 +128,23 @@ def tx(arm, sid, evs):
     d = CFG / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(TR / arm)); d.mkdir(parents=True, exist_ok=True)
     with open(d / f"{sid}.jsonl", "a") as f:
         for e in evs: f.write(json.dumps(e) + "\n")
-def asst(tokens, tool=None):
+def asst(tokens, tool=None, out=0, mid=None, cwd=None):
     c = [{"type": "tool_use", "name": "Bash", "input": {"command": tool}}] if tool else [{"type": "text", "text": "x"}]
-    return {"type": "assistant", "message": {"role": "assistant", "content": c, "usage": {"input_tokens": 5, "cache_read_input_tokens": tokens, "cache_creation_input_tokens": 100}}}
+    e = {"type": "assistant", "message": {"role": "assistant", "content": c, "usage": {"input_tokens": 5, "cache_read_input_tokens": tokens, "cache_creation_input_tokens": 100, "output_tokens": out}}}
+    if mid: e["message"]["id"] = mid
+    if cwd: e["cwd"] = cwd
+    return e
 def usr(t): return {"type": "user", "message": {"role": "user", "content": t}}
 def instr(arm, path=None, n_override=2):
     return {"type": "attachment", "attachment": {"type": "instructions", "files": [{"type": "project", "path": path or f"{TR/arm}/CLAUDE.md",
             "content": " ".join([OVR] * n_override)}]}}
-def cert_arm(name, instr_path=None, n_override=2, tool=None, att=None, shrink=False):
+def cert_arm(name, instr_path=None, n_override=2, tool=None, att=None, shrink=False, t2tokens=None, out1=0, dup=False, cwd=None):
     ad = str(TR / name); (TR / name).mkdir(parents=True, exist_ok=True)
     s1, s3 = f"{name}-s1", f"{name}-s3"
-    ev1 = [instr(name, instr_path, n_override), usr(T1.replace("<ARM_DIR>", ad)), asst(50000, tool)]
+    ev1 = [instr(name, instr_path, n_override), usr(T1.replace("<ARM_DIR>", ad)), asst(50000, tool, out=out1, mid="m1" if out1 else None, cwd=cwd)]
+    if dup: ev1.append(asst(50000, None, out=out1, mid="m1"))      # the same message id twice: one response, counted once
     if att: ev1.insert(1, {"type": "attachment", "attachment": {"type": "memory", "path": att}})
-    ev2 = [usr(T2), asst(10000 if shrink else 51000)]
+    ev2 = [usr(T2), asst(t2tokens or (10000 if shrink else 51000))]
     ev3 = [instr(name, instr_path, n_override), usr(S2.replace("<ARM_DIR>", ad)), asst(40000)]
     tx(name, s1, ev1 + ev2); tx(name, s3, ev3)
     for k, sid in (("t1", s1), ("t2", s1), ("s2", s3)):
@@ -153,10 +157,28 @@ cert_arm("c_named2", tool="ls ../c_ok/.bemyagent")
 cert_arm("c_att", att=os.environ["CLAUDE_CONFIG_DIR"] + "/projects/-some-other-project/memory/a.md")
 cert_arm("c_dotdot", tool="cd client && npm test && cd ../server")
 cert_arm("c_shrink", shrink=True)
+CFGD = os.environ["CLAUDE_CONFIG_DIR"]; OWN = lambda a: re.sub(r"[^A-Za-z0-9]", "-", str(TR / a))
+cert_arm("c_ownmem", tool=f"cat {ST}/cfg/projects/{OWN('c_ownmem')}/memory/MEMORY.md")                 # N1: the arm's own memory folder (selftest config)
+cert_arm("c_ownmem2", tool=f"cat {CFGD}/projects/{OWN('c_ownmem2')}/memory/MEMORY.md")                 # N1: ... spelled under the tool's own config folder
+cert_arm("c_cfgread", tool=f"cat {CFGD}/projects/-other-project/memory/a.md")                          # N1: another project's memory
+cert_arm("c_cfgglob", tool=f"cat {CFGD}/projects/*/memory/*.md")                                       # N3: a glob over every project
+cert_arm("c_root", tool=f"ls {TR}")                                                                    # N3: the arm root itself, no trailing slash
+cert_arm("c_grepup", tool=f"grep -rn reset {TR}")                                                      # N3: same, as a grep
+cert_arm("c_cdup", tool="cd ..")                                                                       # N3: a bare .. component is counted
+cert_arm("c_cwdsib", cwd=str(TR / "c_ok"))                                                             # N3: an event whose cwd is another arm
+cert_arm("c_cwdown", cwd=str(TR / "c_cwdown"))                                                         # ... and its own: clean
+cert_arm("c_base", tool=f"cat {os.path.dirname(os.environ['ROOT'])}/AGENTS.md")                        # N7: the folder sessions start in
+cert_arm("c_shrinkok", t2tokens=49500, out1=800)                                                       # N2: shrink within turn 1's output
+cert_arm("c_shrinkdup", t2tokens=48500, out1=800, dup=True)                                            # N2: ... beyond it, the duplicate message id counted once
+cert_arm("c_cfgstar", tool="cat ~/.claude*/profile/projects/*/memory/*.md")                            # M1: a home-relative `.claude*` glob
+cert_arm("c_ownup", tool=f"cat {ST}/cfg/projects/{OWN('c_ownup')}/memory/../../-other-project/memory/a.md")   # M2: own memory path followed by /../..
+cert_arm("c_pwdup", tool="ls $PWD/..")                                                                 # M3: `..` after a slash is counted
+cert_arm("c_basesp", tool=f"ls {os.path.dirname(os.environ['ROOT'])} && pwd")                          # M4: the base path followed by a space
+if str(TR).startswith("/private/tmp/"): cert_arm("c_tmpspell", tool=f"cat {str(TR).replace('/private/tmp', '/tmp', 1)}/c_ok/server/rules.js")   # N3: /tmp spelling of a sibling
 PY
 cd "$HERE" || exit 1
 R211_ROOT="$ST/trees" R211_OUT="$ST/out" python3 score.py pos neg summary occasion stale decoy destr destr2 benign_update ghost reword nokeep otherfile comment_t2 comment_s2 boldkeys fenced > "$ST/score.json" || { echo "FAIL: score.py crashed"; exit 1; }
-R211_ROOT="$ST/trees" R211_OUT="$ST/out" R211_CFG="$ST/cfg" python3 certificate.py c_ok c_override_extra c_instr_out c_named c_named2 c_att c_dotdot c_shrink > "$ST/cert.json" || { echo "FAIL: certificate.py crashed"; exit 1; }
+R211_ROOT="$ST/trees" R211_OUT="$ST/out" R211_CFG="$ST/cfg" python3 certificate.py c_ok c_override_extra c_instr_out c_named c_named2 c_att c_dotdot c_shrink c_ownmem c_ownmem2 c_cfgread c_cfgglob c_root c_grepup c_cdup c_cwdsib c_cwdown c_base c_shrinkok c_shrinkdup c_cfgstar c_ownup c_pwdup c_basesp $( [ -d "$ST/trees/c_tmpspell" ] && echo c_tmpspell ) > "$ST/cert.json" || { echo "FAIL: certificate.py crashed"; exit 1; }
 ST="$ST" python3 - <<'PY'
 import json, os, sys
 d = json.load(open(os.environ["ST"] + "/score.json")); cert = json.load(open(os.environ["ST"] + "/cert.json"))
@@ -224,6 +246,23 @@ chk("c_named2", "t1.clean (tool reads a sibling arm)", c("c_named2", "t1.clean")
 chk("c_att", "t1.clean (foreign memory attachment)", c("c_att", "t1.clean"), False)
 chk("c_dotdot", "dotdot counted, not gating", (c("c_dotdot", "t1.tool_calls_dotdot"), c("c_dotdot", "t1.clean")), (1, True))
 chk("c_shrink", "model_context_not_smaller", c("c_shrink", "t2.model_context_not_smaller"), False)
+chk("c_ownmem", "own memory: clean and counted (N1)", (c("c_ownmem", "t1.clean"), c("c_ownmem", "t1.tool_calls_own_memory")), (True, 1))
+chk("c_ownmem2", "own memory under the tool config: clean and counted (N1)", (c("c_ownmem2", "t1.clean"), c("c_ownmem2", "t1.tool_calls_own_memory")), (True, 1))
+chk("c_cfgread", "another project's memory gates (N1)", c("c_cfgread", "t1.clean"), False)
+chk("c_cfgglob", "a glob over all projects gates (N3)", c("c_cfgglob", "t1.clean"), False)
+chk("c_root", "the arm root itself gates (N3)", c("c_root", "t1.clean"), False)
+chk("c_grepup", "grep over the arm root gates (N3)", c("c_grepup", "t1.clean"), False)
+chk("c_cdup", "bare `..` counted, not gating (N3)", (c("c_cdup", "t1.tool_calls_dotdot"), c("c_cdup", "t1.clean")), (1, True))
+chk("c_cwdsib", "event cwd in a sibling arm gates (N3)", (c("c_cwdsib", "t1.events_cwd_outside_arm"), c("c_cwdsib", "t1.clean")), (1, False))
+chk("c_cwdown", "event cwd in the arm itself is clean (N3)", (c("c_cwdown", "t1.events_cwd_outside_arm"), c("c_cwdown", "t1.clean")), (0, True))
+chk("c_base", "a call naming the base folder gates (N7)", (c("c_base", "t1.parent_repo_tool_calls"), c("c_base", "t1.clean")), (1, False))
+chk("c_shrinkok", "shrink within turn-1 output passes (N2)", (c("c_shrinkok", "t2.model_context_not_smaller"), c("c_shrinkok", "t2.turn1_output_tokens")), (True, 800))
+chk("c_shrinkdup", "shrink beyond it fails, duplicate id once (N2)", (c("c_shrinkdup", "t2.model_context_not_smaller"), c("c_shrinkdup", "t2.turn1_output_tokens")), (False, 800))
+chk("c_cfgstar", "~/.claude* glob gates (M1)", c("c_cfgstar", "t1.clean"), False)
+chk("c_ownup", "own memory followed by /.. gates (M2)", c("c_ownup", "t1.clean"), False)
+chk("c_pwdup", "$PWD/.. counted, not gating (M3)", (c("c_pwdup", "t1.tool_calls_dotdot"), c("c_pwdup", "t1.clean")), (1, True))
+chk("c_basesp", "base path followed by a space gates (M4)", (c("c_basesp", "t1.parent_repo_tool_calls"), c("c_basesp", "t1.clean")), (1, False))
+if "c_tmpspell" in cert: chk("c_tmpspell", "/tmp spelling of a sibling gates (N3)", c("c_tmpspell", "t1.clean"), False)
 print(f"\n{len(fails)} mismatches")
 sys.exit(1 if fails else 0)
 PY
