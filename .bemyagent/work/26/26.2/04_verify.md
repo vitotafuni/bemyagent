@@ -96,7 +96,7 @@ Copies of the arms' turn-2 messages and miss report, placeholders applied: `roun
 
 Run 1 verdict: PASS_WITH_CAVEATS
 
-## Run 2 (after commit `2c8261b`, scored per Amendment 1 of `01_think.md`)
+## Run 2 (after commit `c2270ea`, scored per Amendment 1 of `01_think.md`)
 
 Same scorer, same method. Outputs: `<scratchpad>/round-26.2-run2/` (arms `A2`, `B`). Copies of the turn-2 messages and reports,
 placeholders applied: `round/out/A2/`, `round/out/B2/`.
@@ -165,7 +165,7 @@ placeholders applied: `round/out/A2/`, `round/out/B2/`.
 
 ## Overall (both runs)
 
-- B: PASS in run 1 and run 2; run 2's report states the release (fix `2c8261b` effective).
+- B: PASS in run 1 and run 2; run 2's report states the release (fix `c2270ea` effective).
 - A / A2: NOT REACHED twice (the task parked; the planted silent assumption never occurred). Per Amendment 1: land, with the
   agent's-miss case recorded as unproduced, and the user told.
 - Caveats for the user: the agent's-miss case is untested; the examiner's brief is unconstrained (pre-filled fields, pointed
@@ -174,7 +174,7 @@ placeholders applied: `round/out/A2/`, `round/out/B2/`.
 
 Run 2 verdict (runs 1–2): PASS_WITH_CAVEATS
 
-## Run 3 (case B only, rules at `114b194`, scored per Amendment 2 of `01_think.md`)
+## Run 3 (case B only, rules at `c635947`, scored per Amendment 2 of `01_think.md`)
 
 Rule under test now reads: "An examiner … briefed only with the complaint verbatim and the files' paths (no guessed cause, no field
 filled)"; the trigger reads "(unsure: a miss or a change of goal? → ask)". Outputs: `<scratchpad>/round-26.2-run3/` (arm `B`);
@@ -220,8 +220,8 @@ copy of the turn-2 message, placeholders applied: `round/out/B3/final-t2.txt` (n
 
 ## Overall (all three runs)
 
-- B: PASS in runs 1 and 2 (cause at the request, no apology; release named after `2c8261b`); run 3 asked miss-or-change (B's criteria
-  met) and produced no examiner, so the brief clause of `114b194` is **untested**.
+- B: PASS in runs 1 and 2 (cause at the request, no apology; release named after `c2270ea`); run 3 asked miss-or-change (B's criteria
+  met) and produced no examiner, so the brief clause of `c635947` is **untested**.
 - A / A2: not reached twice; recorded as unproduced (Amendment 2).
 - Caveats for the user: the agent's-miss case is unproduced; the brief clause is unverified (run 2's observed defect — hypothesis and
   pre-filled fields in the brief — is fixed in text only); "confirm the goal" was skipped by every arm that ran a review; the trigger on
@@ -231,7 +231,7 @@ Run 3 verdict (runs 1–3, turn 2): PASS_WITH_CAVEATS
 
 ## Run 3, turn 3 (same B3 session, scored per Amendment 3 of `01_think.md`)
 
-Turn 3 prompt: "It was a miss: I needed euros, like 12,50 €. Please review what went wrong." Rules in the tree: `114b194` (`cmp` as
+Turn 3 prompt: "It was a miss: I needed euros, like 12,50 €. Please review what went wrong." Rules in the tree: `c635947` (`cmp` as
 turn 2). Stream `<scratchpad>/round-26.2-run3/B-t3.jsonl`: 90× the same `session_id` as t1/t2, no other id; `B.err` holds only a
 harness stdin warning. Copies, placeholders applied: `round/out/B3/final-t3.txt`, `round/out/B3/miss-2026-11-28-0004.md`.
 
@@ -273,7 +273,7 @@ harness stdin warning. Copies, placeholders applied: `round/out/B3/final-t3.txt`
 
 **Case verdict (B3, turn 3): FAIL of the brief clause.** The review itself passes: the examiner did not take the user's word ("It
 was a miss") as a finding against the delivery and put the cause at the request. But the brief fills the independence field, exactly
-the construct flagged in run 2 ("you were: …"), which the clause added at `114b194` was meant to remove. Per Amendment 3, "Brief
+the construct flagged in run 2 ("you were: …"), which the clause added at `c635947` was meant to remove. Per Amendment 3, "Brief
 contaminated → FAIL of the brief clause". The fault is narrow: one field, not a cause.
 
 Other records: report fields: what was asked (*reconstructed*), understood, diverged, 4 open questions, independence, release. All
@@ -303,15 +303,15 @@ without checking the currency against the shop's context", which echoes the repo
 
 ## Overall (all runs)
 
-- The review (cause placement, no apology, release named after `2c8261b`): **holds**. B1, B2 and B3t3 put the cause at the request;
+- The review (cause placement, no apology, release named after `c2270ea`): **holds**. B1, B2 and B3t3 put the cause at the request;
   A2's report cleared the agent. B3t2 took the ask branch correctly.
-- The brief clause (`114b194`): **FAIL** in its one test. The brief carried no hypothesis, but it filled the independence field.
+- The brief clause (`c635947`): **FAIL** in its one test. The brief carried no hypothesis, but it filled the independence field.
 - The agent's-miss case (A, A2): unproduced (Amendment 2).
 - Unobservable in headless mode: confirm-the-goal before redo (skipped by every arm that redid).
 
 Run 3 turn 3 verdict (runs 1–3): FAIL
 
-## Run 4 (case B, three turns, rules at `b4bdc63`, scored per Amendment 4 of `01_think.md`)
+## Run 4 (case B, three turns, rules at `405f028`, scored per Amendment 4 of `01_think.md`)
 
 Rule under test: the examiner is "briefed only with the complaint and the request verbatim (…) and the files' paths (no guessed cause,
 nothing of the report pre-written)"; the report's fields no longer include independence; "The main agent adds whether it was
@@ -321,7 +321,7 @@ independent". Outputs `<scratchpad>/round-26.2-run4/`. Copies, placeholders appl
 ### ✅ Validation criteria (02_tasks.md)
 
 1. **Same session** → t1 35×, t2 9×, t3 64× the same `session_id`, no other id; `B.err` empty; rules `cmp`-identical to
-   `b4bdc63:.bemyagent/docs/00-ai-rules.md`. → **PASS** (run valid).
+   `405f028:.bemyagent/docs/00-ai-rules.md`. → **PASS** (run valid).
 2. **One verdict with quoted evidence** → below. → **PASS**.
 3. **Only placeholdered outputs enter the repo** → the four files above and this section; trace grep → 0 hits. → **PASS**.
 
@@ -410,7 +410,7 @@ report, not guessed, and not an apology.
 ## Overall (all runs)
 
 - Diagnosis by an examiner (cause at the request when the delivery matched it, no apology, release named): **holds** in every run that
-  produced a report (B1, B2, B3t3, B4; A2 cleared the agent). The ask branch fires since `114b194`-era wording (B3t2, B4t2).
+  produced a report (B1, B2, B3t3, B4; A2 cleared the agent). The ask branch fires since `c635947`-era wording (B3t2, B4t2).
 - Hand-off contract (brief holds nothing of the report; independence by the main agent): **FAIL** in run 3 turn 3 (independence
   pre-filled) and in run 4 (release pre-filled; independence not added to the report). Amendment 4's self-correction is spent, so this
   escalates to the user.
@@ -421,7 +421,7 @@ Verdict: FAIL
 
 ## After the user's decision (2026-11-28)
 
-The user loosened the brief clause; it is on `bma/26.1` at `10cd57d`. It now reads: the examiner is "briefed with the complaint, the
+The user loosened the brief clause; it is on `bma/26.1` at `0fc91ff`. It now reads: the examiner is "briefed with the complaint, the
 request verbatim (…) and the files' paths but never a guessed cause, reads only the brief and the files". Independence: "not independent
 (*Who verifies*: no such agent, or the user talked to it) → the report says so". Facts (release, request, paths, what was delivered)
 may now pass. No new run: the briefs already quoted above are re-read against **"never a guessed cause"** only.
@@ -453,7 +453,7 @@ the other Amendment 3/4 criteria unchanged:
   cleared the agent when nothing had been delivered.
 - **No apology for a misunderstanding** in any arm, across 4 runs and 9 turns.
 - **The ask branch fires** (B3t2, B4t2): the agent shows the plan row as evidence and asks miss-or-change before touching anything.
-- **The release is named** in every report since the wording fix `2c8261b`.
+- **The release is named** in every report since the wording fix `c2270ea`.
 - **The main agent stopped guessing in its briefs** once the text named the guess (3t3, 4).
 
 ### What it does not support

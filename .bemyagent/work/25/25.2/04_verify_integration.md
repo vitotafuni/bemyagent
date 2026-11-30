@@ -1,9 +1,9 @@
 # 25.2 — Integration VERIFY
 
-**Verifier:** independent integration verifier (model: Opus). Did not write or verify either leaf. Judged only from the artifacts: `git diff main...bma/25.2`, the two leaves' `02_tasks.md` files, and the merged worktree `bemyagent-task-25.2` (branch `bma/25.2`, HEAD `954924d`, working tree clean: `git diff --quiet HEAD` → clean).
+**Verifier:** independent integration verifier (model: Opus). Did not write or verify either leaf. Judged only from the artifacts: `git diff main...bma/25.2`, the two leaves' `02_tasks.md` files, and the merged worktree `bemyagent-task-25.2` (branch `bma/25.2`, HEAD `f2ab2dc`, working tree clean: `git diff --quiet HEAD` → clean).
 Line numbers refer to the merged files on `bma/25.2`.
 
-Base: `git merge-base main bma/25.2.1` = `git merge-base main bma/25.2.2` = `main` = `8948a91`. So `main...bma/25.2` and `main..bma/25.2` are the same diff.
+Base: `git merge-base main bma/25.2.1` = `git merge-base main bma/25.2.2` = `main` = `c06811d`. So `main...bma/25.2` and `main..bma/25.2` are the same diff.
 
 ## 1. Leaf criteria on `bma/25.2`
 
@@ -11,7 +11,7 @@ Base: `git merge-base main bma/25.2.1` = `git merge-base main bma/25.2.2` = `mai
 | # | Criterion | Result | Evidence |
 |---|---|---|---|
 | 1 | `"autoPush": false` right after `autoCommit` in the template; `autoPush` in the Step 4 line | PASS | `BEMYAGENT.md:155` `"autoCommit": false,` → `:156` `"autoPush": false,`. `BEMYAGENT.md:295` `… · \`autoCommit\` (commit on PASS) · \`autoPush\` (anything others can see: push of branches and tags, pull requests) · …` |
-| 2 | §4 *Git*: push of branches, tags and PRs; `true` → do it, `false` → propose, never do it | PASS (note) | `BEMYAGENT.md:114` and `00-ai-rules.md:81`: "Only after that PASS and its commit: `autoPush=true` → push the task's branch (and its tags, or open a pull request, where the project uses them); `false` → propose it instead. Never push work without a PASS." Note: this is now two sentences, not one. That comes from the PM-approved fix `c5f26d9` (log entry [4]/[5]). |
+| 2 | §4 *Git*: push of branches, tags and PRs; `true` → do it, `false` → propose, never do it | PASS (note) | `BEMYAGENT.md:114` and `00-ai-rules.md:81`: "Only after that PASS and its commit: `autoPush=true` → push the task's branch (and its tags, or open a pull request, where the project uses them); `false` → propose it instead. Never push work without a PASS." Note: this is now two sentences, not one. That comes from the PM-approved fix `5c39259` (log entry [4]/[5]). |
 | 3 | `00-ai-rules.md` is an exact substring of `BEMYAGENT.md` | PASS | See check 2: `cmp` identical. |
 | 4 | No other line changes; title unchanged | PASS | `git diff --numstat main bma/25.2.1` → `00-ai-rules.md 1/1`, `BEMYAGENT.md 3/2` (lines 114, 156 added, 295). The merged diff contains exactly these lines (check 5). Title line 1 of `00-ai-rules.md` on `main` and on `bma/25.2`: `# AI Rules & TTEV Workflow — BEMYAGENT 3.5.0`. |
 

@@ -5,8 +5,8 @@
 **Who verified:** an Opus subagent (§8.5). It did none of the four branches and wrote none of their verifications. It read `00-ai-rules.md` whole, then `03`, the `06` slices (Resume here, rows 21.1, 21.3, 22.3, 27.1, 27.2, Milestone 28) and `05` Decisions 33–35. All evidence below comes from commands run in this pass. Scratch output went to the session scratchpad, outside the repo.
 
 ## 1. The diff is exactly the union of the four branches
-- `git log`: HEAD `ad99d3e`. Four `--no-ff` merges on `1afb0c9` (= `main`), in order 27.1 (`dced478`), 21.3 (`7dfbd8e`), 21.1 (`518c03b`), 22.3 (`e4e5fcc`). Each branch is 1 commit on `399861b` (`git rev-list --count`).
-- File sets: `git diff --name-only main..HEAD` (42 files) equals the sorted union of `git diff --name-only 399861b..bma/<x>` (23 + 5 + 8 + 6 = 42). No file is in two branches. No branch file was touched by `main`'s `1afb0c9`: the intersection with `399861b..main` is empty.
+- `git log`: HEAD `003cc4d`. Four `--no-ff` merges on `4519c27` (= `main`), in order 27.1 (`ee2f7b0`), 21.3 (`8413d58`), 21.1 (`ed305b1`), 22.3 (`42a12dd`). Each branch is 1 commit on `1279cdc` (`git rev-list --count`).
+- File sets: `git diff --name-only main..HEAD` (42 files) equals the sorted union of `git diff --name-only 1279cdc..bma/<x>` (23 + 5 + 8 + 6 = 42). No file is in two branches. No branch file was touched by `main`'s `4519c27`: the intersection with `1279cdc..main` is empty.
 - Content: for each of the 42 paths, the blob at `HEAD` equals the blob at `bma/<x>` (`git rev-parse`; 0 differences).
 - Totals: `main..HEAD` gives 3602 insertions and 98 deletions. The four branches sum to 2860+352+256+134 = 3602 and 0+62+35+1 = 98.
 - No conflict resolution: `git diff-tree --cc` is empty for all four merge commits.
@@ -16,7 +16,7 @@
 `awk '/^````markdown$/{f=1;next} /^````$/{f=0} f' BEMYAGENT.md | cmp - .bemyagent/docs/00-ai-rules.md` → silent (equal). The printed release number is `3.6.0`.
 
 ## 3. Cross-references
-- **27.1 Amendment 3** (`01_think.md:97`) points to `.bemyagent/docs/specs/root-cause-fix.md`. The file exists and is tracked (committed in `1afb0c9`). No stale `drafts/root-cause-fix` pointer is left outside `04_verify.md`, which only records the history.
+- **27.1 Amendment 3** (`01_think.md:97`) points to `.bemyagent/docs/specs/root-cause-fix.md`. The file exists and is tracked (committed in `4519c27`). No stale `drafts/root-cause-fix` pointer is left outside `04_verify.md`, which only records the history.
 - **21.3 anchors**: 115 cites in the Evidence column + 2 in Status cells = 117 in the register, and `specs/rejected-register.md` has 5. That makes **122**, as `04_verify.md` says.
   - Each cite was checked with `grep -cF` against the merged `05`/`06`/`work/`/`specs/`: 105 cites on tracked files, every count 1.
   - The 12 `drafts/` cites (gitignored, absent from the worktree) were checked in the main checkout: every count 1.
@@ -51,10 +51,10 @@
 - **C1** The `06` row 21.1 ends with the superseded verdict: "selftest 95/0; re-verify (Fable) **PASS_WITH_CAVEATS**: pilot q900 cleared, the nine not". It contradicts the row's lead and `03h:91`. The selftest now gives 99/0.
 - **C2** All four rows and the *Resume here* lines say "uncommitted on `bma/<x>`". They are committed and merged. Also stale in *Resume here*:
   - Milestone 21: "21.1 … Reader fixes N1–N7 still to do" and "21.3: a must-fix list from its verifier not yet applied". Both are done on the branches.
-  - The commit conditions are now met: 27.1 "commit after `specs/root-cause-fix.md` reaches `main`" and 21.3 "Decision 34 must reach `main` before the merge" (both in `1afb0c9`).
+  - The commit conditions are now met: 27.1 "commit after `specs/root-cause-fix.md` reaches `main`" and 21.3 "Decision 34 must reach `main` before the merge" (both in `4519c27`).
 - **C3** The `03` sync is owed (§8.3, post-merge on `main`). `harness/fixture-billing/` (27.1) has no row in the Harness table, and `specs/root-cause-fix.md` (Milestone 28) is missing from the Specs list (`grep -c` → 0 for both).
 - **C4** Not seen by anyone: the 22.3 page on GitHub. The pandoc render was not repeated here.
 
 **Must-fix: 0.**
 
-> 2026-11-30: the unpushed commits were rewritten to drop attribution trailers (messages only, trees identical). The hashes above are the pre-rewrite ones; map them by subject with `git log --oneline origin/main..main`.
+> 2026-11-30: the history from 2026-11-26 on was rewritten to drop attribution trailers (messages only, trees identical); the hashes above were re-pointed to the rewritten commits.

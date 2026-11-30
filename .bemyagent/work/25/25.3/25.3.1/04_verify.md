@@ -1,5 +1,5 @@
 # VERIFY — 25.3.1 (the text for an unattended run)
-**Verifier:** independent agent (model: Opus), not the executor; it did not write the change. Before scoring it read, each one whole: `.bemyagent/docs/00-ai-rules.md` as it stands on `bma/25.3.1` (110 lines), the same file on `bma/25.3` (108 lines), `docs/specs/autonomous-pm.md`, this task's `01_think.md` and `02_tasks.md`; then the diff `bma/25.3...bma/25.3.1` (commits `1ccf2a5`, `3fdbbb9`: `00-ai-rules.md` +6/−4, `BEMYAGENT.md` +17/−9). Line numbers below are of the files on `bma/25.3.1`; `R:` = `.bemyagent/docs/00-ai-rules.md`, `B:` = `BEMYAGENT.md`.
+**Verifier:** independent agent (model: Opus), not the executor; it did not write the change. Before scoring it read, each one whole: `.bemyagent/docs/00-ai-rules.md` as it stands on `bma/25.3.1` (110 lines), the same file on `bma/25.3` (108 lines), `docs/specs/autonomous-pm.md`, this task's `01_think.md` and `02_tasks.md`; then the diff `bma/25.3...bma/25.3.1` (commits `74f941d`, `ce3b105`: `00-ai-rules.md` +6/−4, `BEMYAGENT.md` +17/−9). Line numbers below are of the files on `bma/25.3.1`; `R:` = `.bemyagent/docs/00-ai-rules.md`, `B:` = `BEMYAGENT.md`.
 
 ## Criteria (`02_tasks.md` ✅ Validation)
 | # | Verdict | Evidence |
@@ -48,8 +48,8 @@ All six criteria PASS on evidence. The counter-cases show three defects in the b
 
 ---
 
-## Re-verify — 2026-11-26 (after one self-correction, commit `ffd8cc0`)
-Same independent verifier (Opus). Read: `git diff 3fdbbb9 ffd8cc0` whole (`R` +3/−3 lines changed in place: two Symbiotic Validation verdict lines, Pacing, §8 item 6; `B` the same plus the judge's prompt at B:379), and the changed lines against the rest of R as read whole above. `bma/25.3.1` = `ffd8cc0`. Line numbers are of the files at `ffd8cc0`.
+## Re-verify — 2026-11-26 (after one self-correction, commit `2739a8d`)
+Same independent verifier (Opus). Read: `git diff ce3b105 2739a8d` whole (`R` +3/−3 lines changed in place: two Symbiotic Validation verdict lines, Pacing, §8 item 6; `B` the same plus the judge's prompt at B:379), and the changed lines against the rest of R as read whole above. `bma/25.3.1` = `2739a8d`. Line numbers are of the files at `2739a8d`.
 
 ### (1) The three must-fixes
 1. **Caveats/FAIL vs judge — closed.** R:72 *"PASS_WITH_CAVEATS → present the friction points, await decision (`interactiveMode=false`: park it, see Pacing)"*; R:73 *"FAIL → one self-correction attempt, then escalate (`false`: park it)"*; R:78 *"at any phase — a caveats decision or an escalated FAIL included — parks …"* and *"stop only when none is left"*. `grep -n 'caveats/fail\|stop only on' R` → no output: the run-wide stop on caveats is **removed**. A parked task is `blocked`, so the judge can no longer name it free.

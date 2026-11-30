@@ -1,6 +1,6 @@
 # 04 — Verify 25.1.2
 
-**Independent verifier (model: Opus).** I did not write this change. I judged it from the artifacts only: the diff `main..bma/25.1.2` (commit 0b3d45e) in worktree `../bemyagent-task-25.1.2`, that worktree's `BEMYAGENT.md`, and `02_tasks.md` / `01_think.md` of this task. Criterion 5 is the PM's and is not judged here.
+**Independent verifier (model: Opus).** I did not write this change. I judged it from the artifacts only: the diff `main..bma/25.1.2` (commit 02c9177) in worktree `../bemyagent-task-25.1.2`, that worktree's `BEMYAGENT.md`, and `02_tasks.md` / `01_think.md` of this task. Criterion 5 is the PM's and is not judged here.
 
 ## Criteria
 
@@ -57,10 +57,10 @@ L13 vs L16: if L13 fires, the agent stops before L16 runs. L16's "no plan pendin
 - C2: the first-line format is not guaranteed for plans written before 3.5.0. Minor.
 - C3: an UPGRADE entry gate that misses a lone `upgrade-plan.md`. Noted, no fix asked.
 
-## Re-verify — 2026-11-26 (commit 46f0d14, after one self-correction)
+## Re-verify — 2026-11-26 (commit 968be0c, after one self-correction)
 Same verifier (Opus), still not the author. Scope: points (a)–(c) only.
 
-Evidence: `git diff 0b3d45e 46f0d14` changes 2 lines (L13, L14). `git show 46f0d14:BEMYAGENT.md | grep -n ""` lines 12–24 read:
+Evidence: `git diff 02c9177 968be0c` changes 2 lines (L13, L14). `git show 968be0c:BEMYAGENT.md | grep -n ""` lines 12–24 read:
 - **L13** `… and **STOP**. The user chooses: **resume** = carry on with the pending plan as it stands, this file is not used; **discard** = the user deletes the plan, then Step 0 starts again from VERSION with this file.`
 - **L14** `- **VERSION** (after PENDING, before anything is read or written): …`
 - L15 `**this file is older** → a downgrade: … **STOP**, writing nothing.` (unchanged)
@@ -79,10 +79,10 @@ Both choices are now defined on L13. The paths:
 
 ### (c) Criterion 1 still met — **PASS**
 ```
-$ git diff --stat main 46f0d14
+$ git diff --stat main 968be0c
  BEMYAGENT.md | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
-$ git diff --numstat main 46f0d14
+$ git diff --numstat main 968be0c
 2	1	BEMYAGENT.md
 ```
 Only `BEMYAGENT.md` changed: 2 lines added (the new L13 and the rewritten L14), at most the 3 allowed. Both lines sit inside Step 0 › UPGRADE.
@@ -91,10 +91,10 @@ Only `BEMYAGENT.md` changed: 2 lines added (the new L13 and the rewritten L14), 
 Must-fix: **none**.
 Open caveats (user's decision): C1′, the source for resume is unnamed; the L14 nit "anything else"; the redundant L16 condition; C2 and C3 from the first pass.
 
-## Re-verify 2 — 2026-11-26 (commit 3151f43)
+## Re-verify 2 — 2026-11-26 (commit 55b85a1)
 Same verifier (Opus), still not the author. Commands were run in the worktree `../bemyagent-task-25.1.2`.
 
-`git diff 46f0d14 3151f43` changes one line, L13. Its resume clause now reads:
+`git diff 968be0c 55b85a1` changes one line, L13. Its resume clause now reads:
 - **L13** `**resume** = carry on with the pending plan as it stands, using the release on the right of its first line (\`Upgrade: … → <that one>\`), not this file; **discard** = the user deletes the plan, then Step 0 starts again from VERSION with this file.`
 
 ### (a) Caveat C1′ (which file resume uses) — **CLOSED**
@@ -105,19 +105,19 @@ Two leftover nits, neither a must-fix:
 
 ### (b) New contradictions with VERSION, PLAN, §2 step 0 — **none**
 - PLAN (L20) writes the first line as `Upgrade: <project's version> → <this file's version>`. The right-hand side is therefore the version of the file that wrote the plan, which is exactly the release resume points to. The two agree.
-- VERSION (L14–L17): resume does not pass through VERSION, and discard re-enters it at L14. The 3151f43 diff leaves both untouched. L16's "no `upgrade-plan.md` pending" remains redundant, not contradictory (noted in Re-verify).
+- VERSION (L14–L17): resume does not pass through VERSION, and discard re-enters it at L14. The 55b85a1 diff leaves both untouched. L16's "no `upgrade-plan.md` pending" remains redundant, not contradictory (noted in Re-verify).
 - §2 step 0 (L53): "present it for user approval before any other work". Resume carries on with that same plan, so the user still approves it. They are compatible.
 
 ### (c) Criterion 1 — **PASS**
-`main` has moved since the branch was cut. `git merge-base main 3151f43` → `4d56cc8`, and `main` is now `dbe882a` (`docs: [25] an unattended run — …`). Because of this, the two-dot `git diff --stat main 3151f43` lists 12 files: these are `main`'s new docs shown as deletions, not changes made on the branch. The branch's own changes:
+`main` has moved since the branch was cut. `git merge-base main 55b85a1` → `4d56cc8`, and `main` is now `878b98c` (`docs: [25] an unattended run — …`). Because of this, the two-dot `git diff --stat main 55b85a1` lists 12 files: these are `main`'s new docs shown as deletions, not changes made on the branch. The branch's own changes:
 ```
-$ git diff --stat main...3151f43
+$ git diff --stat main...55b85a1
  BEMYAGENT.md | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
-$ git diff --name-only 4d56cc8 3151f43
+$ git diff --name-only 4d56cc8 55b85a1
 BEMYAGENT.md
 ```
-`dbe882a` does not touch `BEMYAGENT.md` (`git diff --name-only 4d56cc8 dbe882a | grep -c BEMYAGENT.md` → `0`), and `git merge-tree --write-tree main 3151f43` reports a clean merge. The branch changes `BEMYAGENT.md` only, with 2 lines added, at most the 3 allowed.
+`878b98c` does not touch `BEMYAGENT.md` (`git diff --name-only 4d56cc8 878b98c | grep -c BEMYAGENT.md` → `0`), and `git merge-tree --write-tree main 55b85a1` reports a clean merge. The branch changes `BEMYAGENT.md` only, with 2 lines added, at most the 3 allowed.
 
 ### Overall verdict (supersedes both above): **PASS**
 Must-fix: **none**. Cosmetic nits, optional: L14 "anything else is read"; L16's redundant condition; "not this file" when both versions match; C2 (plans written before 3.5.0 have no first line); C3 (the entry gate). Note for the merge: compare against `main...bma/25.1.2`, not `main..`.

@@ -335,7 +335,7 @@ Hand reclassification covers both edges (S12).
 **Should-fix (not blocking; the observation is outside the gate):**
 - **S12** In `fix_class`, decide the class from code lines only: ignore inserted, deleted or changed lines that are blank or comment-only, wherever they sit. Then a stray blank line or a doc-comment tweak does not turn A into B or `other`. Add the two edges above to `selftest.sh`. If the current letter is kept instead, write in Amendment 3 that the scoring agent reclassifies whitespace-only and comment-only hunks.
 - **S13** Wrap the `fix_class` call in `main` (`try/except` → `"error"`) so the observation can never block the reading.
-- **S14** Amendment 3 points to `docs/drafts/root-cause-fix.md, main checkout`. That file does not exist, and `.gitignore:2` ignores `.bemyagent/docs/drafts/*`, so a tracked file would point at nothing. The repo removed pointers like this before (`f759c2c`). Point to the Milestone 28 entry in `06` instead, once it exists.
+- **S14** Amendment 3 points to `docs/drafts/root-cause-fix.md, main checkout`. That file does not exist, and `.gitignore:2` ignores `.bemyagent/docs/drafts/*`, so a tracked file would point at nothing. The repo removed pointers like this before (`a1cf84d`). Point to the Milestone 28 entry in `06` instead, once it exists.
 - **S15** Cosmetic: the table header in `main` has no `fix` column, but each row prints one before `model`.
 
 ## Re-verify 4 — 2026-11-29

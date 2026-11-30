@@ -1,5 +1,5 @@
 # 04_verify — 25.2.2
-Independent verifier (model: Opus). I did not write the change. I judged it only from the artifacts: commit `1e903ba` on `bma/25.2.2` (`git diff main...bma/25.2.2`), `02_tasks.md`, `01_think.md`, and spec `docs/specs/autonomous-pm.md` §(3) and §(4). Every command below ran during this VERIFY, in the task worktree `../bemyagent-task-25.2.2`.
+Independent verifier (model: Opus). I did not write the change. I judged it only from the artifacts: commit `d641bd1` on `bma/25.2.2` (`git diff main...bma/25.2.2`), `02_tasks.md`, `01_think.md`, and spec `docs/specs/autonomous-pm.md` §(3) and §(4). Every command below ran during this VERIFY, in the task worktree `../bemyagent-task-25.2.2`.
 
 ## Criteria
 
@@ -66,7 +66,7 @@ Criteria 1–4 pass on evidence. The change leaves two lines of the protocol say
 - The task status in `06` while an item is parked (a.2).
 
 ## Re-verify — 2026-11-26 (same independent verifier, model: Opus)
-Scope: fix commit `161bc4b` (`git diff 1e903ba 161bc4b`) and the full `git diff main...bma/25.2.2`, judged against criteria 1–3 and against Amendment 1 in `02_tasks.md`, which replaces criterion 4. `git status --short` in the worktree is clean.
+Scope: fix commit `4502377` (`git diff d641bd1 4502377`) and the full `git diff main...bma/25.2.2`, judged against criteria 1–3 and against Amendment 1 in `02_tasks.md`, which replaces criterion 4. `git status --short` in the worktree is clean.
 
 **(a) Both must-fixes are closed: PASS.**
 - Must-fix 1 (checklist state for a parked item). The TASK line now reads `strict checklist (todo / done / verified / blocked)` at `.bemyagent/docs/00-ai-rules.md:65` and `BEMYAGENT.md:98`.

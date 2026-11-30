@@ -1,5 +1,5 @@
 # 26.1 VERIFY — the Miss review clause
-Verifier: an Opus subagent that did not write the text (the executor was another agent). Bootstrapped: `00-ai-rules.md` read whole (§1–§8, 111 lines); `specs/miss-review.md` whole; `05` Decision 31; `03-code-map.md` `BEMYAGENT.md` row; `01_think.md`, `02_tasks.md`, `03_execute.log`. Worktree `<base>/bemyagent-task-26.1`, branch `bma/26.1` (merge-base = `main` = `e1acd4b`). All evidence below from commands run during this VERIFY.
+Verifier: an Opus subagent that did not write the text (the executor was another agent). Bootstrapped: `00-ai-rules.md` read whole (§1–§8, 111 lines); `specs/miss-review.md` whole; `05` Decision 31; `03-code-map.md` `BEMYAGENT.md` row; `01_think.md`, `02_tasks.md`, `03_execute.log`. Worktree `<base>/bemyagent-task-26.1`, branch `bma/26.1` (merge-base = `main` = `60fda61`). All evidence below from commands run during this VERIFY.
 
 ## Criteria
 
@@ -61,8 +61,8 @@ Result: **PASS**.
 
 Verdict: PASS_WITH_CAVEATS
 
-## Re-verify after 39ec890
-Evidence (commands run now): `git diff 820bafa..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+9); `04_verify.md` untouched by the executor. The `-`/`+` *Miss review* lines are identical in both files. Block extract (awk, 03 row) → 111 lines = rules 111; python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`; vs `main` still 1 line added to each rules file (cap 8). Clause 1040 bytes (`wc -c`, multibyte arrows/dashes and newline included), about 1023 characters: +34 over the first version.
+## Re-verify after 7bb1a35
+Evidence (commands run now): `git diff 1656a4f..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+9); `04_verify.md` untouched by the executor. The `-`/`+` *Miss review* lines are identical in both files. Block extract (awk, 03 row) → 111 lines = rules 111; python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`; vs `main` still 1 line added to each rules file (cap 8). Clause 1040 bytes (`wc -c`, multibyte arrows/dashes and newline included), about 1023 characters: +34 over the first version.
 
 - **Must-fix (UPGRADE caveat)**: "fixes the docs where the cause lives (in these rules → `05` or your tool's rule file: an upgrade overwrites this file)" → **resolved**.
 - **Subjects**: "An examiner, an agent that did not do the work, reads the files only, never talking to the user … It returns the miss report …. The main agent shows the user the evidence, confirms the goal, fixes the docs …, redoes." → **resolved**. The examiner no longer gets a subject-less "show the user".
@@ -72,14 +72,14 @@ Evidence (commands run now): `git diff 820bafa..bma/26.1 --stat` → only `00-ai
 
 Verdict: PASS
 
-## Re-verify after 2c8261b
-Evidence (commands run now): `git diff 44681a9..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). `--word-diff` on the two rules files shows one change, the same in both: `rules'` → `in this file's title (`BEMYAGENT X.Y.Z`)`, so the field now reads "the release in this file's title (`BEMYAGENT X.Y.Z`)". Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`.
+## Re-verify after c2270ea
+Evidence (commands run now): `git diff ebb26af..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). `--word-diff` on the two rules files shows one change, the same in both: `rules'` → `in this file's title (`BEMYAGENT X.Y.Z`)`, so the field now reads "the release in this file's title (`BEMYAGENT X.Y.Z`)". Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`.
 Wording: clear. It points to a place (the title, line 1) and a pattern that matches that line (`… — BEMYAGENT 3.6.0`). "This file" already means the rules file in the same clause ("an upgrade overwrites this file"), so it is used the same way in both places. Inside `BEMYAGENT.md` the outer title (`# BEMYAGENT Bootstrap Template`) has no version, but the clause is meant to be read in the installed `00-ai-rules.md`, where it resolves. Whether agents now copy the number is for the 26.2 pilot to measure, not this check.
 
 Verdict: PASS
 
-## Re-verify after 114b194
-Evidence (commands run now): `git diff 63da0eb..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). The `+` line is the same in both files (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`. Clause now 1145 bytes (`wc -c`), up from 1040.
+## Re-verify after c635947
+Evidence (commands run now): `git diff 252f410..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). The `+` line is the same in both files (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`. Clause now 1145 bytes (`wc -c`), up from 1040.
 `--word-diff`: added "briefed only with the complaint verbatim and the files' paths (no guessed cause, no field filled)". Trimmed: "(unsure whether it is a miss…" → "(unsure: a miss or a change of goal? → ask)"; "(quoted from the conversation log, else the harness transcript…" → "(quoted: conversation log, else harness transcript…"; "(in these rules → `05` or your tool's rule file: an upgrade overwrites this file)" → "(… your tool's rule file; upgrades overwrite this one)".
 
 - **The brief**: clear. An exhaustive list ("only … the complaint verbatim and the files' paths") with the two things it excludes named outright. It matches spec *The examiner does not talk to the user* (input = files + complaint).
@@ -91,14 +91,14 @@ Evidence (commands run now): `git diff 63da0eb..bma/26.1 --stat` → only `00-ai
 
 Verdict: PASS_WITH_CAVEATS
 
-## Re-verify after f0efd81
-Evidence (commands run now): `git diff f3cf563..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). `--word-diff`, identical in both files: "file; upgrades overwrite this one)" → "file: an upgrade overwrites this file)". The `+` line is the same in both (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`.
+## Re-verify after cf908d4
+Evidence (commands run now): `git diff 0751ed6..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). `--word-diff`, identical in both files: "file; upgrades overwrite this one)" → "file: an upgrade overwrites this file)". The `+` line is the same in both (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`.
 Must-fix resolved: "this file" means the rules file again, as "this file's title" does earlier in the same clause. Nothing else in the clause changed.
 
 Verdict: PASS
 
-## Re-verify after b4bdc63
-Evidence (commands run now): `git diff 96a646c..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). The `+` line is the same in both (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`. Clause 1207 bytes (`wc -c`), up from about 1145.
+## Re-verify after 405f028
+Evidence (commands run now): `git diff 5d5095d..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). The `+` line is the same in both (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`. Clause 1207 bytes (`wc -c`), up from about 1145.
 `--word-diff`: the brief now holds "the complaint and the request verbatim (from the conversation log, else harness transcript, else memory marked *reconstructed*) and the files' paths (no guessed cause, nothing of the report pre-written)". The source order moved from the layer into the brief. Independence moved out of the examiner's list: "The main agent adds whether it was independent (*Who verifies*; no such agent, or the user talked to it → not)".
 
 - **Criterion 1, element by element**: trigger, the question when unsure, no apology, an agent that did not do the work, files only, never talking to the user, open questions in the report, the report stating non-independence (now written by the main agent, and "no such agent" is explicit again), the layers, first divergence = cause, the request as a possible cause with the evidence shown, the source order, no TTEV files → cause, fix/confirm/redo, the report's path and contents, the user sends or deletes it, plus the UPGRADE caveat ("this file") → **all present**.
@@ -111,8 +111,8 @@ Evidence (commands run now): `git diff 96a646c..bma/26.1 --stat` → only `00-ai
 
 Verdict: PASS
 
-## Re-verify after 10cd57d (user's decision)
-Evidence (commands run now): `git diff 2367f42..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). The `+` line is the same in both (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`. Clause 1181 bytes (`wc -c`), down from 1207.
+## Re-verify after 0fc91ff (user's decision)
+Evidence (commands run now): `git diff 38880d4..bma/26.1 --stat` → only `00-ai-rules.md` (1+/1-), `BEMYAGENT.md` (1+/1-), `03_execute.log` (+5). The `+` line is the same in both (`sort -u` → 1). Block extract (awk, 03 row) → python `rules in block` → `True`; `cmp` → identical; title still `BEMYAGENT 3.6.0`. Clause 1181 bytes (`wc -c`), down from 1207.
 `--word-diff` against the decision (the user, 2026-11-28):
 - Brief loosened: "briefed only with the complaint and the request verbatim … and the files' paths (no guessed cause, nothing of the report pre-written)" → "briefed with the complaint, the request verbatim … and the files' paths but never a guessed cause". Facts may pass; only a guessed cause is barred → **matches**.
 - Independence: "The main agent adds whether it was independent (…)" → "not independent (*Who verifies*: no such agent, or the user talked to it) → the report says so", with no assigned writer, as *Who verifies* has it → **matches**.

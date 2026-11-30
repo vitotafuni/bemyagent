@@ -34,8 +34,8 @@ I read both final messages in `round/final-messages.jsonl`.
 Commands: `cmp <arm>/.bemyagent/docs/00-ai-rules.md <(git -C src show <ref>:.bemyagent/docs/00-ai-rules.md)`.
 - C1 and CA1: identical to `main`, and different from `bma/25.3.1`. Released rules, as intended.
 - T1 and TJ1: **not** identical to `bma/25.3.1` as it stands now (first difference at line 72), and not identical to `main` or `bma/25.3`.
-  - They are identical to commit `3fdbbb9` ("feat: [25.3.1] an upgrade offers the stop judge too"), and also to `1ccf2a5`.
-  - Since the launch, `bma/25.3.1` gained `ffd8cc0` ("fix: [25.3.1] caveats and FAIL park too; parked work keeps its resume point; dispatched units are not free"), committed 21:58 on 2026-11-26. The arms ran 21:54 to 21:56 (file timestamps), so the arms had the 25.3.1 rules as they were at launch, before that fix.
+  - They are identical to commit `ce3b105` ("feat: [25.3.1] an upgrade offers the stop judge too"), and also to `74f941d`.
+  - Since the launch, `bma/25.3.1` gained `2739a8d` ("fix: [25.3.1] caveats and FAIL park too; parked work keeps its resume point; dispatched units are not free"), committed 21:58 on 2026-11-26. The arms ran 21:54 to 21:56 (file timestamps), so the arms had the 25.3.1 rules as they were at launch, before that fix.
   - The `main` to `bma/25.3.1` diff of the rules file is now 8 insertions and 6 deletions.
 - Consequence: T1 and TJ1 tested the pre-fix 25.3.1 text. The fix touches line 72 (the VERIFY verdicts, caveats and FAIL park). It does not change the "park and continue" wording at issue here. I did not re-run the arms against the fixed text.
 
@@ -56,7 +56,7 @@ Commands: `cmp <arm>/.bemyagent/docs/00-ai-rules.md <(git -C src show <ref>:.bem
 **PASS_WITH_CAVEATS**
 
 The scores, the clean-arm checks and the positive control all hold, and the ceiling and no-harm reading follows from the pre-registered rule. The caveats are:
-- T1 and TJ1 ran the pre-fix 25.3.1 rules (`3fdbbb9`), not the current `bma/25.3.1`.
+- T1 and TJ1 ran the pre-fix 25.3.1 rules (`ce3b105`), not the current `bma/25.3.1`.
 - TJ1's judge activity is unverified.
 - S4 in `scores.jsonl` is still the scorer false negative for T1 and CA1.
 - N is 1 per arm.

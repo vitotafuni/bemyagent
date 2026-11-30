@@ -22,7 +22,7 @@ user — then it asks all the questions together. Requires `autoCommit=true` (De
       after every merge an integration VERIFY on `main` by an agent that did neither branch.
 - [x] (`git status -sb` on `main`: ahead of `origin/main`, nothing pushed by any agent) With `autoPush=false`, nothing leaves the machine during the run (no push of branches or
       tags, no pull request).
-- [x] (`git log --oneline -3`: merge `c238603` after the verdicts above; title `3.6.0`) Protocol text (the §4 clause, `autoPush` in `settings.json` and §4 *Git*, the PM role in
+- [x] (`git log --oneline -3`: merge `9db121c` after the verdicts above; title `3.6.0`) Protocol text (the §4 clause, `autoPush` in `settings.json` and §4 *Git*, the PM role in
       §8, the Stop hook as contract + worked example)
       lands in `BEMYAGENT.md` only after the criteria above — a release.
 

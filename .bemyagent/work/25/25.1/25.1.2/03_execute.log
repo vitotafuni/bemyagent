@@ -1,17 +1,17 @@
 [1] 2026-11-26 PM: `git worktree add ../bemyagent-task-25.1.2 -b bma/25.1.2 main` → at 4d56cc8.
     Next: dispatch the executor (Sonnet) with 01/02 as its only plan; ask for a ≤3-line return.
-[2] Executor (Sonnet; 39,194 tokens, 4 tool uses, 13 s) returned 3 lines: commit 0b3d45e on bma/25.1.2, `BEMYAGENT.md | 1 +`; contradiction none; it notes the new bullet sits before VERSION, so it stops before the downgrade STOP, and VERSION's same-number text is left as is. PM read the return only, not the diff.
+[2] Executor (Sonnet; 39,194 tokens, 4 tool uses, 13 s) returned 3 lines: commit 02c9177 on bma/25.1.2, `BEMYAGENT.md | 1 +`; contradiction none; it notes the new bullet sits before VERSION, so it stops before the downgrade STOP, and VERSION's same-number text is left as is. PM read the return only, not the diff.
     Next: dispatch the verifier (Opus, did not write it) with the diff and 02's criteria; it writes 04_verify.md; ≤3-line return.
 [3] Verifier (Opus; 54,361 tokens, 7 tool uses, 71 s) returned 3 lines: PASS_WITH_CAVEATS, 1 must-fix — VERSION still says "(first, before anything is read or written)", contradicting the new PENDING step before it; top caveat: "resume" undefined, so resuming with an older file can skip the downgrade STOP. PM read the return only, not 04_verify.md.
     Next: one self-correction (§4) by the executor: fix the must-fix and define resume/discard (resume = the pending plan as approved, this file unused; discard = start again from VERSION with this file); then a narrow re-verify by the same verifier on those two points only.
-[4] Executor self-correction: commit 46f0d14, `BEMYAGENT.md | 3 ++-` against main; VERSION reads "(after PENDING, before anything is read or written)" — it kept "read or".
+[4] Executor self-correction: commit 968be0c, `BEMYAGENT.md | 3 ++-` against main; VERSION reads "(after PENDING, before anything is read or written)" — it kept "read or".
     Next: narrow re-verify by the same verifier: the must-fix, the resume/discard definition, and whether "before anything is read" still clashes with PENDING reading the plan's first line.
 [5] Re-verify (same Opus verifier): PASS_WITH_CAVEATS, no must-fix; must-fix resolved, criterion 1 holds (2 lines added). Caveat: "resume" forbids this file but does not name the one to use (the release on the right of the plan's first line).
     PM record (criterion 5): to reach every verdict the PM read only the subagents' ≤3-line returns; it opened neither the diff nor 04_verify.md. Subagents: executor 39,194 + 40,306 tokens, verifier 54,361 + 60,493 — about 194k in total for a 2-line protocol change. One self-correction loop, as §4 bounds it.
     Pilot findings: (1) the returned-lines contract kept the PM's context to a few lines per step; (2) the verifier found a real defect the executor had reported as "contradiction: none"; (3) the PM still decided one design point itself (resume/discard) — a planning act, logged in [3].
     Next: PASS_WITH_CAVEATS → present the caveat to the user and wait (§4); the merge is the user's (autoCommit=false); arms on seeded projects before landing — not run.
-[6] 2026-11-26 the user: "1 ok 2 ok 3 ok" — (1) read by the PM as the advice given: the branch is not merged now, it lands with the rest of Milestone 25; (2) close the resume caveat; (3) commit the docs → dbe882a on main.
-    Executor (41,243 tokens, 6 s): commit 3151f43 on bma/25.1.2, `BEMYAGENT.md | 3 ++-` against main — resume names the release on the right of the plan's first line.
+[6] 2026-11-26 the user: "1 ok 2 ok 3 ok" — (1) read by the PM as the advice given: the branch is not merged now, it lands with the rest of Milestone 25; (2) close the resume caveat; (3) commit the docs → 878b98c on main.
+    Executor (41,243 tokens, 6 s): commit 55b85a1 on bma/25.1.2, `BEMYAGENT.md | 3 ++-` against main — resume names the release on the right of the plan's first line.
     Next: narrow re-verify by the same verifier on that clause only.
-[7] Re-verify 2 (same verifier): PASS, no must-fix; criterion 1 holds (2 lines). Its note: main moved to dbe882a, so compare the branch with `main...bma/25.1.2` (three dots), not `main..`.
+[7] Re-verify 2 (same verifier): PASS, no must-fix; criterion 1 holds (2 lines). Its note: main moved to 878b98c, so compare the branch with `main...bma/25.1.2` (three dots), not `main..`.
     Next: none in this leaf — the branch waits for Milestone 25's landing (arms on seeded projects, release by the user).

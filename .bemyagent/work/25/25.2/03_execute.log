@@ -1,24 +1,24 @@
-[1] 2026-11-26 PM: worktrees for 25.2.1 / 25.2.2 created from main (8948a91) with relative paths while the shell's cwd was .bemyagent/work/25 → they landed inside the repo (.bemyagent/work/bemyagent-task-25.2.x). Moved beside src/ with `git worktree move`; `git worktree list` confirms. Lesson: absolute paths for `git worktree add`.
+[1] 2026-11-26 PM: worktrees for 25.2.1 / 25.2.2 created from main (c06811d) with relative paths while the shell's cwd was .bemyagent/work/25 → they landed inside the repo (.bemyagent/work/bemyagent-task-25.2.x). Moved beside src/ with `git worktree move`; `git worktree list` confirms. Lesson: absolute paths for `git worktree add`.
     Next: dispatch both executors in parallel (Sonnet), each in its own worktree.
-[2] 25.2.1 executor (Sonnet; 37,904 tokens, 13 s): commit fa520e1 on bma/25.2.1 — 00-ai-rules.md 2 +-, BEMYAGENT.md 5 +++--; its substring check: BEMYAGENT.md lines 34-141 vs 00-ai-rules.md, cmp identical.
+[2] 25.2.1 executor (Sonnet; 37,904 tokens, 13 s): commit aef2128 on bma/25.2.1 — 00-ai-rules.md 2 +-, BEMYAGENT.md 5 +++--; its substring check: BEMYAGENT.md lines 34-141 vs 00-ai-rules.md, cmp identical.
     Next: 25.2.1 verifier (fresh Opus).
-[3] 25.2.2 executor (Sonnet; 38,833 tokens, 15 s): commit 1e903ba on bma/25.2.2 — THINK line edited in place in both files (1 line each, 0 added); TASK line left as is (its `blocked — [reason]` still applies); its cmp of lines 34-141 identical.
+[3] 25.2.2 executor (Sonnet; 38,833 tokens, 15 s): commit d641bd1 on bma/25.2.2 — THINK line edited in place in both files (1 line each, 0 added); TASK line left as is (its `blocked — [reason]` still applies); its cmp of lines 34-141 identical.
     Next: 25.2.2 verifier (fresh Opus); both run in parallel.
 [4] 25.2.1 verifier (Opus; 54,581 tokens, 61 s): PASS_WITH_CAVEATS, 0 must-fix, cmp identical. Caveat: the push sentence is not tied to "after the task's commit on PASS", and "the project's practice" names no place and no default, so with autoCommit=false + autoPush=true an agent could push commits that are not the task's verified work.
     PM decision (Decision 29's intent: only verified work is published): treat it as a defect, one self-correction — push only after the task's PASS and its commit; drop "the project's practice".
     Next: executor 25.2.1 fixes; same verifier re-checks.
-[5] 25.2.1 executor fix: commit c5f26d9; vs main 2 files, 4+/3-; cmp identical.
+[5] 25.2.1 executor fix: commit 5c39259; vs main 2 files, 4+/3-; cmp identical.
     Next: same verifier re-checks the push sentence only.
 [6] 25.2.2 verifier (Opus): PASS_WITH_CAVEATS, criteria 1–4 pass, cmp identical; 2 must-fix outside the THINK line (forbidden by criterion 4): TASK checklist states lack `blocked`; the THINK template note still says "2+ unchecked → STOP and ask the user". PM: widened the scope (02 Amendment 1).
     Next: executor 25.2.2 fixes both; same verifier re-checks.
 [7] 25.2.1 re-verify (same verifier): PASS, 0 must-fix, cmp identical. Notes for landing → spec open questions: "never push work without a PASS" also forbids pushing `docs:` commits made outside a task; nothing covers pushing `main` after the PM merges verified branches (25.3's §8 text).
     Next: wait for 25.2.2's fix and re-verify; then merge into bma/25.2.
-[8] 25.2.2 executor fix (41,463 tokens, 10 s): commit 161bc4b; main...bma/25.2.2: 00-ai-rules.md 4, _template_think.md 2, BEMYAGENT.md 6 (6+/6-); cmp identical.
+[8] 25.2.2 executor fix (41,463 tokens, 10 s): commit 4502377; main...bma/25.2.2: 00-ai-rules.md 4, _template_think.md 2, BEMYAGENT.md 6 (6+/6-); cmp identical.
     Next: same verifier re-checks Amendment 1's two points.
-[9] PM: integration worktree <base>/bemyagent-task-25.2, branch bma/25.2 from main (absolute path this time); `git merge --no-ff bma/25.2.1` → 3435629, clean (2 files, 4+/3-).
+[9] PM: integration worktree <base>/bemyagent-task-25.2, branch bma/25.2 from main (absolute path this time); `git merge --no-ff bma/25.2.1` → 398fe18, clean (2 files, 4+/3-).
     Next: after 25.2.2's re-verify PASS, merge bma/25.2.2; resolve any conflict via a subagent, never inline; then integration VERIFY by a fresh agent.
 [10] 25.2.2 re-verify (same verifier; 68,220 tokens in all): PASS_WITH_CAVEATS, 0 must-fix, cmp identical. Non-blocking caveats → 25.3: Pacing still says `false` stops "only on caveats/fail"; the TASK line says "stopped" where `false` now parks; questions arising during EXECUTE are not covered.
-     `git merge --no-ff bma/25.2.2` → 954924d, auto-merged, NO conflict (different hunks of the same two files): the conflict case of 25.2 was not produced.
+     `git merge --no-ff bma/25.2.2` → f2ab2dc, auto-merged, NO conflict (different hunks of the same two files): the conflict case of 25.2 was not produced.
      Next: integration VERIFY on bma/25.2 by a fresh Opus agent that did neither leaf.
 [11] Integration VERIFY (fresh Opus): PASS_WITH_CAVEATS, 0 must-fix; all leaf criteria hold on bma/25.2, cmp identical, JSON valid, each leaf applied exactly. Caveat found only by the integration pass (the two changes together): §4 never says a task holding a `blocked` item cannot be PASS — with autoCommit+autoPush an incomplete task could be pushed as `feat:`; commit scope undefined, so a parked unit's status/question lines can ride in another task's push.
      Leaf closed: bma/25.2 holds both, unmerged into main until Milestone 25 lands. Caveats → spec, for 25.3.

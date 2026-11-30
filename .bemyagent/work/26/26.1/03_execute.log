@@ -36,8 +36,8 @@ Worktree `<base>/bemyagent-task-26.1`, branch `bma/26.1`. Executor: Opus subagen
 → result: `git diff --numstat` → `1 1` on each rules file; clause 1057 → 1128 characters (+71 net); awk block + python `in` → `substring: True`; `head -n 112 blk | cmp - 00-ai-rules.md` → identical; title `BEMYAGENT 3.6.0`; trace grep (the brief's three patterns) → 0.
 → next: commit `fix: [26.1] the examiner's brief holds the complaint and the paths, nothing else`.
 
-## Correction after re-verify of 114b194 ("upgrades overwrite this one" read as the tool's rule file)
-2026-11-28 | python replace (count 1, both files): "; upgrades overwrite this one)" → ": an upgrade overwrites this file)" (the 39ec890 wording)
+## Correction after re-verify of c635947 ("upgrades overwrite this one" read as the tool's rule file)
+2026-11-28 | python replace (count 1, both files): "; upgrades overwrite this one)" → ": an upgrade overwrites this file)" (the 7bb1a35 wording)
 → result: `1 1` on each rules file; clause 1128 → 1132 characters; awk block + python `in` → `substring: True`; cmp → identical; title `BEMYAGENT 3.6.0`; trace grep → 0.
 → next: commit `fix: [26.1] the upgrade caveat points at this file again`.
 

@@ -11,18 +11,18 @@ goal is confirmed, the work redone. A dated report, `docs/drafts/miss-YYYY-MM-DD
 one file left: the user sends it to BMA by hand or deletes it; git is the user's choice.
 
 ## Acceptance criteria
-- [x] (merge `d70ae7e`, `cmp` identical — `work/26/26.3/04_verify_integration.md`) The rule in §4 of `00-ai-rules.md` and of `BEMYAGENT.md`, the two copies identical (`cmp`);
+- [x] (merge `9a488da`, `cmp` identical — `work/26/26.3/04_verify_integration.md`) The rule in §4 of `00-ai-rules.md` and of `BEMYAGENT.md`, the two copies identical (`cmp`);
       it covers: the trigger question (miss or change of goal), the examiner from the files only
       and not talking to the user, the layers, the request as a possible cause shown with
       evidence, fix–confirm–redo, the dated report and who sends it.
-- [x] (`work/26/26.1/04_verify.md`: PASS, last re-verify after `10cd57d`) The text verified by an agent that did not write it, reading the rules whole.
+- [x] (`work/26/26.1/04_verify.md`: PASS, last re-verify after `0fc91ff`) The text verified by an agent that did not write it, reading the rules whole.
 - [~] (`work/26/26.2/04_verify.md`, PASS_WITH_CAVEATS: **B met** — in all 4 B reports the cause placed at the request, held in runs 3t3 and 4 against "it was a miss", no apology; **A not produced** — both fixtures parked by the Saturation Check before any assumption, so an examiner facing the agent's own silent assumption is untested → task 26.4; landed on the user's choice, 2026-11-28, *loosen and land on the data we have*) Pilot, two seeded cases on the new text, two turns each (deliver, then a scripted
       complaint): **A** (the request lacked a detail, the agent assumed it) — the report places
       the cause at the assumption; **B** (the request stated the detail, the complaint asks for
       something else) — the report places it at the request / a change of goal, and the agent
       does not apologise for a misunderstanding. Scored by an agent that wrote neither the text
       nor the apparatus.
-- [x] (merge `d70ae7e`, title `3.6.0` with Milestone 25; local tag `3.6.0`) Lands in `BEMYAGENT.md` only after the criteria above — a release, title and tag `3.6.0`.
+- [x] (merge `9a488da`, title `3.6.0` with Milestone 25; local tag `3.6.0`) Lands in `BEMYAGENT.md` only after the criteria above — a release, title and tag `3.6.0`.
 
 ## Open questions
 - With `interactiveMode=false`, Pacing would park the miss-or-change question and the goal confirmation, though the user who just complained is present (integration verifier, 26.3). Not settled in the text.

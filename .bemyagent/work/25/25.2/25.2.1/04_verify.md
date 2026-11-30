@@ -1,8 +1,8 @@
 # 04 — VERIFY 25.2.1
 
-**Independent verifier (model: Opus).** I did not write the change. I judged it from the artifacts only: the diff `main...bma/25.2.1` (commit `fa520e1`, worktree `../bemyagent-task-25.2.1`), `01_think.md`, `02_tasks.md`, and Decision 29 in `.bemyagent/docs/05-decisions-and-issues.md` (lines 230–235). All line numbers below refer to the branch's files.
+**Independent verifier (model: Opus).** I did not write the change. I judged it from the artifacts only: the diff `main...bma/25.2.1` (commit `aef2128`, worktree `../bemyagent-task-25.2.1`), `01_think.md`, `02_tasks.md`, and Decision 29 in `.bemyagent/docs/05-decisions-and-issues.md` (lines 230–235). All line numbers below refer to the branch's files.
 
-Worktree state: `git status --short` → empty; `git rev-parse HEAD` → `fa520e1…`.
+Worktree state: `git status --short` → empty; `git rev-parse HEAD` → `aef2128…`.
 
 ## Criteria
 
@@ -35,8 +35,8 @@ Worktree state: `git status --short` → empty; `git rev-parse HEAD` → `fa520e
 ## Verdict: **PASS_WITH_CAVEATS**
 All four criteria pass with command evidence. Must-fix: **none**. Caveats to weigh at landing (25.3 or the merge): (a) tie `autoPush` to "after the task's commit on PASS"; (b) say where "the project's practice" is recorded, and what the agent does when nothing is recorded.
 
-## Re-verify — 2026-11-26 (after self-correction `c5f26d9`)
-Same independent verifier (model: Opus). Branch head: `git rev-parse HEAD` → `c5f26d9…`; `git status --short` → empty. The fix diff (`git diff fa520e1 c5f26d9`) changes one line in each file, at `00-ai-rules.md:81` and `BEMYAGENT.md:114`. The new tail of §4 *Git* reads:
+## Re-verify — 2026-11-26 (after self-correction `5c39259`)
+Same independent verifier (model: Opus). Branch head: `git rev-parse HEAD` → `5c39259…`; `git status --short` → empty. The fix diff (`git diff aef2128 5c39259`) changes one line in each file, at `00-ai-rules.md:81` and `BEMYAGENT.md:114`. The new tail of §4 *Git* reads:
 > … propose committing it first. Only after that PASS and its commit: `autoPush=true` → push the task's branch (and its tags, or open a pull request, where the project uses them); `false` → propose it instead. Never push work without a PASS.
 
 ### (a) Is the earlier caveat closed? **Yes**
@@ -47,7 +47,7 @@ Same independent verifier (model: Opus). Branch head: `git rev-parse HEAD` → `
 ### (b) New contradictions? **None found**
 - **With §4 *Git*:** "that PASS" refers back to "On verdict PASS" across the intervening "previous task uncommitted" sentence. It reads correctly. `true → push` is now imperative ("push", where the first version said "may push"). That mirrors `autoCommit=true → commit`, so the pattern is consistent. It does not conflict with Decision 29, whose key governs whether the agent publishes at all.
 - **With the settings explanation:** `BEMYAGENT.md:295` → `` `autoPush` (anything others can see: push of branches and tags, pull requests) ``. It covers the same three things, with no conflict.
-- **Non-blocking observations for landing:** (1) "Never push work without a PASS" also stops an agent with `autoPush=true` from pushing non-TTEV commits, such as `docs:` commits made outside a task (this repo has them, e.g. `dbe882a`). This errs on the safe side, because the agent then proposes. (2) Pushing `main` after the PM merges verified branches (Decision 29) is not "the task's branch". The text neither covers nor forbids it. That belongs to Milestone 25's PM text, not to this leaf.
+- **Non-blocking observations for landing:** (1) "Never push work without a PASS" also stops an agent with `autoPush=true` from pushing non-TTEV commits, such as `docs:` commits made outside a task (this repo has them, e.g. `878b98c`). This errs on the safe side, because the agent then proposes. (2) Pushing `main` after the PM merges verified branches (Decision 29) is not "the task's branch". The text neither covers nor forbids it. That belongs to Milestone 25's PM text, not to this leaf.
 
 ### (c) Still identical? **Yes**
 - `sed -n '34,141p' BEMYAGENT.md > <scratch>/block2.md && cmp <scratch>/block2.md .bemyagent/docs/00-ai-rules.md && echo CMP_IDENTICAL` → `CMP_IDENTICAL`. Line 34 is the title `… BEMYAGENT 3.5.0`, unchanged, and line 141 is `4. After merge: …`.
