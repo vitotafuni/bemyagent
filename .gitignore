@@ -2,7 +2,7 @@
 .bemyagent/docs/drafts/*
 !.bemyagent/docs/drafts/_template.md
 
-# Ephemeral upgrade plan (created during upgrade, deleted after apply)
+# Upgrade plan (created during upgrade, kept until the user confirms or cancels it; local to this checkout)
 .bemyagent/upgrade-plan.md
 
 # Generated site (built by CI)

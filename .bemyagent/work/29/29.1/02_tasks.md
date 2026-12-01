@@ -32,3 +32,11 @@ Drifts if: a new section or rule paragraph appears; the version moves; the proce
 
 ### 🔄 Pivot
 If the rules copies cannot be kept equal with one shared edit, or the minimal wording needs > 10 words in the rules block: stop, re-read *Approaches Considered*, and return the question to the PM rather than grow the rules.
+
+## Fix round (after VERIFY PASS_WITH_CAVEATS, the user's rulings 2026-12-01 via the PM) — new commit on top
+- [x] 10. AUDIT lists the files APPLY created and the `.bak` files it wrote
+- [x] 11. A cancel rolls back (every `.bak` back, every created file deleted, never via git), is logged, then the plan is deleted; fixes asked for are not a no (plan stays, fix, ask again); PENDING on an applied plan: confirm or cancel
+- [x] 12. The confirmation is parked in `06` (`blocked — awaiting user: confirm the upgrade to x.y.z; holds <every open milestone>`), removed with the yes or the rollback — BEMYAGENT.md only
+- [x] 13. The `Applied:` line names the AUDIT log's path
+- [x] 14. `05` Decision 36 *Not known*: an ignored plan lives only in that checkout; this repo's `.gitignore` comment updated
+- [x] 15. Rules untouched this round: `cmp` exit 0, `wc -w` unchanged (2722)
