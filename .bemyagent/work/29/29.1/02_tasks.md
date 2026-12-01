@@ -1,0 +1,34 @@
+# 29.1 — The text (TASKS)
+
+Delivers: an agent upgrading a project with `BEMYAGENT.md` ends the upgrade with `upgrade-plan.md` kept and marked `Applied: …; awaiting confirmation`, asks the user to confirm, and deletes the plan only after recording their yes in the AUDIT log; while the plan exists the stop judge's prompt answers *stop*, a fresh session presents it for approval instead of offering to *resume* it, and an existing install is shown the changed judge prompt by the upgrade plan.
+
+Heavy (four files: `BEMYAGENT.md`, `00-ai-rules.md`, `05`, `06`). Executor: this agent. Verifier: an independent agent writes `04_verify.md`; the executor does not.
+
+## Checklist (todo / done / verified / blocked)
+- [x] 1. `05` Decision 36 and `06` Milestone 29.0 copied verbatim from `src/` (`diff` → identical)
+- [x] 2. `01_think.md`, `02_tasks.md` written before EXECUTE
+- [x] 3. CLEANUP keeps the plan and appends the mark; `.bak` sentence unchanged
+- [x] 4. TELL THE USER asks for confirmation: explicit yes, not a commit → AUDIT log → plan deleted
+- [x] 5. PENDING tells the `Applied:` plan apart: say so, STOP, never *resume*; half-way plan keeps resume/discard
+- [x] 6. Judge prompt: `upgrade-plan.md` exists → `{"ok": true}`; JSON valid
+- [x] 7. PLAN section 7: a judge already installed with a different prompt → show the new one
+- [x] 8. Rules §8.6 names `upgrade-plan.md`; §2 step 0 `incomplete` → `unconfirmed`; both copies (`cmp`)
+- [x] 9. Words added to the rules block counted; machine-trace search; commit `feat: [29.1] …` without trailers
+
+## CDM
+### ✅ Validation (objective evidence of success)
+1. `awk '/^````markdown$/{f=1;next} /^````$/{f=0} f' BEMYAGENT.md | cmp - .bemyagent/docs/00-ai-rules.md` exits 0.
+2. The rules title still reads `BEMYAGENT 3.6.0` in both copies.
+3. `grep -c 'Delete \`upgrade-plan.md\`\. ' BEMYAGENT.md` → 0 (CLEANUP no longer deletes it); the string `Applied: ` appears in CLEANUP and in PENDING, with the same prefix.
+4. The judge's JSON block, extracted with a command, parses (`python3 -m json.tool`), and its prompt contains `.bemyagent/upgrade-plan.md`.
+5. TELL THE USER contains: a request to confirm, "not a commit", the AUDIT log, deletion of the plan after the yes.
+6. PENDING never offers *resume* for a plan whose last line starts `Applied:`.
+7. PLAN section 7 names a judge already installed whose prompt differs.
+8. `wc -w` of the extracted rules block before (base commit) vs after: the difference is reported and ≤ 10.
+9. `git diff --stat` against the base touches only `BEMYAGENT.md`, `.bemyagent/docs/00-ai-rules.md`, `05`, `06`, `.bemyagent/work/29/29.1/**`; no home-directory prefix or account name in added lines; the commit message has no `Co-Authored-By` / `Claude-Session` line.
+
+### 🎯 Drift
+Drifts if: a new section or rule paragraph appears; the version moves; the procedure for confirming is written into the rules at length; `.bak` handling changes; Step 4 item 6's prose or the conversation-log block changes; the executor writes `04_verify.md`.
+
+### 🔄 Pivot
+If the rules copies cannot be kept equal with one shared edit, or the minimal wording needs > 10 words in the rules block: stop, re-read *Approaches Considered*, and return the question to the PM rather than grow the rules.

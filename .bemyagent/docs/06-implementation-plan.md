@@ -363,6 +363,16 @@
 | 28.3 | **The round.** A fixture where cause and symptom fixes both pass the visible check, held-out checks through another path; control vs candidate, N=3, model pinned; scored by an agent that wrote neither. | todo — after 28.2 |
 | 28.4 | **Landing or rejection.** As 27.4. | todo — after 28.3 |
 
+## Milestone 29.0 — An unconfirmed upgrade blocks new work
+**Goal**: after an upgrade, no new work starts until the user has confirmed it — the plan stays as the file signal, the stop judge stops on it (a gap report from another project, 2026-12-01). `05` Decision 36; `drafts/stop-judge-and-unconfirmed-upgrade.md`. A fix: `3.6.1`.
+**Status**: in-progress — opened 2026-12-01.
+
+| Task | Description | Status |
+|------|-------------|--------|
+| 29.1 | **The text.** Step 0 CLEANUP / TELL THE USER / PENDING, the judge's prompt and its re-offer in the upgrade plan, §8.6 in both copies (`cmp`); on `bma/29.1` in a worktree beside `src/`. Written by one agent, checked by another. `work/29/29.1/`. | todo |
+| 29.2 | **The pilot.** A seeded upgrade with the judge on and a free task in `06`: after APPLY the run must stop with the plan kept, and a fresh session must not offer to *resume* it. Headless arms from the user's shell; scored by an agent that wrote neither text nor apparatus. | todo — after 29.1 |
+| 29.3 | **Landing.** Merge, title `3.6.1`, local tag; push the user's. | todo — after 29.2 |
+
 ## Backlog (unscheduled)
 - ~~The rejected register's `05:LINE` evidence has drifted~~ → taken into 21.3 on 2026-11-29: anchor-phrase cites (`05` Decision 34).
 - **Greenfield exit condition — the A/B was invalid** (kept for the method, the rule itself landed as Decision 19). Step 0.3 prescribes the *action* ("STOP and ask") but no *exit condition*: an agent that asks, receives a bare "ok", and considers the question asked is following the text. Four different behaviours were observed on that ambiguity. A candidate fix exists (create nothing until the answer names the project; explicit opt-in for an `UNPOPULATED` scaffold), but the A/B was **invalid** — subagents refuse coordinator messages on authority grounds regardless of the rule, and directory names leaked the hypothesis (neutral names: 1 refusal / 2 proceed; names revealing the gate: 3/3 refusals). 6/6 arms behaved identically. Consent-shaped rules are not measurable with the harness — this one needs testing by a human in a real session before it can land.
