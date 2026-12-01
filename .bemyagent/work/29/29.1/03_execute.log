@@ -12,3 +12,37 @@
 [10] Edited `BEMYAGENT.md`: PENDING discard restores the copy first; PLAN's STOP writes the park line (own line, top of `06`, `upgrade to <this file's version> (upgrade-plan.md)`), kept until confirmed / cancelled / discarded; APPLY: one copy `.bemyagent.bak-YYYYMMDD-HHMM/`, per-file `.bak` only outside `.bemyagent/`, logged as it goes; AUDIT adds the lists; CLEANUP: only the `Applied:` line (self-describing yes / cancel, names the copy and the log), per-file `.bak` sentence removed; TELL THE USER: untracked copy / `.bak`s never committed, yes / fixes / cancel (outside first, then copy restored keeping the conversation-log folder, rollback in a new log), park line and plan removed. 02: criterion 9 list (+`.gitignore`) and Drift line updated, items 16–21. Checks: `cmp` exit 0; rules `wc -w` 2722 (unchanged); UPGRADE section (BEMYAGENT.md lines 12–24) 875 → 948 words (base 631); APPLY+AUDIT+CLEANUP+TELL 303 → 305; judge JSON OK; trace search none; title 3.6.0. Next: commit on top, no trailers.
 [11] Round 5 (PM, after VERIFY 3 FAIL on M1 `05` not recording the rulings, M2 stale copy after cancel). Plan: `05` Decision 36 rewritten with all 2026-12-01 rulings + git-branch mode as open; APPLY names the copy on the AUDIT log's first line, reuses it on resume, copies under `.tmp` and renames (N2, copy side only); cancel moves the copy's content in place of everything but the current conversation-log folder and deletes the rest of the copy (N2's cancel side skipped: it would need a move-aside step and a second name, more words); the `Applied:` line carries yes / cancel (never through git, current log folder, show the user what changed since the copy and go on only on their go, `upgrade-plan.md`); TELL THE USER points to it; PLAN cut (C2), "every milestone not done"; CDM updated. Before: UPGRADE 948 words. Next: edits.
 [12] Edited `BEMYAGENT.md` (PENDING applied/discard, PLAN STOP, APPLY, AUDIT, CLEANUP `Applied:` line, TELL THE USER), `05` Decision 36 (rulings bullet; git-branch mode under Not known), `02` (CDM 10–14, items 22–25). Checks: `cmp` exit 0; rules `wc -w` 2722 (unchanged); UPGRADE section 948 → 944; judge JSON OK; trace search none; title 3.6.0. Next: commit on top, no trailers.
+[13] Round 6 (the user's direction, 2026-12-01: principle + one concrete default + an equivalent; no mode cascade). Rewrote APPLY, AUDIT, CLEANUP's `Applied:` line, TELL THE USER, PENDING's discard; `05` Decision 36 rulings bullet (branch allowed as an equivalent; "open" note removed); `02` CDM 10–14, Drift, items 26–29. Checks: `cmp` exit 0; rules `wc -w` 2722 (unchanged); UPGRADE section (lines 12–24) 944 → 929.
+
+[14] Regression table — every requirement raised by `04_verify.md` (V1), `04_verify_2.md` (V2), `04_verify_3.md` (V3), and where the round-6 text still meets it (BEMYAGENT.md Step 0 unless said otherwise).
+| Source | Requirement | Where it holds now |
+|---|---|---|
+| V1 CDM 1, 2, 8 | rules copies equal, title 3.6.0, ≤ 10 words added | rules untouched since 6ba03f6: `cmp` 0, 2722 words (+4) |
+| V1 CDM 3, 6 | plan kept with `Applied:` mark; PENDING tells it apart, never *resume* | CLEANUP "Keep `upgrade-plan.md`, ending it with the line `Applied: …`"; PENDING "Its last line starts `Applied:` → … never offer to *resume* it" |
+| V1 CDM 4 | judge prompt stops on the plan, JSON valid | Step 4 item 6 unchanged since 6ba03f6 |
+| V1 CDM 5 | confirm asked; yes not a commit; logged; plan deleted after | TELL THE USER "only an explicit yes does — a commit is not one"; `Applied:` "Yes: log it … delete upgrade-plan.md" |
+| V1 CDM 7 | PLAN §7 shows a changed judge prompt | PLAN item 7 unchanged |
+| V1 (i) | an exit for the user's no | `Applied:` cancel path; PENDING "yes or cancel" |
+| V1 (ii) | old judge during the upgrade session | park line at PLAN's STOP, `holds <every milestone not done>` |
+| V1 (iii) / N5 | ignored plan local to a checkout; stale `.gitignore` comment | `05` Not known sentence; `.gitignore` comment (65b66d6) |
+| V1 N4 | `Applied:` line names the log path | "backup named in .bemyagent/work/upgrade-YYYY-MM-DD.log" |
+| V2 M1 | moves undone by a cancel | principle "changed, moved, deleted or created"; default copies `.bemyagent/` whole |
+| V2 N1 | CLEANUP `.bak` "unchanged" deletion | sentence removed (round 4); nothing deletes a backup before yes / cancel |
+| V2 N2 / Q1 | fixes during the wait undone by a cancel, user aware | cancel "show the user what changed since the backup, which the cancel discards, and go on only on their go" |
+| V2 N3 | park line placement | PLAN "on its own line at the top of `06`" |
+| V2 N6 / N8 / Q2 | park line before APPLY and in a cut session | written at PLAN's STOP, kept until yes, cancel or discard |
+| V2 N9 | same-day backup names collide | default name `.bemyagent.bak-YYYYMMDD-HHMM/`, `.bak` deleted after yes / cancel |
+| V2 Q3 | discard of a half-way plan rolls back | PENDING "discard = where this upgrade's AUDIT log names a backup still in place, cancel as CLEANUP's `Applied:` line says" |
+| V2 N7 / V3 N9 | CDM up to date | `02` criteria 10–14 rewritten this round |
+| V3 M1 | rulings recorded in `05` | Decision 36 *Rulings* bullet, updated this round |
+| V3 M2 | no stale backup after a cancel; this upgrade's backup used | `Applied:` "Either way, delete the backup"; discard requires "this upgrade's AUDIT log names a backup still in place" |
+| V3 N1 | `Applied:` line: *current* log folder, never via git | "never touching the current conversation-log folder, never by a git reset or checkout of the whole tree" |
+| V3 N3 | resumed APPLY reuses the backup | APPLY "a resumed APPLY reuses it" (found by its name in the AUDIT log) |
+| V3 N5 | "every milestone not done" | PLAN park line |
+| V3 N6 | outside moves / deletions restorable | principle covers "changed, moved, deleted or created … or outside it" |
+| V3 N7 | user shown what a cancel discards | as V2 N2 |
+| V3 N8 | `Applied:` says `upgrade-plan.md` | "delete upgrade-plan.md" |
+| V3 C1 / C2 | yes / cancel once (in `Applied:`), PLAN cut | TELL THE USER "Yes or cancel: as the plan's `Applied:` line says"; PLAN rationale cut |
+| V1–V3 | `Applied:` line self-sufficient for a rules-only session | the line names the log, yes, cancel, and the three deletions |
+| Rulings | fixes are not a no; never commit the backup | TELL THE USER "Fixes asked for are not a no: make them and ask again"; "A backup in the working tree shows as untracked in git: never commit it" |
+Dropped (served only the old how; the principle now carries them): V3 N2's copy-side guard — the `.tmp` name renamed when complete (a partial copy is not "a backup that can put back exactly", but nothing names the trap any more); the backup's name on the AUDIT log's *first* line (now "named in the AUDIT log"); the "move the copy's content in place … delete the rest of the copy" wording (now "put every file back … delete the backup"). Not covered, as before: V2 N4 / V3 N4 empty outside directories APPLY created (skipped by the PM). Next: commit on top, no trailers.

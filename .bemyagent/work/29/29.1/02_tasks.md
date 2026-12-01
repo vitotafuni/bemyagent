@@ -26,14 +26,14 @@ Heavy (four files: `BEMYAGENT.md`, `00-ai-rules.md`, `05`, `06`). Executor: this
 7. PLAN section 7 names a judge already installed whose prompt differs.
 8. `wc -w` of the extracted rules block before (base commit) vs after: the difference is reported and ≤ 10.
 9. `git diff --stat` against the base touches only `BEMYAGENT.md`, `.bemyagent/docs/00-ai-rules.md`, `05`, `06`, `.gitignore` (its upgrade-plan comment, item 14), `.bemyagent/work/29/29.1/**`; no home-directory prefix or account name in added lines; the commit message has no `Co-Authored-By` / `Claude-Session` line.
-10. (rounds 2–5) In Step 0 of `BEMYAGENT.md`, `grep` finds: PLAN's STOP writes the park line `holds <every milestone not done>` at the top of `06`; APPLY copies `.bemyagent/` to `.bemyagent.bak-YYYYMMDD-HHMM.tmp/`, drops `.tmp`, writes the name as the AUDIT log's first line, reuses a named copy; per-file `.bak` appears only for files outside `.bemyagent/`.
-11. The `Applied:` line (CLEANUP) holds the whole yes and cancel: yes deletes the copy and the `.bak`s; cancel says "never through git", shows the user what changed since the copy and waits for their go, puts the `.bak`s back, deletes created files, moves the copy's content in place of everything but the *current* conversation-log folder, deletes the rest of the copy, logs anew, and ends on `upgrade-plan.md` (not "this file"). TELL THE USER points to that line and does not repeat it.
-12. PENDING: an `Applied:` plan → yes or cancel, never *resume*; discard rolls back first where the copy named by the AUDIT log exists.
-13. `05` Decision 36 records the 2026-12-01 rulings and, as open, the git-branch mode.
-14. `sed -n 12,24p BEMYAGENT.md | wc -w` below 948 (round 4's count).
+10. (rounds 2–6) In Step 0 of `BEMYAGENT.md`: PLAN's STOP writes the park line `holds <every milestone not done>` at the top of `06`, until yes, cancel or discard. APPLY states the principle (a backup that puts back exactly every file touched — changed, moved, deleted, created — inside `.bemyagent/` or outside), one default (`.bemyagent/` copied whole, a `.bak` of each outside file), an equivalent allowed only if it restores the same; the backup named in the AUDIT log, outside `.bak`s and created files listed as APPLY goes, reused on resume.
+11. The `Applied:` line (CLEANUP) holds yes and cancel on its own: names the log; yes logged; cancel shows what changed since the backup and waits for the user's go, puts every file back (created ones deleted), never touches the current conversation-log folder, never a git reset or checkout of the whole tree, logs the rollback anew; either way the backup, the `06` park line and `upgrade-plan.md` (named, not "this file") are deleted. TELL THE USER points to it, says an untracked backup is never committed, only an explicit yes confirms, fixes are not a no.
+12. PENDING: an `Applied:` plan → yes or cancel, never *resume*; discard cancels first where this upgrade's AUDIT log names a backup still in place.
+13. `05` Decision 36 records the 2026-12-01 rulings, principle + default + equivalent (git branch allowed as an equivalent).
+14. `sed -n 12,24p BEMYAGENT.md | wc -w` below 944 (round 5's count); a regression table in `03_execute.log` maps every requirement of `04_verify.md`, `_2`, `_3` to the text or names it dropped.
 
 ### 🎯 Drift
-Drifts if: a new section or rule paragraph appears; the version moves; the procedure for confirming is written into the rules at length; backup or rollback text goes beyond the user's rulings (one copy of `.bemyagent/`, per-file `.bak` only outside it); Step 4 item 6's prose or the conversation-log block changes; the executor writes `04_verify.md`.
+Drifts if: a new section or rule paragraph appears; the version moves; the procedure for confirming is written into the rules at length; backup or rollback text details more than the principle, one default and the equivalence clause; Step 4 item 6's prose or the conversation-log block changes; the executor writes `04_verify.md`.
 
 ### 🔄 Pivot
 If the rules copies cannot be kept equal with one shared edit, or the minimal wording needs > 10 words in the rules block: stop, re-read *Approaches Considered*, and return the question to the PM rather than grow the rules.
@@ -59,3 +59,9 @@ If the rules copies cannot be kept equal with one shared edit, or the minimal wo
 - [x] 23. Copy named first in the AUDIT log, reused on resume, taken under `.tmp` and renamed; cancel moves the copy back and leaves none (N2's cancel-side move-aside skipped: more words than it is worth)
 - [x] 24. `Applied:` line: current log folder, never through git, `upgrade-plan.md`, show-what-changed-and-wait before a cancel; TELL THE USER points to it; PLAN cut; "every milestone not done"
 - [x] 25. CDM criteria 10–14 added
+
+## Round 6 (the user's direction: principle + one default + equivalent) — new commit on top
+- [x] 26. APPLY / AUDIT / `Applied:` line / TELL THE USER / PENDING-discard rewritten as principle + default + equivalent; yes / cancel short and generic over the backup
+- [x] 27. Dropped only what served the old how (`.tmp` rename, first-line lookup, move-not-copy wording), each checked in the regression table
+- [x] 28. `05` Decision 36 updated; the branch is an allowed equivalent, the "open" note removed
+- [x] 29. CDM 10–14 rewritten; regression table in `03_execute.log`
