@@ -74,3 +74,60 @@ Dropped this round: none beyond [14]'s list (`.tmp` rename; first-line naming; m
 | V1 N4 / V5 N4 | the `Applied:` line names this upgrade's actual log | `.bemyagent/work/upgrade-<its date>.log`, filled in at CLEANUP |
 | V5 N1 | duplicate phrase in `05` | removed |
 Dropped this round: none. Still not covered, as accepted: empty outside directories; crash between a cancel's restore and the plan's deletion; an orphaned unnamed partial copy (V5 N3); the judge's read list (V1 N3). Next: commit on top, no trailers.
+[19] Round 9 (PM, after VERIFY 6 PASS_WITH_CAVEATS, no must-fix; the user chose Q1 option (b), 2026-12-02). Before: UPGRADE section (lines 12–24) 928 words. `BEMYAGENT.md`: `Applied:` cancel "show the user what changed since the backup and go on" → "…since the backup, which the cancel undoes, and go on" (Q1 (b), V6's wording, +4); APPLY "a resumed APPLY reuses the one its AUDIT log names" → "…reuses its AUDIT log and the backup it names" (N3: one log per upgrade, +2). Cuts: "put every file back as the backup has it" → "…from the backup" (−2); "delete the backup, remove the 06 park line and delete upgrade-plan.md" → "delete the backup, the 06 park line and upgrade-plan.md" (−2); TELL THE USER "ask the user to confirm the upgrade" → "…to confirm" (−2). `05` Decision 36: the user's (b) bullet; *Not known*: a foreign file that appears after PLAN, warned by the show step. Checks: `cmp` exit 0; rules `wc -w` 2722; UPGRADE section 928 → 928; judge JSON parses (unchanged). N1, N2, N4, N5 not taken. Next: regression table, then commit on top, no trailers.
+
+[20] Regression table, round 9 (V6 = `04_verify_6.md`). Every requirement of V1–V6 and where the text meets it now (BEMYAGENT.md Step 0 unless said otherwise). Supersedes the "where" column of [14], [16], [18].
+| Source | Requirement | Where it holds now |
+|---|---|---|
+| V1 CDM 1, 2, 8 | rules copies equal, title 3.6.0, ≤ 10 words added | rules untouched since 6ba03f6: `cmp` 0, 2722 words (+4) |
+| V1 CDM 3, 6 | plan kept with `Applied:` mark; PENDING tells it apart, never *resume* | CLEANUP "Keep `upgrade-plan.md`, ending it with the line `Applied: …`"; PENDING "Its last line starts `Applied:` → … never offer to *resume* it" |
+| V1 CDM 4 | judge stops on the plan, JSON valid | Step 4 item 6 unchanged since 6ba03f6; parses |
+| V1 CDM 5 | confirm asked; yes not a commit; logged; plan deleted after | TELL THE USER "ask the user to confirm: only an explicit yes does — a commit is not one" (cut "the upgrade": the step is the upgrade's); `Applied:` "Yes: log it … Either way, delete … upgrade-plan.md" |
+| V1 CDM 7 | PLAN §7 shows a changed judge prompt | PLAN item 7 unchanged |
+| V1 (i) | an exit for the user's no | `Applied:` cancel; PENDING "yes or cancel" |
+| V1 (ii) | old judge during the upgrade | park line at PLAN's STOP, `holds <every milestone not done>` |
+| V1 (iii) / N5 | ignored plan local to a checkout; `.gitignore` comment | `05` *Not known*; `.gitignore` (65b66d6) |
+| V1 N2 | same session, a non-yes instruction | park line: nothing free under §4 |
+| V1 N3 | judge read list names the plan only in its condition | accepted open; JSON unchanged |
+| V1 N4 | `Applied:` names the log | "backup named in .bemyagent/work/upgrade-<its date>.log" |
+| V1 N6 | rules-only session, half-way plan | pre-existing, unchanged (rules §2 step 0) |
+| V2 M1 | every move undone by a cancel | default copies `.bemyagent/` whole; exemption only the plan's section 6 list. Edge cases (V6 N2, accepted, not taken): a listed foreign file inside a directory APPLY moves whole is stranded at the new path, not lost; an old-release path listed in section 6 *and* moved in section 3 is spared, so V5 M1.1 returns for that file. Both need a self-contradicting or ambiguous plan |
+| V2 N1 | no `.bak` deleted as "unchanged" before yes / cancel | sentence removed (round 4) |
+| V2 N2 / Q1 | fixes during the wait undone by a cancel, user aware | "show the user what changed since the backup, which the cancel undoes, and go on only on their go" (K2's cut reverted this round) |
+| V2 N3 | park-line placement | PLAN "on its own line at the top of `06`" |
+| V2 N4 / V3 N4 / V4 N4 | empty outside directories | accepted open |
+| V2 N5 | hook-written log files survive a cancel | "never touching the current conversation-log folder" |
+| V2 N6 / N8 / Q2 | park line before APPLY, in a cut session | PLAN's STOP, kept until yes, cancel or discard |
+| V2 N7 / V3 N9 | CDM current | `02` CDM 10–14 |
+| V2 N9 / V4 N2 | backup names never collide | `.bemyagent.bak-YYYYMMDD-HHMM/`; `file.bak-YYYYMMDD-HHMM` |
+| V2 Q3 | discard of a half-way plan rolls back | PENDING "discard = where this upgrade's AUDIT log names a backup still in place, cancel as CLEANUP's `Applied:` line says" |
+| V3 M1 | rulings in `05` | Decision 36 *Rulings* + the 2026-12-02 bullet |
+| V3 M2 | no stale backup | "Either way, delete the backup"; "this upgrade's AUDIT log … still in place" |
+| V3 N1 | current log folder; never via git | "never touching the current conversation-log folder … never by a git reset or checkout of the whole tree" |
+| V3 N2 | partial copy never reused | named "once taken, before the first change"; orphan accepted open (V5 N3) |
+| V3 N3 / V4 N1 | resume reuses this upgrade's backup | "a resumed APPLY reuses its AUDIT log and the backup it names" |
+| V3 N5 | "every milestone not done" | PLAN park line |
+| V3 N6 | outside moves and deletions restorable | principle "changed, moved, deleted or created … or outside it"; outside "file created" listed |
+| V3 N7 / Q1 / Q2 | the user sees what a cancel loses | as V2 N2 |
+| V3 N8 | `upgrade-plan.md` named | "the 06 park line and upgrade-plan.md" (the verb "delete" now governs all three: same meaning, −2) |
+| V3 Q3 / V4 N3 | foreign files kept on a cancel | "or the foreign files this plan lists (section 6)" |
+| V3 (e) (added; in no earlier table) | the conversation-log folder sits inside `.bemyagent/` by default (`.bemyagent/log`): keeping it while restoring its parent, without moving it (§3 "NEVER … move") | unchanged, workable: "put every file back from the backup … never touching the current conversation-log folder" restores file by file around it; no move needed. A literal reader of a whole-folder restore still meets the tension V3 named |
+| V3 C1 / C2 | yes / cancel once, PLAN cut | TELL THE USER "Yes or cancel: as the plan's `Applied:` line says" |
+| V1–V3 | `Applied:` line self-sufficient in a rules-only session | names the log, yes, cancel with order and exemptions, the three deletions |
+| Rulings | fixes are not a no; never commit the backup | TELL THE USER, unchanged |
+| V4 M1 | no git branch as a backup | none named; "an equivalent that restores the same will do"; `05` gives why |
+| V4 N5 | crash between a cancel's restore and the plan's deletion | accepted open |
+| V4 N6 | `src/` draft | in `src/`, not on this branch |
+| V4 N7 | judge read list | accepted open (as V1 N3) |
+| V4 K1–K4 | cuts lose no guard | K1, K3, K4 stand; K2 reverted this round (Q1 (b)) |
+| V5 M1.1–M1.3 | exemption keyed on the plan | section 6 list; edge cases under V2 M1 |
+| V5 M2 / outside-first | outside files restored before `.bemyagent/` | "put every file back from the backup, outside ones first (created ones deleted)" ("as the backup has it" → "from the backup": the file comes back as the backup holds it; created ones still deleted) |
+| V5 M1.2 | no `archived/` duplicate | created by APPLY, not in section 6 → deleted |
+| V5 N1 | doubled phrase in `05` | removed |
+| V5 N2 (added; missing from [18]'s accepted list) | a protocol-named file a foreign tool wrote after the backup | accepted open; the show step now says the cancel undoes it |
+| V5 N3 | orphaned unnamed partial copy | accepted open |
+| V5 N4 (corrected; [18] covered only V1 N4) | resume or discard *before* CLEANUP finds this upgrade's log | after CLEANUP the `Applied:` line names it; before CLEANUP the agent searches for "this upgrade's AUDIT log", filtered by "a backup still in place" (resume: "its AUDIT log"). Half holds, narrow, as V6 found |
+| V6 Q1 (added; trade-off of round 8, in no table or `05`) | a foreign file not in section 6 (appeared after PLAN) is reverted, or deleted if new since the backup | user's choice (b): the show step says the cancel undoes it; `05` *Not known* records the case |
+| V6 N3 | one AUDIT log per upgrade, a later-day resume included | "a resumed APPLY reuses its AUDIT log and the backup it names" |
+| V6 N1, N2, N4, N5 | outside `.bak` names after the restore; section 6 / section 3 ambiguity; milestone added during the wait; README | not taken this round (PM); N2's cases noted under V2 M1 |
+Dropped this round: none. Next: commit on top, no trailers.

@@ -77,3 +77,9 @@ If the rules copies cannot be kept equal with one shared edit, or the minimal wo
 - [x] 35. Cancel restores "outside ones first" (their list is in the AUDIT log inside `.bemyagent/`)
 - [x] 36. `Applied:` line names the dated log (`upgrade-<its date>.log`); `05` duplicate phrase removed, M1/M2 recorded
 - [x] 37. Regression table rows corrected ([14] V2 M1, *Dropped*; [16] V3 Q3 / V4 N3)
+
+## Round 9 (after VERIFY 6 PASS_WITH_CAVEATS; the user chose Q1 (b), 2026-12-02) — new commit on top
+- [x] 38. `Applied:` cancel: "show the user what changed since the backup, which the cancel undoes, and go on only on their go"
+- [x] 39. APPLY: one AUDIT log per upgrade (a resumed APPLY reuses its log and the backup it names); UPGRADE section ≤ 929 words by cuts checked against the table
+- [x] 40. `05` Decision 36: the user's (b); *Not known*: a foreign file that appears after PLAN, warned by the show step
+- [x] 41. Regression table [20]: V5 N4 and V2 M1 corrected; V5 N2, V3 (e), V6 Q1 added
