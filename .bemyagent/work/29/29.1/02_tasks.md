@@ -83,3 +83,8 @@ If the rules copies cannot be kept equal with one shared edit, or the minimal wo
 - [x] 39. APPLY: one AUDIT log per upgrade (a resumed APPLY reuses its log and the backup it names); UPGRADE section ≤ 929 words by cuts checked against the table
 - [x] 40. `05` Decision 36: the user's (b); *Not known*: a foreign file that appears after PLAN, warned by the show step
 - [x] 41. Regression table [20]: V5 N4 and V2 M1 corrected; V5 N2, V3 (e), V6 Q1 added
+
+## Round 10 (after VERIFY 7 PASS; notes N1, N5, via the PM, 2026-12-02) — new commit on top
+- [x] 42. `Applied:` cancel: "(created ones deleted)" moved before "outside ones first" (N1, 0 words; UPGRADE section stays 928)
+- [x] 43. `05` *Not known*: "reverts it if changed since the backup, or deletes it if new" (N5)
+- [x] 44. `03_execute.log` [21] with the reorder's regression check; `04_verify_6.md`, `04_verify_7.md` committed
