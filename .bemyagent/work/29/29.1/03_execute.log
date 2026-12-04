@@ -199,3 +199,17 @@ Regression table, round 13 (V10 = `04_verify_10.md`, PC = `score-claude.md`). Ro
 | V10 N6 | "holds an `Applied:` line" matches a mention | not taken this round (not in the PM's brief) |
 | PC T3 / T4, Ap1–Ap8 | AUDIT lists before APPLY; tasks for milestones; apparatus | not taken (T3/T4 minor, end state correct; Ap = 29.2's) |
 Dropped this round: none.
+
+[25] Round 14 (PM, after VERIFY 11 PASS_WITH_CAVEATS, no must-fix; N1, C1, N3 taken). Before: UPGRADE section (lines 12–27, fence lines counted) 935 words. `BEMYAGENT.md`: CLEANUP "Keep `upgrade-plan.md` and the `06` park line, ending the plan with" → "Keep the `06` park line and `upgrade-plan.md`, ending it with" (N1, −1: in the rules "plan" means `06`, and "the plan" sat right after "`06`"; "it" now binds to the nearer noun, `upgrade-plan.md`, and a park line cannot end with a line); TELL THE USER "Yes or cancel: as the plan's `Applied:` line says." → "Yes or cancel: as CLEANUP's `Applied:` line says." (C1, −1: the template in `BEMYAGENT.md` holds the whole procedure even when the plan's copy is cut; the procedure does not depend on the dates). PENDING's discard already reads "cancel as CLEANUP's `Applied:` line says": both pointers now name the same place. PENDING's "it awaits yes or cancel (TELL THE USER)" now reaches the template in two hops, not back to the plan. `05` Decision 36, 2026-12-05 T2 bullet: last clause "a backup left alone, its plan gone, would sit unseen …" replaced: the order prevents only a backup with neither the plan nor the park line; a stop after the plan's deletion leaves a park line naming a gone plan and a backup named only in the AUDIT log, removed by no rule, failing safe because the restore reads line 1 of `06` and asks (N3). Rules untouched. Checks: `sed -n 12,27p BEMYAGENT.md | wc -w` → 933 (line 28 BROWNFIELD); `awk '/^````markdown$/{f=1;next} /^````$/{f=0} f' BEMYAGENT.md | cmp - .bemyagent/docs/00-ai-rules.md` → rc 0; judge JSON (line 383) `python3 -I -m json.tool` → rc 0. Next: trace grep, commit on top with `04_verify_11.md`, no trailers.
+Regression table, round 14 (V11 = `04_verify_11.md`). Rows of [22]–[24] not listed here hold through text left byte-identical.
+| Source | Requirement | Where it holds now |
+|---|---|---|
+| V1 CDM 3 / P D1 | plan kept, ending with the whole line, its two dates filled in | "Keep the `06` park line and `upgrade-plan.md`, ending it with this line copied whole, its two dates filled in:" — "it" = `upgrade-plan.md` only (V11 N1) |
+| PC T2 / V10 T2 | park line kept through CLEANUP | same sentence, "Keep the `06` park line" |
+| V1 CDM 5 / V3 C1 / V2 Q3 | yes and cancel carried by the line; discard and TELL THE USER point to it | both now "CLEANUP's `Applied:` line" (V11 C1); fenced line byte-identical |
+| V11 C1 | a cut line still leads to the cancel's steps | through `BEMYAGENT.md` only: TELL THE USER → CLEANUP's template. Rules-only agents not helped (as V11 says) |
+| V10 N7 / V11 N3 | deletion order and what it does not prevent, recorded | fenced line unchanged; `05` bullet corrected |
+| V1 CDM 1, 2 | rules equal, untouched | `cmp` 0; `00-ai-rules.md` not in the diff |
+| CDM 14 | UPGRADE ≤ 935 | 933 |
+| V11 N2, N4, N5 | as V11 | not taken (no change proposed, or 29.2's) |
+Dropped this round: none.

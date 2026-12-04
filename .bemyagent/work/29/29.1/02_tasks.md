@@ -106,3 +106,9 @@ If the rules copies cannot be kept equal with one shared edit, or the minimal wo
 - [x] 54. N7: `Applied:` line "Either way, delete upgrade-plan.md, the backup, then the 06 park line." (0 words); PENDING's discard already names the plan before its park line
 - [x] 55. T1: rules §2.0 "present it before any other work: yes or cancel, as its `Applied:` line (else `BEMYAGENT.md` PENDING) says; the `06` park line stays." in both copies (+13 words, 2735); §8.6 checked, unchanged
 - [x] 56. CDM 8, 10, 11, 14 aligned; `05` Decision 36 bullets; `03_execute.log` [24] with the regression table; `04_verify_10.md` committed
+
+## Round 14 (after VERIFY 11 PASS_WITH_CAVEATS; N1, C1, N3 via the PM, 2026-12-05) — new commit on top
+- [x] 57. N1: CLEANUP "Keep the `06` park line and `upgrade-plan.md`, ending it with …" — "it" can only be `upgrade-plan.md` (−1 word)
+- [x] 58. C1: TELL THE USER "as CLEANUP's `Applied:` line says" (−1 word); matches PENDING's discard
+- [x] 59. N3: `05` Decision 36 2026-12-05 bullet, last clause no longer overstates what the deletion order prevents
+- [x] 60. `03_execute.log` [25] with the regression table; UPGRADE section 933 ≤ 935, `cmp` 0, judge JSON parses; `04_verify_11.md` committed
