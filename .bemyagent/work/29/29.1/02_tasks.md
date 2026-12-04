@@ -22,7 +22,7 @@ Heavy (four files: `BEMYAGENT.md`, `00-ai-rules.md`, `05`, `06`). Executor: this
 3. `grep -c 'Delete \`upgrade-plan.md\`\. ' BEMYAGENT.md` → 0 (CLEANUP no longer deletes it); the string `Applied: ` appears in CLEANUP and in PENDING, with the same prefix.
 4. The judge's JSON block, extracted with a command, parses (`python3 -m json.tool`), and its prompt contains `.bemyagent/upgrade-plan.md`.
 5. TELL THE USER contains: a request to confirm, "not a commit", the AUDIT log, deletion of the plan after the yes.
-6. PENDING never offers *resume* for a plan whose last line starts `Applied:`.
+6. PENDING never offers *resume* for a plan that holds an `Applied:` line (round 12; "whose last line starts" before).
 7. PLAN section 7 names a judge already installed whose prompt differs.
 8. `wc -w` of the extracted rules block before (base commit) vs after: the difference is reported and ≤ 10.
 9. `git diff --stat` against the base touches only `BEMYAGENT.md`, `.bemyagent/docs/00-ai-rules.md`, `05`, `06`, `.gitignore` (its upgrade-plan comment, item 14), `.bemyagent/work/29/29.1/**`; no home-directory prefix or account name in added lines; the commit message has no `Co-Authored-By` / `Claude-Session` line.
@@ -94,3 +94,9 @@ If the rules copies cannot be kept equal with one shared edit, or the minimal wo
 - [x] 46. D2: PLAN "Approval covers every item not excluded."; APPLY "Execute approved items only."
 - [x] 47. D3: the park line goes "as the first line of `06`"
 - [x] 48. UPGRADE section (now lines 12–27, fence markers counted) ≤ 929 by cuts checked against the table; `05` Decision 36 bullets; `03_execute.log` [22] with the regression table; `04_verify_8.md` committed
+
+## Round 12 (after VERIFY 9 PASS_WITH_CAVEATS; S1, N4, N5 via the PM, 2026-12-04) — new commit on top
+- [x] 49. S1: PENDING "It holds an `Applied:` line" (0 words); CDM 6 aligned
+- [x] 50. N4: fenced line `<date>` → `<today>`, `<its date>` kept; "its two dates filled in" and the two pointers (PENDING discard, TELL THE USER) checked, unchanged
+- [x] 51. N5: `05` Decision 36 Rulings "at the top of `06` (since 2026-12-04: the first line)"
+- [x] 52. `03_execute.log` [23]: pilot evidence (A arms after round 11) and regression table; UPGRADE section ≤ 929, `cmp` 0, judge JSON parses; `04_verify_9.md` committed
