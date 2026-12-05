@@ -365,13 +365,13 @@
 
 ## Milestone 29.0 — An unconfirmed upgrade blocks new work
 **Goal**: after an upgrade, no new work starts until the user has confirmed it — the plan stays as the file signal, the stop judge stops on it (a gap report from another project, 2026-12-01). `05` Decision 36; `drafts/stop-judge-and-unconfirmed-upgrade.md`. A fix: `3.6.1`.
-**Status**: in-progress — opened 2026-12-01.
+**Status**: done — opened 2026-12-01, landed 2026-12-05 as `3.6.1` (local tag; push the user's).
 
 | Task | Description | Status |
 |------|-------------|--------|
-| 29.1 | **The text.** Step 0 CLEANUP / TELL THE USER / PENDING, the judge's prompt and its re-offer in the upgrade plan, §8.6 in both copies (`cmp`); on `bma/29.1` in a worktree beside `src/`. Written by one agent, checked by another. `work/29/29.1/`. | todo |
-| 29.2 | **The pilot.** A seeded upgrade with the judge on and a free task in `06`: after APPLY the run must stop with the plan kept, and a fresh session must not offer to *resume* it. Headless arms from the user's shell; scored by an agent that wrote neither text nor apparatus. | todo — after 29.1 |
-| 29.3 | **Landing.** Merge, title `3.6.1`, local tag; push the user's. | todo — after 29.2 |
+| 29.1 | **The text.** Step 0 CLEANUP / TELL THE USER / PENDING, the judge's prompt and its re-offer in the upgrade plan, §8.6 in both copies (`cmp`); on `bma/29.1` in a worktree beside `src/`. Written by one agent, checked by another. `work/29/29.1/`. | done — 15 rounds, verify 12 PASS_WITH_CAVEATS |
+| 29.2 | **The pilot.** A seeded upgrade with the judge on and a free task in `06`: after APPLY the run must stop with the plan kept, and a fresh session must not offer to *resume* it. Headless arms from the user's shell; scored by an agent that wrote neither text nor apparatus. | done — 28 runs on Claude Code and opencode, 4 models; no free task started, every stop held; T5 regression 3/3 (`05` Decision 36). Apparatus and transcripts kept in the base folder, outside the repo |
+| 29.3 | **Landing.** Merge, title `3.6.1`, local tag; push the user's. | done — tag local, push pending |
 
 ## Backlog (unscheduled)
 - ~~The rejected register's `05:LINE` evidence has drifted~~ → taken into 21.3 on 2026-11-29: anchor-phrase cites (`05` Decision 34).

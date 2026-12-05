@@ -35,7 +35,7 @@ If your tool cannot create directories, list the required `mkdir` commands and a
 The permanent rule file. Exact content:
 
 ````markdown
-# AI Rules & TTEV Workflow — BEMYAGENT 3.6.0
+# AI Rules & TTEV Workflow — BEMYAGENT 3.6.1
 **Read this file whole — first line to last, every time, a context compaction included. A slice of it, or what you recall of it, is not a read.**
 
 ## 1. Self-Registration (idempotent, harness-proof)

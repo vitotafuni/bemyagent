@@ -28,7 +28,7 @@ When working with AI agents on complex projects, three things break down:
 - **Decisions don't evaporate.** What was decided, what was turned down and why are written into the project as they happen — including the conclusions reached in conversation.
 - **The ceremony fits the task.** A one-line fix leaves one line in a log, with its evidence. Anything larger gets the four files.
 - **It is not tied to one assistant.** The agent registers the protocol in the rule file your tool reads (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, Copilot instructions, …).
-- **Your files stay yours.** Upgrading to a newer version starts with a checklist you approve. It replaces the protocol's own files, with a backup, and never your project's documents.
+- **Your files stay yours.** Upgrading to a newer version starts with a checklist you approve. It replaces the protocol's own files, with a backup, and never your project's documents; no new work starts until you confirm the result.
 
 ## Is It for You?
 
@@ -73,7 +73,7 @@ A task too large for one session is split into sub-tasks, each with its own four
 
 That's it. From this point on, the agent reads `.bemyagent/docs/00-ai-rules.md` before every task and knows how to operate.
 
-**Upgrading.** Drop the new `BEMYAGENT.md` into the project and ask the agent to execute it. It compares the file with what you have, writes a checklist and stops; you tick what to apply. Since `3.5.0` the rules file carries its release in its title (`BEMYAGENT x.y.z`), so the agent can tell you where you stand before it does anything: handed a file older than what the project runs, it says so and stops, going on only if you answer that a downgrade is what you want; handed the same one, with the rules untouched since, it says there is nothing to upgrade; otherwise — a newer file, a project with no number yet, or rules edited by hand — the checklist opens with `Upgrade: <from> → <to>`. The number is a label for you — what changes is still decided by comparing the files, and what changed between two releases is a `git diff` between their tags. Releases are the [tags](https://github.com/vitotafuni/bemyagent/tags) of this repository; a new tag is cut only when `BEMYAGENT.md` itself changes.
+**Upgrading.** Drop the new `BEMYAGENT.md` into the project and ask the agent to execute it. It compares the file with what you have, writes a checklist and stops; you tick what to apply. Once applied, it stops again and asks you to confirm: yes keeps the upgrade, cancel puts every file back from the backup, and until you answer no new work starts — not even by an unattended run. Since `3.5.0` the rules file carries its release in its title (`BEMYAGENT x.y.z`), so the agent can tell you where you stand before it does anything: handed a file older than what the project runs, it says so and stops, going on only if you answer that a downgrade is what you want; handed the same one, with the rules untouched since, it says there is nothing to upgrade; otherwise — a newer file, a project with no number yet, or rules edited by hand — the checklist opens with `Upgrade: <from> → <to>`. The number is a label for you — what changes is still decided by comparing the files, and what changed between two releases is a `git diff` between their tags. Releases are the [tags](https://github.com/vitotafuni/bemyagent/tags) of this repository; a new tag is cut only when `BEMYAGENT.md` itself changes.
 
 ## Is There Evidence?
 
