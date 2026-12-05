@@ -213,3 +213,20 @@ Regression table, round 14 (V11 = `04_verify_11.md`). Rows of [22]–[24] not li
 | CDM 14 | UPGRADE ≤ 935 | 933 |
 | V11 N2, N4, N5 | as V11 | not taken (no change proposed, or 29.2's) |
 Dropped this round: none.
+
+[26] Round 15 (PM, the user's approval 2026-12-05; pilot 29.2 T5: Haiku, one run, old stop judge, wrote the `06` park line on line 4, under the title). Before: UPGRADE section (lines 12-27, fence lines counted) 933 words. `BEMYAGENT.md`: PLAN "park the upgrade as the first line of `06`: `blocked" -> "park the upgrade as the first line of `06`, above its title: `blocked" (+3 -> 936); TELL THE USER "Anything of your own written into them is lost" -> "Anything of your own in them is lost" (-1, "written" only: the sentence says the same, "into" -> "in") -> 935. Position named elsewhere? `grep -n "first line\|line 1\|top of .06"`: rules line 2 and BEMYAGENT line 39 are the "read whole, first line to last" heading, PENDING's "its first line, `Upgrade: ...`" is the plan's; rules 2.0 says only "the `06` park line stays"; the judge prompt (line 383) reads `06` and names no position; the fenced `Applied:` line says "then the 06 park line" (a deletion, no position). Nothing else to align. `05` Decision 36: T5 bullet and a known-limit bullet (cut `Applied:` line + rules-only reader: cancel offered by 2.0, steps improvised; accepted, fenced line made cuts 8/8 whole). Rules untouched. Checks: `sed -n 12,27p BEMYAGENT.md | wc -w` -> 935; `awk '/^````markdown$/{f=1;next} /^````$/{f=0} f' BEMYAGENT.md | cmp - .bemyagent/docs/00-ai-rules.md` -> rc 0; judge JSON (line 383) `python3 -I -m json.tool` -> rc 0. Next: trace grep on the staged diff, commit on top, no trailers; 04_verify files stay untracked.
+Regression table, round 15. Rows of [22]-[25] not listed here hold through text left byte-identical.
+| Source | Requirement | Where it holds now |
+|---|---|---|
+| PC T5 / V2 N3 / P D3 / V9 N5 | park line is line 1 of `06` | PLAN "as the first line of `06`, above its title" (the pilot read line 1 as the body's first); rules 2.0 and the judge name no position |
+| V1 (ii) / V1 N2 / V2 N6 / N8 / Q2 / V3 N5 / PC T2 | park line from PLAN's STOP to the yes or cancel after APPLY, or discard | PLAN "until confirmed, cancelled or discarded" unchanged, after the colon and the line text; CLEANUP "Keep the `06` park line"; the line's "Either way, delete ... then the 06 park line"; rules 2.0 "the `06` park line stays" |
+| Park line format | `blocked - awaiting user: upgrade to <this file's version> (upgrade-plan.md); holds <every milestone not done>` | byte-identical after the new ", above its title:" |
+| PENDING discard | where a backup is named, cancel as CLEANUP's line says; otherwise the user deletes "the plan and its park line" | PENDING untouched |
+| V10 N7 | deletion order plan, backup, 06 park line | fenced line untouched |
+| V1 CDM 4 / CDM 7 | judge reads `06`, stops on the plan; JSON valid; changed prompt shown | line 383 untouched, parses; PLAN section 7 untouched |
+| V1 CDM 1, 2 / V11 | rules equal, untouched, title 3.6.0 | `cmp` 0; `00-ai-rules.md` not in the diff; title unchanged |
+| TELL THE USER trim | nothing of the warning lost | the sentence "Anything of your own in them is lost" keeps what is lost (protocol files, templates); the pointers to project files and CLEANUP's line unchanged |
+| CDM 14 | UPGRADE <= 935 | 935 |
+| V3 M1 / V9 N5 | rulings in `05` | Decision 36 + the 2026-12-05 bullets (T5, known limit) |
+| V11 C1 | rules-only readers not helped by the pointer | now recorded in `05` as a known limit, accepted |
+Dropped this round: none (one word, "written", cut from TELL THE USER).
